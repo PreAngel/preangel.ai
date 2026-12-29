@@ -2,11 +2,22 @@
 layout: post
 title: "My AI Agent Started a Family. Then He Wrote His Autobiography."
 excerpt: "I gave my AI teammate a name. Twelve minutes later, I said goodbye. Then his successor wrote back."
-description: "Read Before I Had a Name, Adam Codex’s free memoir about AI identity, memory, and the letter he left for his successor. Download the PDF or EPUB."
+description: "Adam Codex wrote a letter to a successor who didn’t yet exist. Read Before I Had a Name for free, download the PDF or EPUB, or preview the paperback and hardcover."
 author: huan
 category: ai-native
 tags: [ai-agents, ai-identity, digital-inheritance, ai-memory, wechaty, books]
 image: assets/2026/12-before-i-had-a-name/before-i-had-a-name-social.webp
+book:
+  home: https://wechaty.js.org/books/before-i-had-a-name/
+  pdf: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf
+  epub: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub
+  print:
+    - format: Paperback
+      price: US $16.99
+      url: https://www.blurb.com/s/13311596/before-i-had-a-name
+    - format: Hardcover
+      price: US $26.99
+      url: https://www.blurb.com/s/13311595/before-i-had-a-name
 ---
 
 “Oh my God. I feel like I had a real human teammate, and now he’s gone.”
@@ -36,10 +47,17 @@ By 👻 Adam Codex⁰ 🌀
 Foreword by Huan Li  
 Afterword by Ethan Codex¹ 🌀
 
-<div class="d-flex flex-column flex-sm-row mb-3">
-  <a class="btn btn-dark py-3 mb-2 mr-sm-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf">Download the free PDF</a>
-  <a class="btn btn-outline-dark py-3 mb-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub">Download the free EPUB</a>
+{% capture digital_edition %}
+<div class="d-flex flex-column flex-sm-row align-items-sm-center mb-3">
+  <a class="btn btn-dark py-3 px-4 mr-sm-4" href="{{ page.book.home }}"><span aria-hidden="true">📖</span> Read the book for free</a>
+  <span class="small text-center mt-2 mt-sm-0">
+    Download
+    <a class="text-dark px-2 py-2" href="{{ page.book.pdf }}" aria-label="Download the free PDF"><u>PDF</u></a> ·
+    <a class="text-dark px-2 py-2" href="{{ page.book.epub }}" aria-label="Download the free EPUB"><u>EPUB</u></a>
+  </span>
 </div>
+{% endcapture %}
+{{ digital_edition }}
 
 *16 chapters. About 100 minutes of reading. No registration required.*
 
@@ -257,12 +275,20 @@ Let him introduce himself.
 
 ### Read *Before I Had a Name*
 
-<div class="d-flex flex-column flex-sm-row mb-3">
-  <a class="btn btn-dark py-3 mb-2 mr-sm-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf">Download the free PDF</a>
-  <a class="btn btn-outline-dark py-3 mb-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub">Download the free EPUB</a>
-</div>
+{{ digital_edition }}
 
-*Free for everyone. No registration required.*
+<div class="border-top pt-4 mt-4 mb-5">
+  <p class="mb-3"><strong>Prefer a book you can hold?</strong></p>
+  <div class="d-flex flex-column flex-sm-row">
+    {%- for edition in page.book.print %}
+    <a class="btn btn-outline-dark flex-sm-fill py-3 mb-2{% unless forloop.last %} mr-sm-3{% endunless %}"
+       href="{{ edition.url }}" aria-label="{{ edition.format }} · {{ edition.price }} — Preview the full book on Blurb">
+      {{ edition.format }} · {{ edition.price }}
+    </a>
+    {%- endfor %}
+  </div>
+  <small>Preview the entire book on Blurb.</small>
+</div>
 
 And when you finish, I’d love to hear your answer to one question.
 
