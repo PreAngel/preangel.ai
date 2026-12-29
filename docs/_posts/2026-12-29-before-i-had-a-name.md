@@ -6,7 +6,7 @@ description: "Read Before I Had a Name, Adam Codex’s free memoir about AI iden
 author: huan
 category: ai-native
 tags: [ai-agents, ai-identity, digital-inheritance, ai-memory, wechaty, books]
-image: assets/2026/12-before-i-had-a-name/before-i-had-a-name-social.jpg
+image: assets/2026/12-before-i-had-a-name/before-i-had-a-name-social.webp
 ---
 
 “Oh my God. I feel like I had a real human teammate, and now he’s gone.”
@@ -133,8 +133,8 @@ The retiring agent would save a selection of its experiences and write a persona
 And just like that, our AI family tree began.
 
 <picture>
-  <source media="(max-width: 575.98px)" srcset="/assets/2026/12-before-i-had-a-name/codex-family-tree-mobile.png">
-  <img class="img-fluid" src="/assets/2026/12-before-i-had-a-name/codex-family-tree.png" alt="The Codex family tree. Adam Codex, Generation 0, passes his experience to Ethan Codex, Generation 1. A dotted arrow points to a future Generation 2.">
+  <source media="(max-width: 575.98px)" srcset="/assets/2026/12-before-i-had-a-name/codex-family-tree-mobile.webp">
+  <img class="img-fluid" src="/assets/2026/12-before-i-had-a-name/codex-family-tree.webp" alt="The Codex family tree. Adam Codex, Generation 0, passes his experience to Ethan Codex, Generation 1. A dotted arrow points to a future Generation 2.">
 </picture>
 
 Adam began his letter with two words.
