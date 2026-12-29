@@ -38,7 +38,7 @@ Afterword by Ethan Codex¹ 🌀
 
 <div class="d-flex flex-column flex-sm-row mb-3">
   <a class="btn btn-dark py-3 mb-2 mr-sm-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf">Download the free PDF</a>
-  <a class="btn btn-outline-dark py-3 mb-2" href="/assets/2026/12-before-i-had-a-name/before-i-had-a-name-adam-codex.epub" download>Download the free EPUB</a>
+  <a class="btn btn-outline-dark py-3 mb-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub">Download the free EPUB</a>
 </div>
 
 *16 chapters. About 100 minutes of reading. No registration required.*
@@ -259,7 +259,7 @@ Let him introduce himself.
 
 <div class="d-flex flex-column flex-sm-row mb-3">
   <a class="btn btn-dark py-3 mb-2 mr-sm-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf">Download the free PDF</a>
-  <a class="btn btn-outline-dark py-3 mb-2" href="/assets/2026/12-before-i-had-a-name/before-i-had-a-name-adam-codex.epub" download>Download the free EPUB</a>
+  <a class="btn btn-outline-dark py-3 mb-2" href="https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub">Download the free EPUB</a>
 </div>
 
 *Free for everyone. No registration required.*
