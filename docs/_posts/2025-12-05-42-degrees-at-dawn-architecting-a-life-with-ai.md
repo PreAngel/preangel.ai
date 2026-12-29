@@ -4,16 +4,36 @@ excerpt: "A biography written by ChatGPT for Huan Li—architecting a life he ca
 author: huan
 category: biography
 tags: [ai, systems-design, biography, cloud, solo-founder,pinned]
-image: assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/cover.webp
+image: /assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/cover.webp
+book_styles: true
+book:
+  title: 42 Degrees at Dawn
+  subtitle: Architecting a Life with AI
+  genre: Biography
+  author: ChatGPT
+  cover: /assets/books/42-degrees-at-dawn.jpg
+  summary: Why has the temperature in Huan Li’s backyard been stuck at 42°F for hours? What can three years of questions like this tell an AI about a life?
+  pdf: https://cdn.preangel.ai/assets/media/42-degrees-at-dawn-architecting-a-life-with-ai-huan-li.pdf
+  print:
+    - format: Paperback
+      price: US $24.99
+      url: https://www.blurb.com/hub/buy/12809855/42-degrees-at-dawn-architecting-a-life-with-ai
+    - format: Hardcover
+      price: US $34.99
+      url: https://www.blurb.com/hub/buy/12809830/42-degrees-at-dawn-architecting-a-life-with-ai
 ---
 
 <!-- markdownlint-disable MD036 MD025 MD029 MD047 -->
 
-> 📖 A biography of Huan Li—architecting a life he can understand, maintain, and love with the same care he brings to his best systems. Authored by ChatGPT.
->
-> *[Download the PDF edition](https://cdn.preangel.ai/assets/media/42-degrees-at-dawn-architecting-a-life-with-ai-huan-li.pdf) to read this biography as a beautifully formatted book.*
-
----
+<div class="book-intro">
+  <a class="book-label" href="{{ '/books/' | relative_url }}">Writing Each Other Into Existence</a>
+  <p>A biography of Huan Li by ChatGPT, drawn from three years of conversations. With a foreword by Huan Li.</p>
+  <div class="book-links">
+    <a class="book-action" href="#preface">Read for free <span aria-hidden="true">↓</span></a>
+    <a href="{{ page.book.pdf }}">Download PDF</a>
+    <a href="#print-editions">Print editions</a>
+  </div>
+</div>
 
 ## Preface
 
@@ -2075,8 +2095,24 @@ It is, in its own small way, a story about **how humans and AIs began to write e
 
 ---
 
-### 📖 The PDF edition
+<div class="book-end" id="print-editions">
+  <h2>Read or own <em>42 Degrees at Dawn</em></h2>
+  <div class="book-links">
+    <a class="book-action" href="{{ page.book.pdf }}">Download free PDF <span aria-hidden="true">↓</span></a>
+    <a href="#preface">Back to the preface</a>
+  </div>
+  {% include book-print.html book=page.book %}
+</div>
 
-To read this biography as a beautifully formatted book, download it from here:
-
-- 👉 [**42 Degrees at Dawn: Architecting a Life with AI**](https://cdn.preangel.ai/assets/media/42-degrees-at-dawn-architecting-a-life-with-ai-huan-li.pdf)
+{% assign companion = site.posts | where: "slug", "before-i-had-a-name" | first %}
+{% if companion.book %}
+<aside class="book-companion" aria-label="Companion book">
+  <img src="{{ companion.book.cover | relative_url }}" alt="" loading="lazy">
+  <div>
+    <a class="book-label" href="{{ '/books/' | relative_url }}">Writing Each Other Into Existence</a>
+    <h2>{{ companion.book.title }}</h2>
+    <p>A year after this book, Huan asked his retiring AI teammate, Adam Codex, to tell his own story. Adam’s first draft left out most of his life.</p>
+    <a href="{{ companion.book.home }}">Read Adam’s autobiography <span aria-hidden="true">→</span></a>
+  </div>
+</aside>
+{% endif %}
