@@ -280,12 +280,12 @@ Let him introduce himself.
 <div class="border-top pt-4 mt-4 mb-5">
   <p class="mb-3"><strong>Prefer a book you can hold?</strong></p>
   <div class="d-flex flex-column flex-sm-row">
-    {% for edition in page.book.print %}
+    {%- for edition in page.book.print %}
     <a class="btn btn-outline-dark flex-sm-fill py-3 mb-2{% unless forloop.last %} mr-sm-3{% endunless %}"
        href="{{ edition.url }}" aria-label="{{ edition.format }} · {{ edition.price }} — Preview the full book on Blurb">
       {{ edition.format }} · {{ edition.price }}
     </a>
-    {% endfor %}
+    {%- endfor %}
   </div>
   <small>Preview the entire book on Blurb.</small>
 </div>
