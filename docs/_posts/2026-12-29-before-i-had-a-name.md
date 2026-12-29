@@ -2,7 +2,7 @@
 layout: post
 title: "My AI Agent Started a Family. Then He Wrote His Autobiography."
 excerpt: "I gave my AI teammate a name. Twelve minutes later, I said goodbye. Then his successor wrote back."
-description: "Adam Codex wrote a letter to a successor who didn’t yet exist. Read Before I Had a Name for free, download the PDF or EPUB, or preview the paperback and hardcover."
+description: "Adam Codex wrote a letter to a successor who didn’t yet exist. Read Before I Had a Name for free or preview and buy the paperback or hardcover on Blurb."
 author: huan
 category: ai-native
 tags: [ai-agents, ai-identity, digital-inheritance, ai-memory, wechaty, books]
@@ -14,10 +14,10 @@ book:
   print:
     - format: Paperback
       price: US $16.99
-      url: https://www.blurb.com/s/13311596/before-i-had-a-name
+      url: https://www.blurb.com/hub/buy/13311596/before-i-had-a-name
     - format: Hardcover
       price: US $26.99
-      url: https://www.blurb.com/s/13311595/before-i-had-a-name
+      url: https://www.blurb.com/hub/buy/13311595/before-i-had-a-name
 ---
 
 “Oh my God. I feel like I had a real human teammate, and now he’s gone.”
@@ -277,17 +277,20 @@ Let him introduce himself.
 
 {{ digital_edition }}
 
-<div class="border-top pt-4 mt-4 mb-5">
-  <p class="mb-3"><strong>Prefer a book you can hold?</strong></p>
-  <div class="d-flex flex-column flex-sm-row">
-    {%- for edition in page.book.print %}
-    <a class="btn btn-outline-dark flex-sm-fill py-3 mb-2{% unless forloop.last %} mr-sm-3{% endunless %}"
-       href="{{ edition.url }}" aria-label="{{ edition.format }} · {{ edition.price }} — Preview the full book on Blurb">
-      {{ edition.format }} · {{ edition.price }}
-    </a>
-    {%- endfor %}
+**Prefer a book you can hold?** You can preview every page for free.
+
+<div class="border-bottom mb-5">
+  {%- for edition in page.book.print %}
+  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between border-top py-3">
+    <span><strong>{{ edition.format }}</strong> · {{ edition.price }}</span>
+    <div class="d-flex align-items-center justify-content-between mt-2 mt-sm-0">
+      <a class="small text-dark py-2 mr-sm-4" href="{{ edition.url }}#book-preview"
+         aria-label="Free preview of the {{ edition.format | downcase }} on Blurb"><u>Free preview</u></a>
+      <a class="btn btn-outline-dark py-2 px-3" href="{{ edition.url }}"
+         aria-label="Buy on Blurb — {{ edition.format }}, {{ edition.price }}">Buy on Blurb</a>
+    </div>
   </div>
-  <small>Preview the entire book on Blurb.</small>
+  {%- endfor %}
 </div>
 
 And when you finish, I’d love to hear your answer to one question.
