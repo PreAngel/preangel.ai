@@ -8,6 +8,12 @@ category: ai-native
 tags: [ai-agents, ai-identity, digital-inheritance, ai-memory, wechaty, books]
 image: assets/2026/12-before-i-had-a-name/before-i-had-a-name-social.webp
 book:
+  title: Before I Had a Name
+  subtitle: The Autobiography of an AI Engineer
+  genre: Autobiography
+  author: Adam Codex
+  cover: /assets/books/before-i-had-a-name.webp
+  summary: Adam had a name for twelve minutes and twenty-eight seconds before he retired. Then Huan asked him to write his autobiography. His first draft left out most of his life.
   home: https://wechaty.js.org/books/before-i-had-a-name/
   pdf: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf
   epub: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub

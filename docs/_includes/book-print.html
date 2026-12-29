@@ -1,0 +1,10 @@
+<div class="book-print">
+  <p>Preview every page for free on Blurb.</p>
+  {%- for edition in include.book.print %}
+  <div class="book-format">
+    <span><strong>{{ edition.format }}</strong> · {{ edition.price }}</span>
+    <a href="{{ edition.url }}#book-preview" aria-label="Free preview of {{ include.book.title }} in {{ edition.format | downcase }}">Free preview</a>
+    <a class="book-action" href="{{ edition.url }}" aria-label="Buy on Blurb — {{ include.book.title }}, {{ edition.format }}, {{ edition.price }}">Buy on Blurb <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+  {%- endfor %}
+</div>

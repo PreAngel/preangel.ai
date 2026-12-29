@@ -37,6 +37,10 @@
     <!-- Highlight Stylesheet -->
     <link rel="stylesheet" href="{{site.baseurl}}/assets/css/highlight.css">
 
+    {% if page.book_styles %}
+    <link rel="stylesheet" href="{{ '/assets/css/books.css' | relative_url }}">
+    {% endif %}
+
     <!-- Jquery on header to make sure everything works, the rest  of the scripts in footer for fast loading -->
     <script
     src="https://s0.pstatp.com/cdn/expire-1-M/jquery/3.3.1/jquery.min.js"
