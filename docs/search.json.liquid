@@ -9,8 +9,8 @@ Quotes everything via `jsonify` and avoids trailing commas.
 Excludes the generator page itself.
 {%- endcomment -%}
 {%- assign candidates = site.posts | concat: site.pages -%}
-{%- assign docs = candidates | where_exp: "d", "d.search != false and d.title" -%}
-{%- assign docs = docs | where_exp: "d", "d.url != '/search.json'" -%}
+{%- assign docs = candidates | where_exp: "d", "d.search != false" -%}
+{%- assign docs = docs | where_exp: "d", "d.title" -%}
 {
   "docs": [
   {%- for d in docs -%}
