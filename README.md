@@ -1,73 +1,70 @@
+# PreAngel.AI
 
-## Logo: The "Infinite Face" Monogram
+[Founder’s Journal](https://preangel.ai/) is Huan Li’s collection of essays,
+books and experiments with AI teammates. GitHub Pages builds `main/docs`.
 
-This is a continuous line design that forms an abstract "PA" while also resembling a friendly, winking face or a pair of eyes.
+Start with [DESIGN.md](DESIGN.md) for the visual philosophy and lessons from
+past releases. [AGENTS.md](AGENTS.md) is the short guide for coding agents.
 
-Pros:
+## Run the journal
 
-- Unique & Memorable: This is the most distinct and ownable design of the three. The face-like quality is unexpected and highly memorable.
-- Person + AI Synergy: It brilliantly captures the "Person + AI" concept by blending a human element (the face) with a technical one (the continuous loop). It feels approachable and collaborative.
-- Excellent Favicon: Its simple, contained shape and unique character make it an outstanding favicon that will stand out in a browser tab.
-
-Cons:
-- Playful Tone: The "face" interpretation gives it a slightly more playful and less "serious" corporate feel compared to the other two. This is a stylistic choice, not necessarily a negative.
-
-This final logo brilliantly captures the essence of PreAngel.AI:
-
-- The "Person + AI" Synergy: The continuous line elegantly fuses the letters 'P' and 'A' into a single, inseparable form, symbolizing the seamless partnership between the human founder and the AI co-founder system.
-- Human & Approachable: The subtle face and winking expression give the brand a unique, friendly, and benevolent character—a true "Angel" in the often cold world of technology.
-- Energetic & Distinctive Color: The "Cosmic Orange" is vibrant, creative, and confident. It stands out boldly against the sea of corporate blues common in the tech sector, signaling energy and new beginnings.
-- Ultimate Versatility: As discussed, this high-contrast, minimalist shape is ideal for all applications. It will look stunning as a large header on your website and remains perfectly recognizable as a tiny 16x16 pixel favicon in a browser tab.
-
-## Founder’s Journal
-
-Start with [The Founder’s Journal Design Philosophy](DESIGN.md) for the visual
-identity, reference pages, lessons from past releases and three-pass review.
-The instructions below cover implementation and testing.
-
-Essays live at `/essays/<slug>/`. The full Dawn manuscript lives in
-`_readings/dawn.md`. Set `discussion_number` when moving a page with an
-existing Giscus conversation.
-
-The Jekyll source lives in `docs/`. Edit `_data/navigation.yml` for shared links and
-`_data/projects.yml` for projects. The first three projects also appear on the homepage.
-The newest published essay leads the homepage. Order the supporting essays by slug
-in `_data/selections.yml`. Keep these presentation choices out of the topic lists.
-
-Give each post one category and one or two tags from `docs/_data/topics.yml`.
-Use the keys in front matter. The file supplies reader-facing labels for categories and
-topics. The categories are Startups, Engineering and Reflections. The tags are
-Company of One, AI Agents, Product Strategy, Open Source, Memory & Identity and Books.
-Use Books for writing about the collection. Keep its reader discussion separate
-from the Giscus thread for an individual essay.
-
-The collection, search results and print offers use the records in `_data/books.yml`.
-Use a catalog key in an essay’s `book` field. Keep chapter anchors stable. Use `book.home` for the landing page,
-`book.read` for the reading destination and
-`book.discussion` for the readers’ thread when available. The chapter list and
-chapter links for 42 Degrees at Dawn share `docs/_data/dawn.yml`.
-
-The header and footer share the original inline logo and Major Mono Display.
-Self-hosted Latin fonts come from Fontsource. Their license files are in
-`docs/assets/fonts/`.
-
-Keep the social preview in `image`. For a title card that repeats the byline,
-set `show_banner: false` and let the essay open with its first paragraph.
-For a letter, `title_break: " — "` displays the subtitle on a second line while
-keeping the original title in the feed, search results and social metadata.
-
-Use `_includes/asset-url.html` for local CSS, JavaScript and the search index.
-GitHub Pages supplies the commit revision. Local builds fall back to the build
-time. Returning readers get a new URL when the site changes.
-
-Run the link and publication checks from the repository root with Python 3.9+.
+Use Ruby 3.3 with Bundler, Python 3.12 and Chromium. The Jekyll, Markdown and
+sitemap versions are in [docs/Gemfile](docs/Gemfile).
 
 ```sh
-(cd docs && bundle exec jekyll build)
-python3 tests/check_site.py
+(cd docs && bundle install)
+python3 -m pip install playwright==1.56.0
+python3 -m playwright install chromium
+make serve
 ```
 
-To review scheduled posts, build into a separate directory outside the site source.
+Open <http://localhost:4000/>. Run `make build` for a static build or
+`make test` for the complete check. With a system browser, use
+`make test CHROMIUM=/usr/bin/chromium` instead.
+
+## Publish an essay
+
+Write one Markdown file in [docs/_posts](docs/_posts) named
+`YYYY-MM-DD-short-unique-slug.md`. The slug becomes `/essays/short-unique-slug/`.
+Keep it stable when revising a headline. Give the essay one category and one
+or two tags using [topic keys](docs/_data/topics.yml).
+
+```yaml
+---
+title: A title in the author’s voice
+date: 2027-07-01 00:00:00 -0700
+author: huan
+category: reflections
+tags: [memory-and-identity]
+excerpt: A short invitation to read.
+image: /assets/journal/desk.webp
+---
+```
+
+Use `show_banner: false` for a social card that repeats the headline. Set
+`title_break: " — "` to give a subtitle its own line. Add `book: adam` or
+`book: dawn` when referencing that volume’s catalog data.
+
+The latest published essay leads the homepage. Order the **Start here** list
+by slug in [selections.yml](docs/_data/selections.yml). Scheduled entries stay
+hidden until release. The archive lists every published essay so shared
+filters such as [AI Agents](https://preangel.ai/essays/?topic=ai-agents) apply
+across the whole journal.
+
+### Scheduling
+
+Schedule for midnight in California. Give the full timestamp and the correct
+UTC offset, `-0800` in winter or `-0700` in summer. The [publishing workflow](.github/workflows/publish.yml)
+checks at 07:07 and 08:07 UTC. It uses the last successful Pages build start
+time to catch up on missed releases. GitHub can delay scheduled runs.
+
+When a post is due the workflow asks the Pages API for a rebuild. It needs
+Pages write access and runs only on main. Keep branch-based Pages publishing
+enabled. For an authorized retry, run **Publish scheduled essays** on main.
+After a release, check the homepage, Essays, search, Atom feed and sitemap
+on the live domain.
+
+Preview scheduled posts outside the public site directory.
 
 ```sh
 preview=$(mktemp -d)
@@ -75,30 +72,42 @@ preview=$(mktemp -d)
 python3 tests/check_site.py "$preview" --future
 ```
 
-The checks expect a root deployment. They cover navigation, local links, anchors,
-the approved categories and tags, search results, the Atom feed and the pairing
-of Blurb store and preview links.
+## Content map
 
-The optional browser checks use Python Playwright and Chromium. They test a local
-build at five widths, cover search, chapter navigation and comments, and block
-external traffic. Pass `--chromium` to use an existing Chromium executable. Omit
-`--screenshots` for checks without captures.
+| To change | Edit |
+| --- | --- |
+| Shared navigation | [navigation.yml](docs/_data/navigation.yml) |
+| Projects and related stories | [projects.yml](docs/_data/projects.yml) |
+| Author identity and biography | [people](docs/_people), using the filename stem as the author key |
+| Public X handles | [social.yml](docs/_data/social.yml) |
+| Covers, print prices, download and reading links | [books.yml](docs/_data/books.yml) |
+| Dawn reading text | [dawn.md](docs/_readings/dawn.md) |
+| Chapter links and featured samples | [dawn.yml](docs/_data/dawn.yml) |
 
-```sh
-python3 -m pip install playwright
-python3 -m playwright install chromium
-python3 tests/check_reading.py docs/_site --screenshots "$HOME/journal-review"
-```
+The bookshelf and search index iterate over the catalog. A local manuscript
+lives in `_readings` and has its own address under `/books/`. Keep chapter
+IDs stable. Adam’s official book homepage remains on Wechaty. His book text
+is [#3738](https://github.com/wechaty/wechaty/discussions/3738) and the readers’
+discussion is [#3740](https://github.com/wechaty/wechaty/discussions/3740).
 
-Run `make test` after installing the Ruby bundle in `docs` and Playwright
-with Chromium. Use `make test CHROMIUM=/usr/bin/chromium` for a system browser.
+New essay comments use Giscus pathname mapping. Before moving a page with an
+existing thread, record its GitHub `discussion_number` in front matter.
+[Historical feed IDs](docs/_data/feed_ids.yml) let existing Atom subscribers
+recognize the same essays after the address change. New entries use their
+permanent URL.
 
-Schedule essays for midnight in California with a dated filename and explicit
-offset in front matter, e.g. `date: 2026-12-31 00:00:00 -0800`. Pages builds
-from `main/docs`. Actions checks at 07:07 and 08:07 UTC for due posts since
-the last successful Pages build. Runs can be delayed. To retry, run
-**Publish scheduled essays** on main.
+## Images and verification
 
-After adding or replacing artwork, run `python3 scripts/images.py` with
-ImageMagick installed. Commit the generated dimensions and responsive WebP
-files. GitHub Pages serves those variants directly.
+Place originals in `docs/assets`. For new or replaced artwork, run
+`python3 scripts/images.py` with ImageMagick installed. Commit the generated
+dimensions and WebP variants. Use [image.html](docs/_includes/image.html)
+for responsive slots. Self-hosted fonts and their licenses are in
+[docs/assets/fonts](docs/assets/fonts). Use [asset-url.html](docs/_includes/asset-url.html)
+for versioned CSS, JavaScript and search data.
+
+[Journal checks](.github/workflows/check.yml) builds the current and scheduled
+editions. The site checks cover internal links, search destinations, metadata,
+feed authors, book offers and the sitemap. Chromium tests exercise keyboard
+navigation, comments, chapter links, filters and responsive layouts. External
+services are blocked in those tests. Capture local screenshots with
+`python3 tests/check_reading.py docs/_site --screenshots /path/to/review`.

@@ -3,23 +3,18 @@ name: PreAngel
 description: Huan Li’s essays, books and projects on building a company of one with AI teammates.
 logo: assets/images/preangel-logo-orange.svg
 favicon: assets/images/favicon.ico
-url: https://PreAngel.AI
+url: https://preangel.ai
+image: /assets/journal/desk.webp
 baseurl:
 email: Hello@PreAngel.AI
 mailchimp-list: https://zixia.us4.list-manage.com/subscribe/post?u=a8584b55dea5aa8bbc14bd1a0&amp;id=d9899f0d70
-
-
-math:
-  enable_by_default: false
 
 include: ["_pages"]
 permalink: /essays/:title/
 
 # Plugins
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
-  - jekyll-seo-tag
 
 # Defaults
 defaults:
@@ -31,7 +26,7 @@ defaults:
       layout: post
       styles: [reading]
       comments: true
-      author: PreAngel
+      author: huan
 
   # all pages
   - scope:

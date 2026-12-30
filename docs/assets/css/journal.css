@@ -68,7 +68,7 @@
   --accent: #d75a24;
   --hot: #ad4319;
   --pale: #edf1e5;
-  --word: #6c757d;
+  --word: #6a737b;
   --logo: #d54a07;
   --line: color-mix(in srgb, var(--ink) 22%, transparent);
   --trim: color-mix(in srgb, var(--ink) 75%, var(--paper));
@@ -94,7 +94,7 @@
     --accent: light-dark(#d75a24, #f7a882);
     --hot: light-dark(#ad4319, #f7a882);
     --pale: light-dark(#edf1e5, #123541);
-    --word: light-dark(#6c757d, #dae0db);
+    --word: light-dark(#6a737b, #dae0db);
   }
 }
 * {

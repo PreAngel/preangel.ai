@@ -14,6 +14,10 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.ids = set()
+        self.meta = {}
+        self.headings = 0
+        self.schema = None
+        self.json_ld = False
         self.path = path
         markup = path.read_text(encoding="utf-8")
         assert "&lt;img src=" not in markup, f"{path} escaped a local image"
@@ -22,6 +26,14 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "meta":
+            self.meta[values.get("property") or values.get("name")] = values.get("content")
+        if tag == "h1":
+            self.headings += 1
+        if tag == "script":
+            self.json_ld = values.get("type") == "application/ld+json"
+        if tag == "img":
+            assert all(k in values for k in ("alt", "height", "width")), (self.path, values.get("src"))
         if "id" in values:
             name = values["id"]
             assert name not in self.ids, f"{self.path} repeats #{name}"
@@ -33,12 +45,30 @@ class Page(HTMLParser):
             if candidate.strip():
                 self.links.append(candidate.split()[0])
 
+    def handle_data(self, data):
+        if self.json_ld:
+            self.schema = json.loads(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.json_ld = False
+
 
 def check(root, future):
     pages = {file: Page(file) for file in root.rglob("*.html")}
+    sitemap = ElementTree.parse(root / "sitemap.xml")
+    listed = {node.text for node in sitemap.findall(".//{*}loc")}
+    assert "https://preangel.ai/buy-me-a-coffee.html" not in listed
     versions = set()
     for source, page in pages.items():
         base = "/" + source.relative_to(root).as_posix()
+        address = "https://preangel.ai" + base.removesuffix("index.html")
+        assert page.headings == 1, (source, page.headings)
+        assert page.schema["url"] == page.meta["og:url"] == address, source
+        assert (address in listed) == (page.meta.get("robots") != "noindex"), source
+        assert page.meta["description"] and page.meta["og:image"], source
+        image = urlsplit(page.meta["og:image"])
+        assert image.netloc and (root / image.path.lstrip("/")).is_file(), source
         for link in page.links:
             url = urlsplit(urljoin(base, link))
             if url.netloc or url.scheme:
@@ -73,6 +103,14 @@ def check(root, future):
                  for f in root.glob("essays/*/index.html")}
     assert sorted(published) == sorted(indexed)
     assert all(urlsplit(e.find("{*}link").get("href")).path in published for e in entries)
+    ids = [entry.findtext("{*}id") for entry in entries]
+    assert len(set(ids)) == len(ids) == min(len(published), 20)
+    for entry in entries:
+        path = urlsplit(entry.find("{*}link").get("href")).path
+        page = pages[root / path.lstrip("/") / "index.html"]
+        author = entry.findtext("{*}author/{*}name")
+        assert author and author == page.meta["author"] == page.schema["author"]["name"], path
+        assert page.schema["author"].get("url"), f"{path} needs a person record"
     assert not (root / "blog").exists()
     reader = pages[root / "books/42-degrees-at-dawn/read/index.html"]
     assert "what-should-an-ai-remember" in reader.ids
@@ -98,9 +136,14 @@ def check(root, future):
     dawn = pages[root / "books/42-degrees-at-dawn/index.html"]
     assert "/books/42-degrees-at-dawn/" in shelf.links
     assert any(link.endswith("#preface") for link in dawn.links)
-    for page, count in ((shelf, 4), (dawn, 2)):
+    assert dawn.schema["mainEntity"] in shelf.schema["hasPart"]
+    assert "https://github.com/wechaty/wechaty/discussions/3738" in shelf.links
+    adam = pages[root / "essays/before-i-had-a-name/index.html"]
+    assert "https://github.com/wechaty/wechaty/discussions/3740" in adam.links
+    for page, books in ((shelf, shelf.schema["hasPart"]), (dawn, [dawn.schema["mainEntity"]])):
+        offers = {edition["offers"]["url"] for book in books for edition in book["workExample"]}
         stores = {url for url in page.links if "blurb.com/hub/buy/" in url and "#" not in url}
-        assert len(stores) == count
+        assert stores == offers and len(stores) >= 2
         assert all(url + "#book-preview" in page.links for url in stores)
     print(f"Checked {len(pages)} pages and {len(published)} essays in {root}")
 

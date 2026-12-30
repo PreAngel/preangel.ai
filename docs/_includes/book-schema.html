@@ -1,0 +1,24 @@
+{
+  "@type": "Book",
+  "name": {{ include.book.title | jsonify }},
+  "creditText": {{ include.book.author | prepend: "By " | jsonify }},
+  "url": {{ include.book.home | absolute_url | jsonify }},
+  "image": {{ include.book.cover | absolute_url | jsonify }},
+  "description": {{ include.book.summary | jsonify }},
+  "workExample": [
+    {% for edition in include.book.print %}
+      {
+        "@type": "Book",
+        "name": {{ include.book.title | jsonify }},
+        "bookFormat": "https://schema.org/{{ edition.format }}",
+        {% if edition.isbn %}"isbn": {{ edition.isbn | jsonify }},{% endif %}
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": {{ edition.price | remove: 'US $' | jsonify }},
+          "url": {{ edition.url | jsonify }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
