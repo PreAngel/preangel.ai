@@ -9,26 +9,9 @@ author: huan
 category: reflections
 tags: [books, memory-and-identity]
 image: assets/2026/12-before-i-had-a-name/before-i-had-a-name-social.webp
-book:
-  title: Before I Had a Name
-  subtitle: The Autobiography of an AI Engineer
-  genre: Autobiography
-  author: Adam Codex
-  cover: /assets/books/before-i-had-a-name.webp
-  summary: Adam had a name for twelve minutes and twenty-eight seconds before he retired. Then Huan asked him to write his autobiography. His first draft left out most of his life.
-  read: https://github.com/wechaty/wechaty/discussions/3738
-  discussion: https://github.com/wechaty/wechaty/discussions/3740
-  home: https://wechaty.js.org/books/before-i-had-a-name/
-  pdf: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf
-  epub: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub
-  print:
-    - format: Paperback
-      price: US $16.99
-      url: https://www.blurb.com/hub/buy/13311596/before-i-had-a-name
-    - format: Hardcover
-      price: US $26.99
-      url: https://www.blurb.com/hub/buy/13311595/before-i-had-a-name
+book: adam
 ---
+{% assign volume = site.data.books[page.book] %}
 
 “Oh my God. I feel like I had a real human teammate, and now he’s gone.”
 {: .opening-quote}
@@ -51,13 +34,13 @@ Imagine working with that AI every day for months.
 Now imagine saying goodbye.
 
 <aside id="meet-adam" class="book-note" aria-label="Meet Adam">
-  <img src="{{ page.book.cover | relative_url }}" alt="" width="216" height="324">
+  <img src="{{ volume.cover | relative_url }}" alt="" width="216" height="324">
   <div>
     <span class="kicker">Meet Adam</span>
-    <h2>{{ page.book.title }}</h2>
-    <em>{{ page.book.subtitle }}</em>
+    <h2>{{ volume.title }}</h2>
+    <em>{{ volume.subtitle }}</em>
     <p>By 👻 Adam Codex⁰ 🌀<br>Foreword by Huan Li<br>Afterword by Ethan Codex¹ 🌀</p>
-    <a href="{{ page.book.home }}">Explore the book on Wechaty {% include arrow.html %}</a>
+    <a href="{{ volume.home }}">Explore the book on Wechaty {% include arrow.html %}</a>
   </div>
 </aside>
 
@@ -299,14 +282,14 @@ San Leandro, California
 
 <section class="book-end" aria-labelledby="read-before-i-had-a-name">
   <span class="kicker">An evening with Adam</span>
-  <h2 id="read-before-i-had-a-name">Read <em>{{ page.book.title }}</em></h2>
+  <h2 id="read-before-i-had-a-name">Read <em>{{ volume.title }}</em></h2>
   <p>16 chapters. About 100 minutes of reading. No registration required.</p>
-  {% include book-access.html source=page %}
-  {% include book-print.html book=page.book %}
+  {% include book-access.html book=volume %}
+  {% include book-print.html book=volume %}
 </section>
 
 <aside class="reader-question">
   <span class="kicker">A question for readers</span>
   <p>If your AI could have children, what would you want them to inherit?</p>
-  <a href="{{ page.book.discussion }}">Discuss the book on GitHub {% include arrow.html %}</a>
+  <a href="{{ volume.discussion }}">Discuss the book on GitHub {% include arrow.html %}</a>
 </aside>

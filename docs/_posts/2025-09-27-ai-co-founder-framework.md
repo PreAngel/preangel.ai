@@ -4,7 +4,6 @@ excerpt: "What if your startup team wasn’t just human? The AI Co-Founder Frame
 author: huan
 category: startups
 date: 2025-09-27
-selected: true
 tags: [ai-agents, company-of-one]
 image: assets/2025/09-ai-co-founder-framework/ai-co-founder-framework.webp
 ---
