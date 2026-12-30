@@ -1,0 +1,139 @@
+"""Check a root Jekyll build in Chromium, with all external requests blocked."""
+
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+ADAM = "/blog/2026/12/29/before-i-had-a-name/"
+DAWN = "/blog/2025/12/05/42-degrees-at-dawn-architecting-a-life-with-ai/"
+
+
+def exercise(page, origin, screenshots):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route("**/*", lambda route: route.continue_() if
+               route.request.url.startswith(origin + "/") else route.abort())
+
+    def visit(path):
+        response = page.goto(origin + path)
+        assert response.ok, path
+        page.evaluate("document.fonts.ready")
+
+    routes = {
+        "home": "/", "essay": ADAM, "contents": DAWN + "#table-of-contents",
+        "contact": "/contact.html", "archive": "/blog/", "books": "/books/",
+        "tags": "/tags.html", "playbook": "/playbook/#architecture",
+    }
+    for name, path in routes.items():
+        visit(path)
+        for width in (320, 390, 768, 1200, 1440):
+            height = 844 if width < 768 else 1000
+            page.set_viewport_size({"width": width, "height": height})
+            page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, width)
+            if name == "essay":
+                assert page.locator(".opening-quote").bounding_box()["y"] < height
+                assert page.locator(".book-end .cta").count() == 1
+                for link in page.locator(".book-end a").all():
+                    assert link.bounding_box()["height"] >= 44, (link.inner_text(), width)
+            if name == "contents":
+                assert page.locator(".chapter-index").evaluate("el => el.scrollWidth <= el.clientWidth")
+            if screenshots and width in (390, 1440):
+                if "#" in path:
+                    page.locator("#" + path.split("#")[1]).evaluate("el => el.scrollIntoView()")
+                page.screenshot(path=screenshots / f"{name}-{width}.png")
+
+    visit("/")
+    page.keyboard.press("Tab")
+    expect(page.locator(".skip")).to_be_focused()
+    page.keyboard.press("Enter")
+    page.keyboard.press("Tab")
+    expect(page.locator(".journal-intro .cta")).to_be_focused()
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#menu").click()
+    expect(page.locator("#navigation a").first).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(page.locator("#menu")).to_be_focused()
+    visit("/contact.html")
+    expect(page.locator("iframe")).to_have_count(0)
+    for label in ("Your name", "Email address", "Message"):
+        expect(page.get_by_label(label, exact=True)).to_be_visible()
+
+    visit(DAWN)
+    expect(page.locator("main h1")).to_have_count(1)
+    appendix = page.locator('h2[id^="appendix-"]')
+    assert appendix.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") > 24
+    chapters = page.locator(".chapter-index a").evaluate_all("items => items.map(a => a.hash)")
+    assert len(set(chapters)) == len(chapters) == 29
+    nav = page.locator(".chapter-nav")
+    expect(nav).to_have_count(len(chapters))
+    for i, anchor in enumerate(chapters):
+        title = page.locator(f'h3[id="{anchor[1:]}"]').inner_text()
+        assert title.startswith(f"{i + 1}. "), title
+        links = nav.nth(i).locator("a").evaluate_all("items => items.map(a => a.hash)")
+        assert links == chapters[max(0, i-1):i] + ["#table-of-contents"] + chapters[i+1:i+2]
+    page.locator(".chapter-index a").nth(16).click()
+    assert page.url.endswith(chapters[16])
+    nav.nth(16).get_by_text("Contents").click()
+    assert page.url.endswith("#table-of-contents")
+
+    visit("/search/")
+    for title, target in (("Before I Had a Name", "https://wechaty.js.org/books/before-i-had-a-name/"),
+                          ("42 Degrees at Dawn", "/books/42-degrees-at-dawn/")):
+        page.get_by_role("searchbox").fill(title)
+        expect(page.locator(".result").first).to_have_attribute("href", target)
+    visit("/tags.html#solo%20founder")
+    assert page.url.endswith("#company-of-one")
+    expect(page.locator(".archive h2")).to_have_count(6)
+    visit("/categories.html")
+    expect(page.locator(".archive h2")).to_have_count(3)
+
+    visit(ADAM)
+    summary = page.locator("#conversation summary")
+    client = page.locator('script[src="https://giscus.app/client.js"]')
+    expect(client).to_have_count(0)
+    page.locator("#theme").click()
+    expect(page.locator("#theme")).to_have_attribute("aria-pressed", "true")
+    summary.press("Enter")
+    expect(page.locator("#conversation [role=status]")).to_contain_text("could not load")
+    summary.click()
+    summary.click()
+    expect(client).to_have_count(1)
+    expect(client).to_have_attribute("data-mapping", "pathname")
+    expect(client).to_have_attribute("data-theme", "noborder_dark")
+    page.locator("#theme").click()
+    visit("/about/#giscus_thread")
+    expect(client).to_have_attribute("data-term", "about")
+    expect(client).to_have_attribute("data-mapping", "specific")
+    expect(client).to_have_attribute("data-theme", "noborder_light")
+    assert not errors, errors
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path, nargs="?", default=Path("docs/_site"))
+    parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--chromium", help="Use a system Chromium executable")
+    args = parser.parse_args()
+    if args.screenshots:
+        args.screenshots.mkdir(parents=True, exist_ok=True)
+    handler = partial(QuietHandler, directory=str(args.root.resolve()))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever, daemon=True).start()
+        browser = pw.chromium.launch(executable_path=args.chromium)
+        try:
+            exercise(browser.new_page(), f"http://127.0.0.1:{server.server_port}", args.screenshots)
+            print("Reading, navigation, responsive layout and comment fallback checks passed.")
+        finally:
+            browser.close()
+            server.shutdown()

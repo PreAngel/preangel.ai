@@ -60,3 +60,14 @@ python3 tests/check_site.py "$preview" --future
 
 The checks expect a root deployment. They cover navigation, local links, anchors,
 search results, the Atom feed and the pairing of Blurb store and preview links.
+
+The optional browser checks use Python Playwright and Chromium. They test a local
+build at five widths, cover search, chapter navigation and comments, and block
+external traffic. Pass `--chromium` to use an existing Chromium executable. Omit
+`--screenshots` for checks without captures.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tests/check_reading.py docs/_site --screenshots "$HOME/journal-review"
+```

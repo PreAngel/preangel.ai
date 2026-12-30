@@ -629,3 +629,19 @@ nav a {
   min-height: 330px;
   margin-block: 18px;
 }
+@media (max-width: 800px) {
+  .masthead nav a,
+  .colophon nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .masthead nav,
+  .extras,
+  .colophon nav {
+    row-gap: 6px;
+  }
+  .masthead nav a[aria-current]::after {
+    bottom: 4px;
+  }
+}

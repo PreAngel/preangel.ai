@@ -187,13 +187,17 @@
   color: var(--hot);
 }
 .next-story {
-  display: block;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 18px;
+  align-items: center;
   padding-block: 28px;
   border-block: 1px solid var(--line);
   font: 500 clamp(24px, 3vw, 31px)/1.25 var(--serif);
   letter-spacing: -.03em;
 }
 .next-story .kicker {
+  grid-column: 1 / -1;
   margin-bottom: 10px;
 }
 .reader-question {
@@ -284,7 +288,7 @@
 }
 @media (max-width: 650px) {
   .byline {
-    font-size: 13px;
+    font-size: 14px;
     gap: 10px;
   }
   .byline time,
@@ -293,6 +297,7 @@
   }
   .byline img {
     width: 30px;
+    height: 30px;
   }
   .article-head > img {
     margin: 25px auto;
@@ -366,7 +371,7 @@
 .chapter-nav {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   font: 600 15px/1.5 var(--sans);
   margin-block: 2em;
@@ -492,4 +497,50 @@
   position: absolute;
   top: 0;
   left: 0;
+}
+
+.sharing a,
+.subjects a,
+.topics a,
+.book-note a,
+.reader-question a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.sharing a {
+  border: 0;
+  min-width: 44px;
+  justify-content: center;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.book-note a {
+  gap: 6px;
+}
+@media (max-width: 650px) {
+  .sharing {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .article-meta {
+    display: block;
+  }
+  .subjects {
+    gap: 0 12px;
+  }
+  .byline a {
+    width: 100%;
+    justify-content: center;
+  }
+  .byline time {
+    border: none;
+    padding-left: 0;
+  }
+  .subscribe {
+    padding: 18px;
+  }
+  .chapter-nav {
+    font-size: 14px;
+  }
 }
