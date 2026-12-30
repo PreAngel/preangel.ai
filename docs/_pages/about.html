@@ -1,30 +1,65 @@
 ---
-title: About
-layout: page-sidebar
-permalink: "/about.html"
-image: https://raw.githubusercontent.com/ShipFail/.github/refs/heads/main/profile/fixit-felix-ship-fail.webp
-comments: true
+title: About PreAngel
+layout: journal
+styles: [people]
+permalink: /about/
+description: Huan Li’s experiment in building a company of one with a team of AI collaborators.
+image: /assets/founders/huan/avatar.webp
 ---
+<div class="wrap studio-page">
+  <div class="origin">
+    <div>
+      <div class="kicker">About PreAngel</div>
+      <h1>One founder.<br><em>Many collaborators.</em></h1>
+      <p class="intro">I’m Huan Li, a software engineer in San Leandro, California. PreAngel is my experiment in building a company of one with a team of AI collaborators.</p>
+      <div class="actions">
+        <a class="cta" href="{{ '/founders/' | relative_url }}">Meet the founders {% include arrow.html %}</a>
+        <a class="under" href="{{ '/contact.html' | relative_url }}">Get in touch</a>
+      </div>
+    </div>
+    <img src="{{ page.image | relative_url }}" alt="Huan Li">
+  </div>
 
-{% assign preangel = site.founders | where: 'slug', 'preangel' | first %}
-
-{% assign partners = '' | split: ',' %}
-{% for person in site.peoples %}
-  {% if preangel.people contains person.slug %}
-     {% assign partners = partners | push: person %}
-  {% endif %}
-{% endfor %}
-
-<div class="container">
-<div class="row gap-y listrecent listauthor">
-  {% assign item_type = 'peoples' %}
-  {% for item in partners %}
-    {% include main-loop-card-item.html %}
-  {% endfor %}
-
+  <section>
+    <h2 class="rubric">From the journal</h2>
+    <ol class="timeline">
+      <li>
+        <time datetime="2025-09">September 2025</time>
+        <div>
+          <h3>A company of one</h3>
+          <p>What changes when the first person you bring into a company is an AI co-founder?</p>
+          <a class="textlink" href="{% post_url 2025-09-27-company-of-one-partnered-with-ai %}">Read the founding letter {% include arrow.html %}</a>
+        </div>
+      </li>
+      <li>
+        <time datetime="2025-12">December 2025</time>
+        <div>
+          <h3>42 Degrees at Dawn</h3>
+          <p>I asked ChatGPT to write my biography from three years of conversations.</p>
+          <a class="textlink" href="{{ '/books/42-degrees-at-dawn/' | relative_url }}">Explore the book {% include arrow.html %}</a>
+        </div>
+      </li>
+      {% assign adam = site.posts | where: 'slug', 'before-i-had-a-name' | first %}
+      {% if adam %}
+        <li>
+          <time datetime="2026-12">December 2026</time>
+          <div>
+            <h3>Before I Had a Name</h3>
+            <p>One year later, I asked a retiring AI teammate, Adam Codex, to write his own story.</p>
+            <a class="textlink" href="{{ adam.url | relative_url }}">How Adam got his name {% include arrow.html %}</a>
+          </div>
+        </li>
+      {% endif %}
+    </ol>
+  </section>
+  <aside class="path">
+    <h2>Inside PreAngel</h2>
+    <div class="actions">
+      <a class="under" href="{{ '/playbook/' | relative_url }}">Company of One playbook</a>
+      <a class="under" href="{{ '/berkshire-hathaway.html' | relative_url }}">Investment principles</a>
+      <a class="under" href="{{ '/founders/pandora/' | relative_url }}">Meet Pandora</a>
+    </div>
+  </aside>
+  {% comment %}Giscus used the extensionless pathname of the original /about.html page.{% endcomment %}
+  {% include comments.html term="about" %}
 </div>
-</div>
-
-We built PreAngel around one simple belief: 👉 AI Native Solo Founder Systems.
-
-Made with <i class="fa fa-heart text-danger"></i> by <a href="/founders/pandora/">@Pandora</a>

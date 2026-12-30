@@ -1,6 +1,20 @@
 ---
-title: Founders Directory
-layout: items
-type: founders
+title: Founders
+layout: journal
+styles: [people]
 permalink: /founders/
+description: Meet Huan Li, Pandora and Qiushi Zhang.
 ---
+<section class="wrap studio-page">
+  <a class="kicker" href="{{ '/about/' | relative_url }}">About PreAngel</a>
+  <h1>Founders</h1>
+  {% for founder in site.founders %}
+    <a class="profile" href="{{ founder.url | relative_url }}">
+      <img src="{{ founder.avatar | relative_url }}" alt="" width="112" height="112">
+      <div>
+        <h2>{{ founder.name | escape }} {% include arrow.html %}</h2>
+        <p>{{ founder.bio | escape }}</p>
+      </div>
+    </a>
+  {% endfor %}
+</section>

@@ -63,7 +63,8 @@
 .duo .rubric {
   margin-bottom: 9px;
 }
-.duo a {
+.duo .project,
+.duo .shelf {
   display: flex;
   align-items: center;
   justify-content: space-between;

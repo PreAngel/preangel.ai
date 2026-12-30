@@ -1,526 +1,235 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PreAngel Manifesto – A Modern Berkshire for the AI Age</title>
-  <meta name="description" content="PreAngel LLC is a Berkshire-style, AI-native permanent capital company that reinvests all gains to build a compounding solo-founder engine." />
+---
+layout: journal
+permalink: /berkshire-hathaway.html
+title: PreAngel Manifesto – A Modern Berkshire for the AI Age
+description: PreAngel LLC is a Berkshire-style, AI-native permanent capital company that reinvests all gains to build a compounding solo-founder engine.
+styles: [reading]
+---
 
-  <link rel="icon" href="/assets/images/favicon.ico" sizes="any" />
-  <link rel="icon" href="/assets/images/preangel-icon.svg" type="image/svg+xml" />
+<article class="wrap reading">
+  <nav aria-label="Investment principles" class="topics">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#engine">Engine</a>
+    <a href="#compare">Berkshire × AI</a>
+    <a href="#principles">Principles</a>
+  </nav>
+  <div class="prose">
+    <section id="manifesto">
+      <div class="kicker">PreAngel Manifesto</div>
+      <h1>A Berkshire‑style holding company for the AI‑native era.</h1>
+      <p>
+        PreAngel LLC is a permanent capital company built by a solo founder with AI co‑founders. No
+        exits. No distributions. No &ldquo;fund lifecycle.&rdquo; All gains are reinvested inside a
+        single compounding engine that behaves like a modern Berkshire Hathaway for startups and
+        agents.
+      </p>
+      <p>
+        Where Warren Buffett used insurance float and industrial cash flows, PreAngel uses QSBS, AI
+        automation, and solo‑founder velocity to build an infinite runway of AI‑native companies.
+      </p>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet" />
+      <a href="#engine"> Explore the Investment Engine </a>
 
-  <script>
-    (function () {
-      const storageKey = 'preangel-theme';
+      <p>
+        PreAngel LLC is taxed as a C‑Corp, reinvests all gains, and has no plan to distribute cash
+        to its owner. All value lives and compounds inside the company.
+      </p>
 
-      function getStoredTheme() {
-        try {
-          const value = localStorage.getItem(storageKey);
-          if (value === 'light' || value === 'dark') return value;
-          if (value != null) localStorage.removeItem(storageKey);
-          return null;
-        } catch (_) {
-          return null;
-        }
-      }
+      <figure id="hero-video-panel">
+        <video
+          id="hero-video"
+          controls
+          playsinline
+          preload="metadata"
+          src="https://cdn.preangel.ai/assets/media/preangel-berkshire.mp4"
+        ></video>
+        <figcaption>The PreAngel Engine in Motion</figcaption>
+      </figure>
+    </section>
 
-      function setStoredTheme(value) {
-        try {
-          if (value) localStorage.setItem(storageKey, value);
-          else localStorage.removeItem(storageKey);
-        } catch (_) {
-          // ignore
-        }
-      }
+    <section id="engine">
+      <h2>The PreAngel Investment Engine</h2>
+      <p>
+        PreAngel is not a traditional fund. It is a permanent capital company with a Berkshire‑style
+        compounding strategy, adapted to an AI‑native, solo‑founder reality. The engine has four
+        flywheels.
+      </p>
 
-      function getSystemTheme() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
-      }
+      <article>
+        <h3>1 · Structure: C‑Corp Compounding with QSBS</h3>
+        <p>
+          PreAngel LLC is an LLC that has elected to be taxed as a C‑Corporation with the IRS. This
+          unlocks a clean, predictable tax regime:
+        </p>
+        <ul>
+          <li>QSBS gains on qualified startup shares can be 100% tax‑free inside PreAngel.</li>
+          <li>Non‑QSBS gains are taxed at a flat 21% corporate rate.</li>
+          <li>
+            No dividends are planned, so there is effectively no personal tax drag on compounding.
+          </li>
+        </ul>
+      </article>
 
-      function applyTheme(resolved) {
-        document.documentElement.classList.toggle('dark', resolved === 'dark');
-        document.documentElement.dataset.theme = resolved;
-        document.documentElement.style.colorScheme = resolved;
-      }
+      <article>
+        <h3>2 · Domain: AI‑Native, Solo‑Founder Friendly Bets</h3>
+        <p>PreAngel focuses on domains where AI and agents are not a feature but the foundation:</p>
+        <ul>
+          <li>Developer tools: FireGen, FirePRD, DocWhisper / ScribeFleet.</li>
+          <li>Creative AI: ReMic / RemixIt.art, video and media pipelines.</li>
+          <li>Solo‑founder systems: products designed to be run by one human + many agents.</li>
+        </ul>
+      </article>
 
-      const initial = getStoredTheme() || getSystemTheme();
-      applyTheme(initial);
+      <article>
+        <h3>3 · Operating Model: One Human, Many Agents</h3>
+        <p>Instead of hiring large teams, PreAngel treats AI as the default labor pool:</p>
+        <ul>
+          <li>
+            Agents for research, coding, testing, design, marketing, documentation, and support.
+          </li>
+          <li>
+            Human time is reserved for vision, judgment, and high‑bandwidth founder interaction.
+          </li>
+          <li>
+            This creates a portfolio of &ldquo;micro‑Berkshires&rdquo; operated by AI, guided by a
+            single architect.
+          </li>
+        </ul>
+      </article>
 
-      if (window.matchMedia) {
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
-        mq.addEventListener?.('change', () => {
-          if (!getStoredTheme()) applyTheme(getSystemTheme());
-        });
-      }
+      <article>
+        <h3>4 · Capital Policy: Never Sell the Golden Geese</h3>
+        <p>Borrowing from Buffett, PreAngel prefers long‑term ownership over quick flips:</p>
+        <ul>
+          <li>Hold AI‑native assets as long as they keep compounding value.</li>
+          <li>Use liquidity moments (QSBS exits, partial sales) only to upgrade the portfolio.</li>
+          <li>
+            All proceeds stay inside PreAngel and are redeployed into the next generation of AI
+            companies.
+          </li>
+        </ul>
+      </article>
+    </section>
 
-      window.__preangelTheme = {
-        get: () => getStoredTheme(),
-        getResolved: () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'),
-        set: (value) => {
-          const normalized = value === 'light' || value === 'dark' ? value : null;
-          if (!normalized) return;
-          setStoredTheme(normalized);
-          applyTheme(normalized);
-        },
-      };
-    })();
-  </script>
+    <section id="compare">
+      <h2>Berkshire Hathaway × PreAngel</h2>
+      <p>
+        PreAngel is consciously modeled as a Berkshire Hathaway for the AI age: same permanent
+        capital philosophy, different playground.
+      </p>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            brand: ["'Major Mono Display'", 'ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','Liberation Mono','Courier New','monospace'],
-          },
-        },
-      },
-    }
-  </script>
-</head>
-<body class="min-h-screen bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-  <style>
-    :root { --brand-logo-color: #D54A07; }
-  </style>
-  <!-- Page wrapper -->
-  <div class="min-h-screen flex flex-col">
-    <!-- Nav / Brand -->
-    <header class="border-b border-slate-200 dark:border-slate-800/70 bg-white/80 dark:bg-slate-950/70 backdrop-blur sticky top-0 z-30">
-      <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
-        <a href="/" class="flex items-center gap-3 group">
-          <span class="inline-flex" style="color: var(--brand-logo-color)">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 512 512"
-              class="h-7 w-7 block transition duration-150 group-hover:brightness-112 group-hover:saturate-112 group-hover:drop-shadow-[0_0_16px_rgba(31,155,255,0.40)]"
-              role="img"
-              aria-label="PreAngel logo"
-              focusable="false"
-            >
-              <path d="M 194.932 135.302 C 203.48 142.858 210.875 151.108 217.913 160.07 C 218.797 161.175 219.681 162.28 220.565 163.385 C 232.351 178.249 245.252 195.269 243.339 215.16 C 241.021 226.207 237.318 234.437 227.977 240.984 C 219.358 246.574 209.882 247.04 199.902 245.884 C 191.201 243.716 183.349 239.223 175.406 235.169 C 153.846 224.284 130.216 223.042 107.203 230.125 C 86.071 237.643 70.295 251.469 60.257 271.575 C 52.403 290.309 52.089 308.189 57.939 327.459 C 58.221 328.418 58.502 329.377 58.792 330.364 C 65.144 348.816 80.455 362.262 97.469 370.631 C 112.389 377.071 128.366 378.411 143.753 373.015 C 165.009 364.087 180.082 347.779 193.546 329.578 C 194.048 328.905 194.55 328.233 195.068 327.54 C 209.629 307.916 221.224 286.451 232.744 264.953 C 233.37 263.786 233.996 262.619 234.641 261.416 C 236.658 257.652 238.674 253.887 240.69 250.121 C 243.337 245.177 245.986 240.233 248.636 235.289 C 249.204 234.229 249.773 233.168 250.358 232.075 C 267.497 200.158 285.489 168.01 311.142 142.06 C 312.117 141.059 313.092 140.058 314.097 139.027 C 331.796 121.79 353.319 111.911 378.242 112.169 C 390.062 112.862 401.159 115.565 411.787 120.872 C 412.818 121.381 413.849 121.89 414.912 122.415 C 444.714 138.427 462.197 171.834 471.814 203.041 C 479.2 228.283 482.961 254.581 483.828 280.845 C 483.894 282.617 483.894 282.617 483.961 284.424 C 484.57 316.684 478.262 347.299 455.658 371.563 C 440.147 387.565 418.606 399.031 395.995 399.715 C 365.612 400.144 342.973 389.597 321.117 368.406 C 314.839 362.191 309.13 355.643 303.726 348.648 C 303.005 347.722 303.005 347.722 302.27 346.778 C 291.212 332.529 280.16 317.626 273.003 300.974 C 272.466 299.736 272.466 299.736 271.918 298.474 C 267.944 287.609 268.134 273.917 272.742 263.331 C 273.178 262.468 273.613 261.605 274.062 260.716 C 274.487 259.853 274.911 258.989 275.349 258.1 C 288.495 234.017 316.677 216.088 342.318 207.992 C 372.488 199.137 402.214 200.545 430.472 215.202 C 436.284 218.59 441.522 222.578 446.748 226.814 C 447.838 227.697 447.838 227.697 448.95 228.598 C 450.349 229.752 451.73 230.928 453.105 232.111 C 451.554 203.686 435.821 171.231 415.512 151.702 C 407.895 145.339 399.255 140.119 389.539 137.822 C 388.753 137.631 387.966 137.44 387.156 137.243 C 370.595 134.514 354.734 137.952 340.806 147.357 C 331.353 154.432 323.633 162.36 316.439 171.724 C 314.939 173.468 313.438 175.212 311.936 176.955 C 289.939 203.925 274.496 237.049 258.634 267.801 C 239.665 304.504 218.732 339.598 190.367 369.836 C 189.698 370.587 189.029 371.339 188.34 372.112 C 173.77 387.838 152.256 398.877 130.812 399.798 C 102.738 400.494 78.428 391.699 57.807 372.286 C 33.184 346.384 27.424 313.076 28.044 278.494 C 29.508 226.03 42.889 171.282 81.611 133.878 C 114.689 103.245 162.012 107.626 194.932 135.302 Z M 89.126 158.614 C 76.25 173.508 68.052 191.06 62.243 209.731 C 61.931 210.725 61.619 211.719 61.297 212.743 C 59.284 219.539 58.329 226.098 57.939 233.171 C 61.389 230.983 64.485 228.803 67.474 226.019 C 88.964 207.281 118.39 202.5 145.872 203.507 C 163.564 204.763 179.399 211.114 195.044 219.133 C 202.128 222.857 202.128 222.857 209.901 223.967 C 214.924 222.116 217.594 219.948 220.031 215.16 C 221.785 209.223 220.313 204.548 217.471 199.178 C 209.762 185.668 199.666 173.726 189.308 162.189 C 188.825 161.649 188.341 161.109 187.843 160.552 C 175.81 147.305 160.314 136.504 141.99 135.488 C 120.285 135.231 104.127 142.755 89.126 158.614 Z M 313.261 250.121 C 312.234 250.975 311.207 251.828 310.149 252.708 C 302.76 259.122 293.764 267.097 292.879 277.439 C 292.853 278.585 292.827 279.73 292.801 280.911 C 292.761 282.038 292.721 283.164 292.681 284.325 C 293.785 293.964 298.865 301.736 304.256 309.582 C 304.91 310.545 305.564 311.509 306.237 312.501 C 315.82 326.518 325.825 339.609 337.627 351.826 C 338.299 352.553 338.971 353.279 339.664 354.028 C 352.518 367.616 369.907 376.996 388.745 377.716 C 408.661 377.167 425.544 368.651 439.601 354.764 C 452.988 340.387 459.89 321.218 459.689 301.644 C 458.493 281.426 449.896 260.979 435.095 246.943 C 398.993 215.115 349.066 220.234 313.261 250.121 Z" fill="currentColor" />
-            </svg>
-          </span>
-          <div class="leading-tight">
-            <div class="font-brand text-[22px] font-normal tracking-[0.10em] text-slate-900 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-slate-50 transition-colors">PreAngel</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors">Solo Founder Systems · AI Co‑Founder</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-4">
-          <nav class="hidden sm:flex gap-6 text-xs text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em]">
-            <a href="#manifesto" class="hover:text-emerald-600 dark:hover:text-emerald-300">Manifesto</a>
-            <a href="#engine" class="hover:text-emerald-600 dark:hover:text-emerald-300">Engine</a>
-            <a href="#compare" class="hover:text-emerald-600 dark:hover:text-emerald-300">Berkshire × AI</a>
-            <a href="#principles" class="hover:text-emerald-600 dark:hover:text-emerald-300">Principles</a>
-          </nav>
+      <p>
+        Berkshire uses insurance float and industrial cash flows to compound over decades. PreAngel
+        uses QSBS, AI leverage, and solo‑founder velocity to do the same in software and agents.
+      </p>
 
-          <button
-            id="theme-toggle"
-            type="button"
-            class="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition"
-            aria-label="Theme"
-            title="Theme"
-          >
-            <span class="sr-only">Toggle theme</span>
-            <svg id="theme-icon-light" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"></path>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="M4.93 4.93 6.34 6.34"></path>
-              <path d="M17.66 17.66 19.07 19.07"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="M4.93 19.07 6.34 17.66"></path>
-              <path d="M17.66 6.34 19.07 4.93"></path>
-            </svg>
-            <svg id="theme-icon-dark" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Berkshire Hathaway</th>
+            <th>PreAngel LLC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Era</td>
+            <td>Industrial &amp; consumer economy of the 20th century.</td>
+            <td>AI‑native, software‑defined economy of the 21st century.</td>
+          </tr>
+          <tr>
+            <td>Founder Role</td>
+            <td>Buffett as investor &amp; capital allocator.</td>
+            <td>Huan as solo founder, architect, and capital allocator with AI co‑founders.</td>
+          </tr>
+          <tr>
+            <td>Labor Model</td>
+            <td>Human‑heavy, large operating companies.</td>
+            <td>One human, many agents. Human attention is the scarce asset.</td>
+          </tr>
+          <tr>
+            <td>Capital Source</td>
+            <td>Insurance float, retained earnings.</td>
+            <td>Founder capital, product revenue, startup equity, AI leverage.</td>
+          </tr>
+          <tr>
+            <td>Tax Edge</td>
+            <td>Corporate compounding, minimal dividends.</td>
+            <td>Same corporate compounding + QSBS 0% exits on qualifying startup stock.</td>
+          </tr>
+          <tr>
+            <td>Time Horizon</td>
+            <td>&ldquo;Our favorite holding period is forever.&rdquo;</td>
+            <td>Same. But applied to AI‑native products and agent ecosystems.</td>
+          </tr>
+          <tr>
+            <td>Risk Profile</td>
+            <td>Low volatility, massive capital, slower moves.</td>
+            <td>Higher volatility, smaller base, faster iteration and learning.</td>
+          </tr>
+          <tr>
+            <td>Primary Advantage</td>
+            <td>Scale, reputation, access to mega‑deals.</td>
+            <td>Speed, AI leverage, early access to frontier founders and protocols.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-    <!-- Hero -->
-    <main class="flex-1">
-      <!-- Hero: v3 split-screen video (right) -->
-      <section class="border-b border-slate-200 dark:border-slate-800/70 bg-white dark:bg-slate-950" id="manifesto">
-        <div class="mx-auto max-w-6xl px-4 py-16 lg:py-20 grid gap-10 lg:grid-cols-2 items-center">
-          <!-- Left: solid background text -->
-          <div class="relative z-10">
-            <p class="text-xs font-semibold tracking-[0.22em] text-emerald-700/80 dark:text-emerald-300/80 mb-4 uppercase">PreAngel Manifesto</p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight mb-4">
-              A <span class="text-emerald-700 dark:text-emerald-300">Berkshire‑style</span> holding company<br class="hidden sm:block" />
-              for the <span class="text-cyan-700 dark:text-cyan-300">AI‑native</span> era.
-            </h1>
-            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-              PreAngel LLC is a permanent capital company built by a solo founder with AI co‑founders.
-              No exits. No distributions. No &ldquo;fund lifecycle.&rdquo; All gains are reinvested inside a single
-              compounding engine that behaves like <span class="font-semibold">a modern Berkshire Hathaway for startups and agents</span>.
-            </p>
-            <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-              Where Warren Buffett used insurance float and industrial cash flows, PreAngel uses
-              <span class="font-medium text-slate-900 dark:text-slate-200">QSBS, AI automation, and solo‑founder velocity</span> to build an infinite runway of
-              AI‑native companies.
-            </p>
-            <div class="flex flex-wrap items-center gap-4 mt-4">
-              <a href="#engine" class="inline-flex items-center justify-center rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 hover:bg-emerald-300 transition">
-                Explore the Investment Engine
-              </a>
-              <div class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">
-                PreAngel LLC is taxed as a C‑Corp, reinvests all gains, and has <span class="font-semibold text-slate-900 dark:text-slate-200">no plan to distribute
-                cash to its owner</span>. All value lives and compounds inside the company.
-              </div>
-            </div>
-          </div>
+    <section id="principles">
+      <h2>PreAngel Principles</h2>
+      <p>
+        These are the non‑negotiable rules that guide every PreAngel decision. They combine
+        Buffett’s discipline with an AI‑native, solo‑founder mindset.
+      </p>
 
-          <!-- Right: video panel -->
-          <div class="relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-[0_0_80px_rgba(16,185,129,0.25)] dark:shadow-[0_0_80px_rgba(16,185,129,0.35)] cursor-pointer" id="hero-video-panel">
-            <video
-              id="hero-video"
-              class="absolute inset-0 w-full h-full object-cover"
-              src="https://cdn.preangel.ai/assets/media/preangel-berkshire.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              poster="/assets/berkshire-hero-poster.jpg"
-            ></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/20 to-transparent dark:from-slate-950/70 dark:via-slate-950/30"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between text-[11px] pointer-events-none">
-              <div class="text-white/95 font-semibold tracking-tight">
-                The PreAngel Engine in Motion
-              </div>
-              <span id="hero-video-audio-pill" class="inline-flex items-center gap-1 rounded-full bg-white/70 dark:bg-slate-950/70 px-3 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 dark:border-emerald-500/40 backdrop-blur">
-                <span id="hero-video-audio-icon" aria-hidden="true">🔇</span>
-                <span id="hero-video-audio-label">Tap to Unmute</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <h3>1 · Permanent Capital</h3>
+      <p>
+        No LPs. No forced exits. No artificial deadlines. PreAngel is designed to exist and compound
+        for decades, not fund cycles.
+      </p>
 
-      <!-- The Engine Section -->
-      <section class="border-b border-slate-200 dark:border-slate-800/70 bg-slate-50 dark:bg-slate-950" id="engine">
-        <div class="mx-auto max-w-6xl px-4 py-14 lg:py-18">
-          <div class="max-w-2xl mb-8">
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">The PreAngel Investment Engine</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              PreAngel is not a traditional fund. It is a <span class="font-semibold">permanent capital company</span> with a
-              Berkshire‑style compounding strategy, adapted to an AI‑native, solo‑founder reality. The engine has
-              four flywheels.
-            </p>
-          </div>
+      <h3>2 · One Brain, Many Agents</h3>
+      <p>
+        The scarce resource is Huan’s judgment, not headcount. Everything else is delegated to
+        agents and automation.
+      </p>
 
-          <div class="grid gap-6 md:grid-cols-2">
-            <!-- Flywheel 1 -->
-            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5">
-              <h3 class="text-sm font-semibold mb-1">1 · Structure: C‑Corp Compounding with QSBS</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
-                PreAngel LLC is an LLC that has elected to be taxed as a C‑Corporation with the IRS. This unlocks a clean,
-                predictable tax regime:
-              </p>
-              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
-                <li><span class="font-semibold">QSBS gains</span> on qualified startup shares can be 100% tax‑free <span class="text-slate-500 dark:text-slate-400">inside</span> PreAngel.</li>
-                <li>Non‑QSBS gains are taxed at a flat <span class="font-semibold">21% corporate rate</span>.</li>
-                <li>No dividends are planned, so there is effectively <span class="font-semibold">no personal tax drag</span> on compounding.</li>
-              </ul>
-            </article>
+      <h3>3 · Tax‑Aware by Design</h3>
+      <p>
+        Use the structure the law provides: C‑Corp compounding, QSBS where possible, and no
+        distributions that leak compounding power.
+      </p>
 
-            <!-- Flywheel 2 -->
-            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5">
-              <h3 class="text-sm font-semibold mb-1">2 · Domain: AI‑Native, Solo‑Founder Friendly Bets</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
-                PreAngel focuses on domains where AI and agents are not a feature but the foundation:
-              </p>
-              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
-                <li>Developer tools: FireGen, FirePRD, DocWhisper / ScribeFleet.</li>
-                <li>Creative AI: ReMic / RemixIt.art, video and media pipelines.</li>
-                <li>Solo‑founder systems: products designed to be run by one human + many agents.</li>
-              </ul>
-            </article>
+      <h3>4 · AI‑Native or Nothing</h3>
+      <p>
+        PreAngel backs products where AI is structural, not ornamental. If AI disappeared, the
+        product should not make sense.
+      </p>
 
-            <!-- Flywheel 3 -->
-            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5">
-              <h3 class="text-sm font-semibold mb-1">3 · Operating Model: One Human, Many Agents</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
-                Instead of hiring large teams, PreAngel treats AI as the default labor pool:
-              </p>
-              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
-                <li>Agents for research, coding, testing, design, marketing, documentation, and support.</li>
-                <li>Human time is reserved for vision, judgment, and high‑bandwidth founder interaction.</li>
-                <li>This creates a portfolio of &ldquo;micro‑Berkshires&rdquo; operated by AI, guided by a single architect.</li>
-              </ul>
-            </article>
+      <h3>5 · Write It Down</h3>
+      <p>
+        Like Berkshire’s annual letters, PreAngel expresses its thinking in writing: memos,
+        blueprints, and manifestos that compound insight, not just capital.
+      </p>
 
-            <!-- Flywheel 4 -->
-            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5">
-              <h3 class="text-sm font-semibold mb-1">4 · Capital Policy: Never Sell the Golden Geese</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
-                Borrowing from Buffett, PreAngel prefers <span class="font-semibold">long‑term ownership</span> over quick flips:
-              </p>
-              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
-                <li>Hold AI‑native assets as long as they keep compounding value.</li>
-                <li>Use liquidity moments (QSBS exits, partial sales) only to upgrade the portfolio.</li>
-                <li>All proceeds stay inside PreAngel and are redeployed into the next generation of AI companies.</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
+      <h3>6 · Infinite Game</h3>
+      <p>
+        PreAngel is not optimizing for a single exit or a single company. It is optimizing for the
+        next decision, the next decade, and the next generation of founders and agents.
+      </p>
+    </section>
 
-      <!-- Berkshire vs PreAngel Comparison -->
-      <section class="border-b border-slate-200 dark:border-slate-800/70 bg-white dark:bg-slate-950/95" id="compare">
-        <div class="mx-auto max-w-6xl px-4 py-14 lg:py-18">
-          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
-            <div class="max-w-xl">
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">Berkshire Hathaway × PreAngel</h2>
-              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                PreAngel is consciously modeled as a <span class="font-semibold">Berkshire Hathaway for the AI age</span>:
-                same permanent capital philosophy, different playground.
-              </p>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm md:text-right">
-              Berkshire uses insurance float and industrial cash flows to compound over decades.
-              PreAngel uses QSBS, AI leverage, and solo‑founder velocity to do the same in software and agents.
-            </p>
-          </div>
+    <section>
+      <h2>The PreAngel Thesis</h2>
+      <p>
+        A single founder with a fleet of AI agents, armed with permanent capital and a
+        Berkshire‑style discipline, can build an investment engine that outlasts hype cycles and
+        fashions.
+      </p>
 
-          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
-            <table class="min-w-full text-xs text-left">
-              <thead class="bg-slate-50 dark:bg-slate-900/80 text-slate-500 dark:text-slate-400 uppercase tracking-[0.16em]">
-                <tr>
-                  <th class="px-4 py-3"></th>
-                  <th class="px-4 py-3">Berkshire Hathaway</th>
-                  <th class="px-4 py-3">PreAngel LLC</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-slate-800/80">
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Era</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Industrial &amp; consumer economy of the 20th century.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">AI‑native, software‑defined economy of the 21st century.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Founder Role</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Buffett as investor &amp; capital allocator.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Huan as solo founder, architect, and capital allocator with AI co‑founders.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Labor Model</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Human‑heavy, large operating companies.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">One human, many agents. Human attention is the scarce asset.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Capital Source</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Insurance float, retained earnings.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Founder capital, product revenue, startup equity, AI leverage.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Tax Edge</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Corporate compounding, minimal dividends.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Same corporate compounding + QSBS 0% exits on qualifying startup stock.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Time Horizon</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">&ldquo;Our favorite holding period is forever.&rdquo;</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Same. But applied to AI‑native products and agent ecosystems.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Risk Profile</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Low volatility, massive capital, slower moves.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Higher volatility, smaller base, faster iteration and learning.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-200">Primary Advantage</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Scale, reputation, access to mega‑deals.</td>
-                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Speed, AI leverage, early access to frontier founders and protocols.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Principles Section -->
-      <section class="bg-slate-50 dark:bg-slate-950" id="principles">
-        <div class="mx-auto max-w-6xl px-4 py-14 lg:py-18">
-          <div class="max-w-2xl mb-8">
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">PreAngel Principles</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              These are the non‑negotiable rules that guide every PreAngel decision. They combine Buffett’s discipline
-              with an AI‑native, solo‑founder mindset.
-            </p>
-          </div>
-
-          <div class="grid gap-6 md:grid-cols-3 text-xs text-slate-700 dark:text-slate-200">
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col gap-2">
-              <h3 class="font-semibold text-sm">1 · Permanent Capital</h3>
-              <p class="text-slate-600 dark:text-slate-300">
-                No LPs. No forced exits. No artificial deadlines. PreAngel is designed to exist and compound for decades,
-                not fund cycles.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col gap-2">
-              <h3 class="font-semibold text-sm">2 · One Brain, Many Agents</h3>
-              <p class="text-slate-600 dark:text-slate-300">
-                The scarce resource is Huan’s judgment, not headcount. Everything else is delegated to agents and
-                automation.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col gap-2">
-              <h3 class="font-semibold text-sm">3 · Tax‑Aware by Design</h3>
-              <p class="text-slate-600 dark:text-slate-300">
-                Use the structure the law provides: C‑Corp compounding, QSBS where possible, and no distributions that
-                leak compounding power.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col gap-2">
-              <h3 class="font-semibold text-sm">4 · AI‑Native or Nothing</h3>
-              <p class="text-slate-600 dark:text-slate-300">
-                PreAngel backs products where AI is structural, not ornamental. If AI disappeared, the product should not
-                make sense.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col gap-2">
-              <h3 class="font-semibold text-sm">5 · Write It Down</h3>
-              <p class="text-slate-600 dark:text-slate-300">
-                Like Berkshire’s annual letters, PreAngel expresses its thinking in writing: memos, blueprints, and
-                manifestos that compound insight, not just capital.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col gap-2">
-              <h3 class="font-semibold text-sm">6 · Infinite Game</h3>
-              <p class="text-slate-600 dark:text-slate-300">
-                PreAngel is not optimizing for a single exit or a single company. It is optimizing for the next decision,
-                the next decade, and the next generation of founders and agents.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Outro -->
-      <section class="border-t border-slate-200 dark:border-slate-800/70 bg-white dark:bg-slate-950">
-        <div class="mx-auto max-w-6xl px-4 py-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-slate-500 dark:text-slate-400 mb-1">The PreAngel Thesis</p>
-            <p class="text-sm text-slate-700 dark:text-slate-200 max-w-xl">
-              A single founder with a fleet of AI agents, armed with permanent capital and a Berkshire‑style discipline,
-              can build an investment engine that outlasts hype cycles and fashions.
-            </p>
-          </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">
-            This page is a living manifesto. As PreAngel learns, experiments, and compounds, so will this document.
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="border-t border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950/90">
-      <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
-        <div>© <span id="year-span"></span> PreAngel LLC · Permanent Capital for AI‑Native Builders</div>
-        <div>Inspired by Berkshire Hathaway, reimagined for the agent era.</div>
-      </div>
-    </footer>
+      This page is a living manifesto. As PreAngel learns, experiments, and compounds, so will this
+      document.
+    </section>
   </div>
-
-  <script>
-    // Simple current year injection
-    document.getElementById('year-span').textContent = new Date().getFullYear();
-
-    // Theme toggle (light ↔ dark)
-    (function () {
-      var btn = document.getElementById('theme-toggle');
-      if (!btn || !window.__preangelTheme) return;
-
-      var icons = {
-        light: document.getElementById('theme-icon-light'),
-        dark: document.getElementById('theme-icon-dark'),
-      };
-
-      function setIcon(mode) {
-        Object.keys(icons).forEach(function (k) {
-          if (icons[k]) icons[k].classList.add('hidden');
-        });
-        var active = icons[mode] || icons.light;
-        if (active) active.classList.remove('hidden');
-      }
-
-      function label(mode) {
-        if (mode === 'light') return 'Theme: Light';
-        if (mode === 'dark') return 'Theme: Dark';
-        return 'Theme';
-      }
-
-      function update() {
-        var mode = window.__preangelTheme.getResolved();
-        setIcon(mode);
-        var text = label(mode);
-        btn.setAttribute('aria-label', text);
-        btn.setAttribute('title', text);
-      }
-
-      btn.addEventListener('click', function () {
-        var mode = window.__preangelTheme.getResolved();
-        var next = mode === 'dark' ? 'light' : 'dark';
-        window.__preangelTheme.set(next);
-        update();
-      });
-
-      update();
-    })();
-
-    // Hero video click-to-mute/unmute toggle (same as v3 variant)
-    (function () {
-      var panel = document.getElementById('hero-video-panel');
-      var video = document.getElementById('hero-video');
-      var pill  = document.getElementById('hero-video-audio-pill');
-
-      if (!panel || !video || !pill) return;
-
-      panel.addEventListener('click', function () {
-        // Toggle muted state
-        var willUnmute = video.muted;
-        video.muted = !video.muted;
-
-        // If unmuting, try to play in case autoplay was blocked
-        if (willUnmute) {
-          var p = video.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(function () { /* ignore autoplay errors */ });
-          }
-        }
-
-        // Update pill label & icon
-        var label = document.getElementById('hero-video-audio-label');
-        var icon  = document.getElementById('hero-video-audio-icon');
-        if (label && icon) {
-          if (video.muted) {
-            label.textContent = 'Tap to Unmute';
-            icon.textContent  = '🔇';
-          } else {
-            label.textContent = 'Tap to Mute';
-            icon.textContent  = '🔊';
-          }
-        }
-
-        // Brief border glow animation
-        panel.classList.remove('ring-2', 'ring-emerald-400/80');
-        void panel.offsetWidth; // force reflow to restart animation
-        panel.classList.add('ring-2', 'ring-emerald-400/80');
-        setTimeout(function () {
-          panel.classList.remove('ring-2', 'ring-emerald-400/80');
-        }, 250);
-      });
-    })();
-  </script>
-</body>
-</html>
+</article>

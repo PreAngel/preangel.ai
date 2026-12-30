@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy
+styles: [reading]
 permalink: /privacy-policy.html
 ---
 
