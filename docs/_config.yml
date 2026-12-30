@@ -22,7 +22,6 @@ permalink: /essays/:title/
 plugins:
   - jekyll-feed
   - jekyll-sitemap
-  - jekyll-paginate
   - jekyll-seo-tag
 
 # Defaults
@@ -57,10 +56,6 @@ highlighter: rouge
 kramdown:
   math_engine: mathjax
 
-# Paginate
-paginate: 15
-paginate_path: /essays/page:num/
-
 # Exclude metadata and development time dependencies (like Grunt plugins)
 exclude:
   - Gemfile
@@ -71,6 +66,8 @@ exclude:
   - node_modules
 
 collections:
+  readings:
+    output: true
   people:
     output: true
     permalink: /about/:path/

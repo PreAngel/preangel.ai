@@ -7,18 +7,24 @@ description: Notes on building a company of one, working with AI teammates and t
 <section class="wrap archive">
   <div class="kicker">The founder’s journal</div>
   <h1>Essays</h1>
-  <div class="topics">
+  <nav class="topics filters" aria-label="Filter essays" hidden>
+    <a href="{{ page.url | relative_url }}" data-filter="">All</a>
     {% for category in site.data.topics.categories %}
-      <a href="{{ '/categories.html' | relative_url }}#{{ category[0] }}">{{ category[1].label | escape }}</a>
+      <a href="?topic={{ category[0] }}" data-filter="{{ category[0] }}">{{ category[1].label }}</a>
     {% endfor %}
-    <a href="{{ '/tags.html' | relative_url }}">Tags</a>
-    <a href="{{ '/search/' | relative_url }}">Search</a>
-  </div>
-  {% assign entries = paginator.posts | default: site.posts %}
-  {% for post in entries %}
-    {% if forloop.first and paginator.page == 1 %}
-      <a class="issue" href="{{ post.url | relative_url }}">
-        <img src="{{ post.illustration | default: post.image | relative_url }}" alt="" {% if post.illustration %}class="paint"{% endif %}>
+    <select aria-label="Browse by topic">
+      <option value="">All topics</option>
+      {% for topic in site.data.topics.tags %}
+        <option value="{{ topic[0] }}">{{ topic[1].label }}</option>
+      {% endfor %}
+    </select>
+  </nav>
+  <p class="filter-summary" role="status" hidden></p>
+  {% for post in site.posts %}
+    {% if forloop.first %}
+      <a class="issue" data-topics="{{ post.categories | concat: post.tags | join: ' ' }}" href="{{ post.url | relative_url }}">
+        {% assign art = post.illustration | default: post.image | default: site.image %}
+        {% if art %}<img src="{{ art | relative_url }}" alt="" {% if post.illustration %}class="paint"{% endif %}>{% endif %}
         <div>
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
           <h2>{{ post.title | escape }}</h2>
@@ -30,8 +36,8 @@ description: Notes on building a company of one, working with AI teammates and t
     {% endif %}
   {% endfor %}
   <div class="actions">
-    {% if paginator.previous_page %}<a class="under" href="{{ paginator.previous_page_path | relative_url }}">← Newer essays</a>{% endif %}
-    {% if paginator.next_page %}<a class="under" href="{{ paginator.next_page_path | relative_url }}">Older essays →</a>{% endif %}
+    <a class="under" href="{{ '/search/' | relative_url }}">Search the journal</a>
     <a class="under" href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
   </div>
 </section>
+<script src="{% include asset-url.html path='/assets/js/essays.js' %}" defer></script>

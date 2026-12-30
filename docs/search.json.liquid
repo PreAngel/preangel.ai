@@ -3,31 +3,22 @@ layout: null
 permalink: /search.json
 sitemap: false
 ---
-{%- comment -%}
-Generate a single JSON index for client-side search.
-Quotes everything via `jsonify` and avoids trailing commas.
-Excludes the generator page itself.
-{%- endcomment -%}
-{%- assign candidates = site.posts | concat: site.pages -%}
-{%- assign docs = candidates | where_exp: "d", "d.search != false" -%}
-{%- assign docs = docs | where_exp: "d", "d.title" -%}
-{
-  "docs": [
-  {%- for d in docs -%}
-    {%- assign book = site.data.books[d.book] -%}
-    {%- assign title = d.title | default: d.name | default: d.url -%}
+{% assign candidates = site.posts | concat: site.pages | where_exp: "d", "d.search != false" | where_exp: "d", "d.title" %}
+{"docs": [
+  {% for d in candidates %}
+    {% assign author = site.people | where: "slug", d.author | first %}
+    {% assign book = site.data.books[d.book] %}
     {
-      "title": {{ title | jsonify }},
       "kind": "{% if d.layout == 'post' %}Essay{% else %}Page{% endif %}",
+      "title": {{ d.title | jsonify }},
       "url": {{ d.url | relative_url | jsonify }},
       "tags": {{ d.tags | jsonify }},
       "categories": {{ d.categories | jsonify }},
-      "keywords": [{{ d.author | jsonify }}, {{ book.title | jsonify }}, {{ book.author | jsonify }}, {{ d.description | jsonify }}],
+      "keywords": [{{ author.name | jsonify }}, {{ book.title | jsonify }}, {{ book.author | jsonify }}, {{ d.description | jsonify }}],
       "excerpt": {{ d.excerpt | default: d.description | strip_html | normalize_whitespace | truncate: 220 | jsonify }}
-    }
-    {%- unless forloop.last -%},{%- endunless -%}
-  {%- endfor -%}
-  {%- for pair in site.data.books -%}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+  {% for pair in site.data.books %}
     {% assign book = pair[1] %}
     ,{
       "kind": "Book",
@@ -36,6 +27,31 @@ Excludes the generator page itself.
       "keywords": [{{ book.author | jsonify }}, {{ book.subtitle | jsonify }}, "books"],
       "excerpt": {{ book.summary | jsonify }}
     }
-  {%- endfor -%}
-  ]
-}
+  {% endfor %}
+  {% for person in site.people %}
+    ,{"kind":"Person","title":{{ person.name | jsonify }},"url":{{ person.url | relative_url | jsonify }},"excerpt":{{ person.role | jsonify }}}
+  {% endfor %}
+  {% for project in site.data.projects %}
+    ,{"kind":"Project","title":{{ project.name | jsonify }},"url":{{ project.url | jsonify }},"excerpt":{{ project.description | jsonify }}}
+  {% endfor %}
+  {% comment %}Jekyll renders collection documents before pages. Use the actual heading IDs, including duplicate suffixes.{% endcomment %}
+  {% assign works = site.posts | concat: site.readings %}
+  {% for work in works %}
+    {% assign headings = work.content | split: '<h' %}
+    {% for heading in headings offset:1 %}
+      {% assign tag = heading | split: '>' | first %}
+      {% assign level = tag | slice: 0 %}
+      {% unless tag contains 'id="' %}{% continue %}{% endunless %}
+      {% unless level == '2' or level == '3' or level == '4' %}{% continue %}{% endunless %}
+      {% assign id = tag | split: 'id="' | last | split: '"' | first %}
+      {% assign label = heading | split: '</h' | first | remove_first: tag | remove_first: '>' | strip_html | normalize_whitespace %}
+      {% assign chapter = id | split: "-" | first | plus: 0 %}
+      ,{
+        "kind": "{% if work.manuscript and level == '3' and chapter > 0 %}Chapter{% elsif work.manuscript %}Book section{% else %}Section{% endif %}",
+        "title": {{ label | jsonify }},
+        "url": {{ work.url | relative_url | append: '#' | append: id | jsonify }},
+        "excerpt": {{ work.title | jsonify }}
+      }
+    {% endfor %}
+  {% endfor %}
+]}

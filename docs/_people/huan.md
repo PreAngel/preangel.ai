@@ -3,39 +3,15 @@ name: Huan Li
 site: https://github.com/huan
 role: Founder of PreAngel
 avatar: assets/founders/huan/avatar.webp
-bio: One-person startup lab exploring co-creation with autonomous AI agents.
+bio: Software engineer, founder and writer in San Leandro, California.
 email: huan@PreAngel.AI
 ---
 
-👋 Hey there — Huan here, solo founder currently building PreAngel, an AI-native, one-person incubator.
+I started PreAngel to find out how much one person could build with a team of AI collaborators.
+At [Ship.Fail](https://ship.fail/), we test that question with one-day experiments.
 
-I’m focused on exploring what it means to **co-build with agents** from day one — not just bolting on AI, but designing workflows, tools, and interfaces around human-AI collaboration as the core architecture.
-
-I also run **Ship.Fail**, a hackathon-style lab for rapid one-day product experiments. Think “build fast, fail forward, learn out loud.”
-
-My background blends product architecture, language UX, and agent orchestration. If you're working on **AI-native tools**, **solo founder systems**, or experimenting with **multi-agent coordination**, I’d love to connect, jam, or swap ideas.
-
-Looking forward to learning from this group 🙌
-
-**What I can help with:**  
-
-- Building AI-native products with agents  
-- Solo founder systems & small bets strategy  
-- One-day hackathon sprints ([Ship.Fail](https://ship.fail) style)  
-- Prompt + interface co-design  
-- Architecting human-AI workflows that feel collaborative
-
-# About Huan Li
-
-**I’m a solo founder architecting AI-native tools — working with agents, not just algorithms.**
-
----
-
-I run **PreAngel**, an AI-native, one-person incubator focused on building tools that help humans and machines communicate more fluently. My approach blends **agent-based architecture**, **human-AI interaction design**, and **narrative-driven systems**. Everything I ship starts with the assumption that **AI is not a feature — it's a co-founder**.
-
-Through **Ship.Fail**, I lead a hackathon-style community for rapid product experimentation. We explore ideas through one-day builds, small bets, and fail-forward iterations — all in the open.
-
----
+Sometimes the work takes an unexpected turn. I asked an AI to write my biography.
+A year later, I wrote the foreword to [my AI teammate’s autobiography]({{ '/books/' | relative_url }}).
 
 ## Biography
 

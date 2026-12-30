@@ -525,15 +525,6 @@
   display: flex;
   margin-bottom: 10px;
 }
-.archive h2[id] {
-  position: relative;
-}
-.archive h2[id] span[id] {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
 .sharing a,
 .subjects a,
 .topics a,
@@ -578,4 +569,32 @@
   .chapter-nav {
     font-size: 14px;
   }
+}
+
+.filters {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filters [aria-current] {
+  color: var(--paper);
+  background: var(--sea);
+}
+.filters select {
+  font: inherit;
+  color: var(--sea);
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0 12px;
+  min-height: 44px;
+  margin-left: auto;
+}
+.filter-summary {
+  font: 13px var(--mono);
+  color: var(--trim);
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .filters select { margin-left: 0; }
+  .filters a { padding-inline: 11px; }
 }
