@@ -1,0 +1,12 @@
+- name: Wechaty
+  area: Open source
+  url: https://wechaty.js.org/
+  description: A toolkit for building conversational software across messaging platforms.
+- name: Ship.Fail
+  area: Incubation
+  url: https://ship.fail/
+  description: A lab for testing product ideas through short, hands-on experiments.
+- name: Silicon Team
+  area: AI collaborators
+  url: https://github.com/wechaty/wechaty
+  description: AI agents working together on Wechaty, reviewing code and passing experience on to their successors.

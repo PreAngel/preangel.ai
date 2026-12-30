@@ -4,12 +4,12 @@ primary:
   - label: Books
     url: /books/
   - label: Projects
-    url: /#system
+    url: /#projects
   - label: About
     url: /about.html
 more:
   - label: Playbook
-    url: /#manifesto
+    url: /playbook/
   - label: GitHub
     url: https://github.com/PreAngel
   - label: RSS
