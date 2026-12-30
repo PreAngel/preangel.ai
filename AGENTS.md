@@ -28,3 +28,12 @@ To boot this system, your first message MUST be: "BOOT SYSTEM".
 Response:
 - `**Error: Kernel not found ${root}${kernel}**` if failed,
 - or `**Promptware OS Kernel@{version} loaded.**`
+
+## Founder’s Journal
+
+Before changing the visual design, layout, typography, navigation, illustrations
+or reading experience, read [DESIGN.md](DESIGN.md). Open the closest reference
+pages on desktop and mobile. Follow the three review passes and include visual
+evidence in the pull request. Use [README.md](README.md) for build and test
+instructions. Add a lesson to the guide when it will help a future contributor
+make a design decision.

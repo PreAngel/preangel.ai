@@ -21,6 +21,10 @@ This final logo brilliantly captures the essence of PreAngel.AI:
 
 ## Founder’s Journal
 
+Start with [The Founder’s Journal Design Philosophy](DESIGN.md) for the visual
+identity, reference pages, lessons from past releases and three-pass review.
+The instructions below cover implementation and testing.
+
 The Jekyll source lives in `docs/`. Edit `_data/navigation.yml` for shared links and
 `_data/projects.yml` for projects. The first three projects also appear on the homepage.
 The newest published essay leads the homepage. Use `selected: true` in front matter
