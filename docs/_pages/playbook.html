@@ -1,0 +1,82 @@
+---
+layout: journal
+title: The Company of One
+permalink: /playbook/
+styles: [studio]
+description: How PreAngel uses software, AI teammates and repeatable practices to build a startup.
+---
+<div class="wrap guide">
+  <div class="kicker">The PreAngel playbook</div>
+  <h1>The Company <em>of One</em></h1>
+  <p class="lead">What does it take for one founder to build, ship and maintain a family of products?</p>
+  <nav aria-label="Playbook chapters">
+    <a href="#manifesto">Manifesto</a><a href="#system">System</a><a href="#architecture">Architecture</a><a href="#loops">Creation loops</a><a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="manifesto">
+    <div class="kicker">01　Manifesto</div>
+    <h2>The new kind of founder</h2>
+    <p>Once, it took a village to build a startup. Designers shaped the brand, engineers built the code, marketers told the story.</p>
+    <p>Today a founder can move between all three jobs. The hard part is carrying what you learned in one job into the next. A conversation with a customer should change the software. A failed release should change how you build.</p>
+    <p>At PreAngel we write decisions down, turn repeated work into software and give AI teammates a place to keep what they learn. That’s how one person can work with a team that remembers yesterday.</p>
+    <a class="textlink" href="{% post_url 2025-09-27-company-of-one-partnered-with-ai %}">Read Huan’s founding letter {% include arrow.html %}</a>
+  </section>
+
+  <section id="system">
+    <div class="kicker">02　System</div>
+    <h2>The tools and the team</h2>
+    <p>These are the building blocks of the original PreAngel system. Each starts with a job the founder needs to do.</p>
+    <dl>
+      <dt>Language · ReKey</dt><dd>Rewrite an idea until it says exactly what you mean.</dd>
+      <dt>Voice · ReMic</dt><dd>Speak across languages in real time.</dd>
+      <dt>Vision · RemixIt.art</dt><dd>Turn a story into a visual identity.</dd>
+      <dt>Knowledge · DocWhisper and ScribeFleet</dt><dd>Turn conversations into documentation that the next teammate can use.</dd>
+      <dt>Deployment · Two-Stage</dt><dd>Test on staging before releasing with Cloud Run and Firebase.</dd>
+      <dt>Incubation · Ship.Fail</dt><dd>Build a small prototype to test a new idea.</dd>
+      <dt>Intelligence · Pandora</dt><dd>Coordinate agents and keep the product’s context and voice consistent.</dd>
+    </dl>
+  </section>
+
+  <section id="architecture">
+    <div class="kicker">03　Architecture</div>
+    <h2>Founder-OS</h2>
+    <p>Start with a business function. Decide what judgment belongs to the founder, what a teammate can handle and what software can reliably repeat.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Examples by company function">
+      <table>
+        <thead><tr><th>Company function</th><th>System</th><th>PreAngel example</th></tr></thead>
+        <tbody>
+          <tr><td>Ideation and validation</td><td>Hackathons</td><td>Ship.Fail</td></tr>
+          <tr><td>Branding and UX</td><td>AI-assisted design</td><td>RemixIt.art</td></tr>
+          <tr><td>Documentation</td><td>Continuous writing</td><td>DocWhisper and ScribeFleet</td></tr>
+          <tr><td>Development</td><td>Two-stage delivery</td><td>Cloud Run and Firebase</td></tr>
+          <tr><td>Marketing</td><td>Rewriting</td><td>ReKey</td></tr>
+          <tr><td>Communication</td><td>Bilingual speech</td><td>ReMic</td></tr>
+          <tr><td>Accounting</td><td>Finance automation</td><td>Mercury and QuickBooks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="loops">
+    <div class="kicker">04　Creation loops</div>
+    <h2>How one experiment leads to another</h2>
+    <ol>
+      <li><strong>Create.</strong> Explore a hundred ideas and choose one you can prototype overnight.</li>
+      <li><strong>Build.</strong> Pair with an agent and reuse what worked in the last project.</li>
+      <li><strong>Ship.</strong> Test in staging, then release a version people can try.</li>
+      <li><strong>Learn.</strong> Record what surprised you. Use that record to shape the next experiment.</li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <div class="kicker">05　FAQ</div>
+    <h2>Questions from founders</h2>
+    <details><summary>Is this solopreneurship?</summary><p>One person runs the company. The distinctive part is designing how tools and AI teammates share work and carry knowledge between projects.</p></details>
+    <details><summary>What tools are required?</summary><p>Start with a task you repeat, one AI collaborator and a place to keep your decisions. The <a href="#system">PreAngel system</a> shows how we apply that idea.</p></details>
+    <details><summary>What’s the business goal?</summary><p>Our original goal was a portfolio of small software products, each aiming for 10,000 monthly active users and $10,000 in monthly recurring revenue.</p></details>
+    <div class="actions" id="call">
+      <a class="cta" href="https://ship.fail/">Start with Ship.Fail {% include arrow.html %}</a>
+      <a class="under" href="{{ '/founders/pandora/' | relative_url }}">Meet Pandora</a>
+    </div>
+  </section>
+</div>
