@@ -89,6 +89,13 @@ def exercise(page, origin, screenshots):
     expect(page.locator("#navigation a").first).to_be_focused()
     page.keyboard.press("Escape")
     expect(page.locator("#menu")).to_be_focused()
+    visit("/founders/huan/")
+    profile = page.get_by_role("link", name="X", exact=True)
+    destination = profile.get_attribute("href")
+    assert re.fullmatch(r"https://x\.com/[A-Za-z0-9_]+", destination)
+    handle = "@" + destination.rsplit("/", 1)[1]
+    expect(page.get_by_role("link", name=handle, exact=True)).to_have_attribute("href", destination)
+
     visit("/contact.html")
     expect(page.locator("iframe")).to_have_count(0)
     for label in ("Your name", "Email address", "Message"):
