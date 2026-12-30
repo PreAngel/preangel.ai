@@ -65,6 +65,8 @@ paginate_path: /blog/page:num/
 exclude:
   - Gemfile
   - Gemfile.lock
+  - vendor
+  - .bundle
   - _site
   - node_modules
 
