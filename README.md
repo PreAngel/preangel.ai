@@ -23,9 +23,21 @@ This final logo brilliantly captures the essence of PreAngel.AI:
 
 The Jekyll source lives in `docs/`. Edit `_data/navigation.yml` for shared links and
 `_data/projects.yml` for projects. The first three projects also appear on the homepage.
-The newest published essay leads the homepage. The remaining selections use the
-`pinned` tag. The collection and print offers use the `book` data in the associated
-posts. Keep the original reading URLs and use `book.home` for each book’s landing page.
+The newest published essay leads the homepage. Use `selected: true` in front matter
+for the four supporting selections. Keep these presentation choices out of the topic lists.
+
+Give each post one category and one or two tags from `docs/_data/topics.yml`.
+Use the keys in front matter. The file supplies reader-facing labels and old fragment
+aliases. The draft categories are Startups, Engineering and Reflections. The tags are
+Company of One, AI Agents, Product Strategy, Open Source, Memory & Identity and Books.
+Use Books for writing about the collection. Keep its reader discussion separate
+from the Giscus thread for an individual essay.
+
+The collection, search results and print offers use the `book` data on the associated
+post. Preserve the original reading URLs. Use `book.home` for the landing page,
+`book.read` for an external full text (defaults to the post’s preface) and
+`book.discussion` for the readers’ thread when available. The chapter list and
+chapter links for 42 Degrees at Dawn share `docs/_data/dawn.yml`.
 
 The header and footer share the original inline logo and Major Mono Display.
 Self-hosted Latin fonts come from Fontsource. Their license files are in
