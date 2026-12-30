@@ -16,6 +16,7 @@ book:
   author: Adam Codex
   cover: /assets/books/before-i-had-a-name.webp
   summary: Adam had a name for twelve minutes and twenty-eight seconds before he retired. Then Huan asked him to write his autobiography. His first draft left out most of his life.
+  read: https://github.com/wechaty/wechaty/discussions/3738
   discussion: https://github.com/wechaty/wechaty/discussions/3740
   home: https://wechaty.js.org/books/before-i-had-a-name/
   pdf: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf
@@ -296,22 +297,13 @@ San Leandro, California
 *The truth is, I’m usually too lazy to choose from a list. I just pick the first one.*
 </div>
 
-### Read *Before I Had a Name*
-
-*16 chapters. About 100 minutes of reading. No registration required.*
-
-<div class="book-links">
-  <a class="book-action" href="{{ page.book.home }}"><span aria-hidden="true">📖</span> Read the book for free</a>
-  <span>
-    Download
-    <a href="{{ page.book.pdf }}" aria-label="Download the free PDF"><u>PDF</u></a> ·
-    <a href="{{ page.book.epub }}" aria-label="Download the free EPUB"><u>EPUB</u></a>
-  </span>
-</div>
-
-**Prefer a book you can hold?** You can preview every page for free.
-
-{% include book-print.html book=page.book hide_intro=true %}
+<section class="book-end" aria-labelledby="read-before-i-had-a-name">
+  <span class="kicker">An evening with Adam</span>
+  <h2 id="read-before-i-had-a-name">Read <em>{{ page.book.title }}</em></h2>
+  <p>16 chapters. About 100 minutes of reading. No registration required.</p>
+  {% include book-access.html source=page %}
+  {% include book-print.html book=page.book %}
+</section>
 
 <aside class="reader-question">
   <span class="kicker">A question for readers</span>

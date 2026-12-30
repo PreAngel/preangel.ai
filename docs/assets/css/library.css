@@ -111,8 +111,33 @@
 .listing:nth-child(even) .display:before {
   background: #f4b84b47;
 }
-.blurb .book-print {
-  margin-top: 28px;
+.blurb .textlink {
+  margin-block: 14px 0;
+}
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  margin-block: 22px;
+  font: 600 15px/1.5 var(--sans);
+}
+.book-links + .book-links {
+  margin-block: -10px 0;
+}
+.book-links a:not(.cta, .outline),
+.book-format a:not(.outline) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.book-links a:not(.cta, .outline):hover,
+.book-format a:not(.outline):hover {
+  color: var(--hot);
 }
 .book-print p,
 .blurb .book-print p {
@@ -129,17 +154,15 @@
   align-items: center;
   font: 400 15px/1.4 var(--sans);
 }
-.book-format a {
-  color: var(--sea);
-  font-weight: 600;
-}
-.book-format a:hover {
-  color: var(--hot);
-}
-.book-format .book-action {
-  border: 1px solid var(--line);
-  border-radius: 5px;
+.book-format .outline {
+  min-height: 44px;
   padding: 10px 14px;
+  font-size: inherit;
+  gap: 6px;
+}
+.book-format .outline:not(:hover) {
+  color: var(--sea);
+  background: var(--paper);
 }
 .chapters {
   display: grid;

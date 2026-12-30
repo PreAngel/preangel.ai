@@ -32,12 +32,8 @@ styles: [library]
         <p class="subtitle">{{ book.subtitle }}</p>
         <div class="credit">By {{ book.author }} · Foreword by Huan Li</div>
         <p>{{ book.summary }}</p>
-        <div class="actions">
-          <a class="cta" href="{{ home }}" aria-label="Explore {{ book.title }}">Explore the book {% include arrow.html %}</a>
-          <a class="under" href="{{ book.pdf }}" aria-label="PDF of {{ book.title }}">PDF ↓</a>
-          {% if book.epub %}<a class="under" href="{{ book.epub }}" aria-label="EPUB of {{ book.title }}">EPUB ↓</a>
-          {% else %}<a class="under" href="{{ post.url | relative_url }}#preface">Read for free</a>{% endif %}
-        </div>
+        <a class="textlink" href="{{ home }}">Explore the book{% if book.read %} on Wechaty{% endif %} {% include arrow.html %}</a>
+        {% include book-access.html source=post %}
         {% include book-print.html book=book %}
       </div>
     </section>

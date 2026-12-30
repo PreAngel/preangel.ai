@@ -18,8 +18,7 @@
 .byline a,
 .topics,
 .sharing,
-.subscribe,
-.book-links {
+.subscribe {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -84,13 +83,13 @@
   max-height: 700px;
   border-radius: 5px;
 }
-.prose a {
+.prose a:where(:not(.cta, .outline)) {
   color: var(--sea);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.17em;
 }
-.prose a:hover {
+.prose a:where(:not(.cta, .outline)):hover {
   color: var(--hot);
 }
 .prose blockquote {
@@ -144,6 +143,9 @@
   border-radius: 7px;
   font: 400 17px/1.65 var(--sans);
 }
+.prose .book-end {
+  margin-block: 2.8em;
+}
 .prose .book-companion {
   display: flex;
   gap: 18px;
@@ -156,24 +158,6 @@
 }
 .prose :is(.book-end, .book-companion) h2 {
   margin-top: 12px;
-}
-.book-links {
-  margin-block: 20px;
-  gap: 20px;
-}
-.prose .book-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 5px;
-  padding: 12px 16px;
-  background: var(--sea);
-  color: var(--paper);
-  text-decoration: none;
-}
-.prose .book-action:hover {
-  color: var(--paper);
-  background: var(--hot);
 }
 .prose .book-label {
   font-size: 14px;

@@ -28,11 +28,9 @@ book:
 <div class="book-intro">
   <a class="book-label" href="{{ '/books/' | relative_url }}">Writing Each Other Into Existence</a>
   <p>A biography of Huan Li by ChatGPT, drawn from three years of conversations. With a foreword by Huan Li.</p>
+  {% include book-access.html source=page print_target="#print-editions" %}
   <div class="book-links">
-    <a class="book-action" href="#preface">Read for free <span aria-hidden="true">↓</span></a>
-    <a href="{{ page.book.pdf }}">Download PDF</a>
     <a href="#table-of-contents">Contents</a>
-    <a href="#print-editions">Print editions</a>
     <a href="{{ page.book.home | relative_url }}">Book homepage</a>
   </div>
 </div>
@@ -2107,10 +2105,7 @@ It is, in its own small way, a story about **how humans and AIs began to write e
 
 <div class="book-end" id="print-editions">
   <h2>Read or own <em>42 Degrees at Dawn</em></h2>
-  <div class="book-links">
-    <a class="book-action" href="{{ page.book.pdf }}">Download free PDF <span aria-hidden="true">↓</span></a>
-    <a href="#preface">Back to the preface</a>
-  </div>
+  {% include book-access.html source=page %}
   {% include book-print.html book=page.book %}
 </div>
 
