@@ -297,3 +297,11 @@
     border-right: 2px solid var(--line);
   }
 }
+
+#start { scroll-margin-top: 32px; }
+.studio .reading-note {
+  max-width: 43ch;
+  font: 400 clamp(24px, 2.2vw, 34px)/1.25 var(--serif);
+  color: var(--ink);
+  margin-bottom: 20px;
+}

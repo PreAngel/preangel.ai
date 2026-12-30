@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -69,7 +68,7 @@ def check(root, future):
     index = json.loads((root / "search.json").read_text(encoding="utf-8"))["docs"]
     indexed = [doc["url"] for doc in index if doc["kind"] == "Essay"]
     published = {"/" + f.parent.relative_to(root).as_posix() + "/"
-                 for f in root.glob("essays/*/index.html") if not re.fullmatch(r"page[0-9]+", f.parent.name)}
+                 for f in root.glob("essays/*/index.html")}
     assert sorted(published) == sorted(indexed)
     assert all(urlsplit(e.find("{*}link").get("href")).path in published for e in entries)
     assert not (root / "blog").exists()
@@ -77,15 +76,21 @@ def check(root, future):
     assert "what-should-an-ai-remember" in reader.ids
     assert sum(key.split("-")[0].isdigit() for key in reader.ids) >= 29
 
-    # Only the visible archive filters are current. Old aliases still work as bookmarks.
-    for group, maximum in (("categories", 1), ("tags", 2)):
-        archive = pages[root / f"{group}.html"]
-        filters = {link[1:] for link in archive.links if link.startswith("#") and link != "#main"}
-        for doc in index:
-            if doc["url"] in published:
-                keys = doc[group] or []
-                assert 1 <= len(keys) <= maximum and len(set(keys)) == len(keys), (doc["url"], group)
-                assert set(keys) <= filters, (doc["url"], group, keys)
+    archive = pages[root / "essays/index.html"]
+    assert published == {link for link in archive.links if link in published}
+    markup = archive.path.read_text()
+    for doc in index:
+        target = urlsplit(doc["url"])
+        if target.fragment and not target.netloc:
+            assert unquote(target.fragment) in pages[root / target.path.lstrip("/") / "index.html"].ids, doc
+        if doc["kind"] != "Essay":
+            continue
+        for group, maximum in (("categories", 1), ("tags", 2)):
+            keys = doc[group] or []
+            assert 1 <= len(keys) <= maximum and len(set(keys)) == len(keys), (doc["url"], group)
+            for key in keys:
+                attr = "data-filter" if group == "categories" else "value"
+                assert f'{attr}="{key}"' in markup, (doc["url"], key)
 
     shelf = pages[root / "books/index.html"]
     dawn = pages[root / "books/42-degrees-at-dawn/index.html"]

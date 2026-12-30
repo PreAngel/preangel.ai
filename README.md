@@ -26,7 +26,7 @@ identity, reference pages, lessons from past releases and three-pass review.
 The instructions below cover implementation and testing.
 
 Essays live at `/essays/<slug>/`. The full Dawn manuscript lives in
-`_pages/dawn-read.md`. Set `discussion_number` when moving a page with an
+`_readings/dawn.md`. Set `discussion_number` when moving a page with an
 existing Giscus conversation.
 
 The Jekyll source lives in `docs/`. Edit `_data/navigation.yml` for shared links and
@@ -35,8 +35,8 @@ The newest published essay leads the homepage. Order the supporting essays by sl
 in `_data/selections.yml`. Keep these presentation choices out of the topic lists.
 
 Give each post one category and one or two tags from `docs/_data/topics.yml`.
-Use the keys in front matter. The file supplies reader-facing labels and old fragment
-aliases. The categories are Startups, Engineering and Reflections. The tags are
+Use the keys in front matter. The file supplies reader-facing labels for categories and
+topics. The categories are Startups, Engineering and Reflections. The tags are
 Company of One, AI Agents, Product Strategy, Open Source, Memory & Identity and Books.
 Use Books for writing about the collection. Keep its reader discussion separate
 from the Giscus thread for an individual essay.

@@ -12,7 +12,7 @@ image: /assets/journal/desk.webp
     <h1>A Company of One.<br><em>A Team of Many.</em></h1>
     <p>I’m Huan Li. I build companies, write software, and explore what happens when artificial intelligence becomes a teammate.</p>
     <div class="actions">
-      {% if latest %}<a class="cta" href="{{ latest.url | relative_url }}">Read the latest essay {% include arrow.html %}</a>{% endif %}
+      <a class="cta" href="#start">Start here {% include arrow.html %}</a>
       <a class="under" href="{{ '/books/' | relative_url }}">Explore my books</a>
     </div>
   </div>
@@ -36,6 +36,15 @@ image: /assets/journal/desk.webp
 </section>
 {% endif %}
 
+<section class="wrap studio" id="start" tabindex="-1">
+  <h2 class="rubric">Start here <a href="{{ '/essays/' | relative_url }}">All essays {% include arrow.html %}</a></h2>
+  <p class="reading-note">From a one-person company to an AI teammate with a name of his own. Here’s where I’d begin.</p>
+  {% for slug in site.data.selections %}
+    {% assign post = site.posts | where: 'slug', slug | first %}
+    {% if post and post.url != latest.url %}{% include entry.html post=post %}{% endif %}
+  {% endfor %}
+</section>
+
 <section class="wrap studio duo">
   <div>
     <h2 class="rubric">My books</h2>
@@ -48,7 +57,7 @@ image: /assets/journal/desk.webp
     </a>
   </div>
   <div id="projects">
-    <h2 class="rubric">My projects <a href="{{ '/projects/' | relative_url }}">All projects {% include arrow.html %}</a></h2>
+    <h2 class="rubric">What I’m building <a href="{{ '/projects/' | relative_url }}">All projects {% include arrow.html %}</a></h2>
     {% for project in site.data.projects limit:3 %}
       <a class="project" href="{{ project.url }}">{{ project.name }} <span>{{ project.area }} {% include arrow.html %}</span></a>
     {% endfor %}
@@ -66,19 +75,15 @@ image: /assets/journal/desk.webp
   </div>
 </section>
 
-<section class="wrap studio">
-  <h2 class="rubric">Selected writing <a href="{{ '/essays/' | relative_url }}">All essays {% include arrow.html %}</a></h2>
-  {% for slug in site.data.selections %}
-    {% assign post = site.posts | where: 'slug', slug | first %}
-    {% if post and post.url != latest.url %}{% include entry.html post=post %}{% endif %}
-  {% endfor %}
-</section>
-
 <section class="wrap studio bio-note">
   <img src="{{ '/assets/founders/huan/avatar.webp' | relative_url }}" width="88" height="88" alt="" loading="lazy">
   <div>
     <h2>Huan Li</h2>
-    <p>I’m a software engineer and the founder of PreAngel. I live in San Leandro, California, where I’m experimenting with how much one person can build alongside a team of AI agents.</p>
-    <a class="textlink" href="{{ '/about/' | relative_url }}">More about PreAngel {% include arrow.html %}</a>
+    <p>If something here reminds you of an experiment of your own, I’d love to hear about it.</p>
+    <div class="actions">
+      <a class="textlink" href="{{ '/about/huan/' | relative_url }}">About me {% include arrow.html %}</a>
+      <a class="under" href="{{ '/contact/' | relative_url }}">Write to me</a>
+      <a class="under" href="{{ '/feed.xml' | relative_url }}">Follow via RSS</a>
+    </div>
   </div>
 </section>

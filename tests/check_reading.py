@@ -50,7 +50,7 @@ def exercise(page, origin, screenshots):
     routes = {
         "home": "/", "essay": ADAM, "contents": DAWN + "#table-of-contents",
         "contact": "/contact/", "archive": "/essays/", "books": "/books/",
-        "tags": "/tags.html", "playbook": "/playbook/#architecture", "letter": COMPANY,
+        "profile": "/about/huan/", "playbook": "/playbook/#architecture", "letter": COMPANY,
     }
     for name, path in routes.items():
         visit(path)
@@ -150,11 +150,28 @@ def exercise(page, origin, screenshots):
                           ("42 Degrees at Dawn", "/books/42-degrees-at-dawn/")):
         page.get_by_role("searchbox").fill(title)
         expect(page.locator(".result").first).to_have_attribute("href", target)
-    visit("/tags.html#solo%20founder")
-    assert page.url.endswith("#company-of-one")
-    expect(page.locator(".archive h2")).to_have_count(6)
-    visit("/categories.html")
-    expect(page.locator(".archive h2")).to_have_count(3)
+    for query, href in (("What Should an AI Remember?", DAWN + "#what-should-an-ai-remember"),
+                        ("The Night Plateau", DAWN + "#1-the-night-plateau"),
+                        ("Pandora", "/about/pandora/"), ("Wechaty", "https://wechaty.js.org/")):
+        page.get_by_role("searchbox").fill(query)
+        expect(page.locator(".result").first).to_have_attribute("href", href)
+    page.get_by_role("searchbox").fill("spec review scrubbing")
+    expect(page.locator(".result").first).to_contain_text("Spec review & scrubbing")
+    visit("/essays/?topic=ai-agents")
+    expect(page.locator(".filters select")).to_have_value("ai-agents")
+    assert page.locator("[data-topics]:visible").count() > 0
+    expect(page.locator('[data-topics]:not([data-topics~="ai-agents"]):visible')).to_have_count(0)
+    page.locator('[data-filter="engineering"]').click()
+    assert page.url.endswith("?topic=engineering")
+    expect(page.locator('[data-topics]:not([data-topics~="engineering"]):visible')).to_have_count(0)
+    expect(page.locator(".filters select")).to_have_value("engineering")
+    page.locator(".filters select").select_option("")
+    expect(page.locator("[data-topics][hidden]")).to_have_count(0)
+    page.go_back()
+    page.go_back()
+    expect(page.locator(".filters select")).to_have_value("ai-agents")
+    page.locator('[data-filter=""]').click()
+    expect(page.locator("[data-topics][hidden]")).to_have_count(0)
 
     visit(ADAM)
     summary = page.locator("#conversation summary")

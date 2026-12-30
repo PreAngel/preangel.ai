@@ -6,22 +6,24 @@ async function initSearch() {
     const response = await fetch(input.dataset.index)
     if (!response.ok) throw new Error('No search index')
     const { docs } = await response.json()
+    const normalize = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
     function search() {
-      const term = input.value.trim().toLowerCase()
-      const terms = term.split(/[\s&-]+/).filter(Boolean)
+      const term = normalize(input.value)
+      const terms = term.split(' ').filter(Boolean)
       const matches = terms.length
         ? docs.filter((doc) => {
-            const text = [doc.title, doc.excerpt, doc.tags, doc.categories, doc.keywords]
-              .join(' ')
-              .toLowerCase()
-              .replaceAll('-', ' ')
+            // Avoid returning every chapter for a book title.
+            const fields = doc.url.includes('#')
+              ? [doc.title]
+              : [doc.title, doc.excerpt, doc.tags, doc.categories, doc.keywords]
+            const text = normalize(fields.join(' '))
             return terms.every((word) => text.includes(word))
           })
         : []
       // Prioritize exact titles. Keep the original order for equally close hits.
       function rank(doc) {
-        if (doc.title.toLowerCase() === term) return doc.kind === 'Book' ? 0 : 1
-        return doc.title.toLowerCase().includes(term) ? 2 : 3
+        if (normalize(doc.title) === term) return doc.kind === 'Book' ? 0 : 1
+        return normalize(doc.title).includes(term) ? 2 : 3
       }
       matches.sort((a, b) => rank(a) - rank(b))
       results.replaceChildren()
