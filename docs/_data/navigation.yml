@@ -1,0 +1,20 @@
+primary:
+  - label: Essays
+    url: /blog/
+  - label: Books
+    url: /books/
+  - label: Projects
+    url: /#system
+  - label: About
+    url: /about.html
+more:
+  - label: Playbook
+    url: /#manifesto
+  - label: GitHub
+    url: https://github.com/PreAngel
+  - label: RSS
+    url: /feed.xml
+  - label: Contact
+    url: /contact.html
+  - label: Privacy
+    url: /privacy-policy.html
