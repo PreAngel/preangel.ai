@@ -27,11 +27,7 @@ chapters:
     <div class="credit">By {{ book.author }} · Foreword by Huan Li</div>
     <p>At two in the morning, Huan Li wanted to know why his backyard had stopped getting colder.</p>
     <p>What could an AI learn about a man from three years of questions like that?</p>
-    <div class="actions">
-      <a class="cta" href="{{ reading }}#preface">Read for free {% include arrow.html %}</a>
-      <a href="#editions" class="outline">Buy in print ↓</a>
-      <a class="under" href="{{ book.pdf }}">Download PDF ↓</a>
-    </div>
+    {% include book-access.html source=source print_target="#editions" %}
   </div>
   <figure>
     <a href="{{ reading }}#preface" class="volume"><img src="{{ book.cover | relative_url }}" alt="Open 42 Degrees at Dawn"></a>

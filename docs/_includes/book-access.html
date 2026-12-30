@@ -1,0 +1,11 @@
+{% assign volume = include.source.book %}
+{% assign online = volume.read %}
+{% unless online %}{% assign online = include.source.url | relative_url | append: '#preface' %}{% endunless %}
+<div class="book-links">
+  <a class="cta" href="{{ online }}" aria-label="Read online for free{% if volume.read %} on GitHub{% endif %} — {{ volume.title | escape }}">
+    Read online for free{% if volume.read %} on GitHub{% endif %} {% include arrow.html %}
+  </a>
+  {% if include.print_target %}<a class="outline" href="{{ include.print_target }}">Print editions ↓</a>{% endif %}
+  <a href="{{ volume.pdf }}" aria-label="Download {{ volume.title | escape }} as PDF">PDF ↓</a>
+  {% if volume.epub %}<a href="{{ volume.epub }}" aria-label="Download {{ volume.title | escape }} as EPUB">EPUB ↓</a>{% endif %}
+</div>
