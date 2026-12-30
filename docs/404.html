@@ -1,0 +1,23 @@
+---
+layout: journal
+permalink: /404.html
+title: Page not found
+description: Find your way back to the journal, browse the bookshelf or search by a few words you remember.
+search: false
+sitemap: false
+noindex: true
+styles: [studio]
+---
+<section class="wrap journal-intro">
+  <div>
+    <div class="kicker">404 · Page not found</div>
+    <h1>Lost your <em>place?</em></h1>
+    <p>Try a few words you remember from the story. Search knows the chapter titles, too.</p>
+    <div class="actions">
+      <a class="cta" href="{{ '/search/' | relative_url }}">Search the journal {% include arrow.html %}</a>
+      <a class="under" href="{{ '/essays/' | relative_url }}">Essays</a>
+      <a class="under" href="{{ '/books/' | relative_url }}">Books</a>
+    </div>
+  </div>
+  {% include image.html src="/assets/journal/shelf.webp" class="paint" sizes="(max-width: 800px) 88vw, 45vw" %}
+</section>

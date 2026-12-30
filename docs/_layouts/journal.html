@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | default: page.name | default: site.name | escape }} · PreAngel.AI</title>
-  {% seo title=false %}
+  {% include metadata.html %}
   <link rel="icon" href="{{ site.favicon | relative_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/preangel-icon.svg' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="PreAngel.AI" href="{{ '/feed.xml' | relative_url }}">
@@ -23,7 +22,6 @@
   {% endfor %}
   <link rel="stylesheet" href="{% include asset-url.html path='/assets/css/highlight.css' %}">
   <script src="{% include asset-url.html path='/assets/js/journal.js' %}" defer></script>
-  {% include math-support.html %}
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>

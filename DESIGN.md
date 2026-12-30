@@ -1,6 +1,6 @@
 # The Founder’s Journal Design Philosophy
 
-Version 1.0 · How to make PreAngel.AI feel like a place worth returning to
+Version 2.0 · How to make PreAngel.AI feel like a place worth returning to
 
 Dear future contributor,
 
@@ -180,6 +180,20 @@ formatting work, compare the words, heading IDs, page title and sharing image.
 For a release, open the public URLs after deployment. Try a fresh browser and
 one that visited the previous version. Follow the affected links and check
 the actual interaction that prompted the change.
+
+## What we learned from the second edition
+
+A reader who remembers “What Should an AI Remember?” deserves a link to the
+passage itself. Try a heading, a person and a project when reviewing search.
+A topic link should reopen the same selection in a fresh tab.
+
+Look at a phone before the scripts finish. The original mobile header rendered
+expanded and then pulled the page up 117 pixels. The menu now uses a native
+disclosure. Check it with scripts disabled and again with the keyboard.
+
+Keep a full-size original for print and large displays. The homepage once
+downloaded 862 KB for two 65-pixel covers. Check the browser’s chosen image
+source as well as how the result looks.
 
 ## What to leave behind
 
