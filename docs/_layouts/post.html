@@ -38,10 +38,10 @@ layout: journal
     <div class="article-meta">
       <div class="subjects">
         {% for category in page.categories %}
-          <a href="{{ '/categories.html' | relative_url }}#{{ category | downcase | uri_escape }}">{{ category | escape }}</a>
+          <a href="{{ '/categories.html' | relative_url }}#{{ category | downcase | uri_escape }}">{{ site.data.topics.categories[category].label | default: category | escape }}</a>
         {% endfor %}
         {% for tag in page.tags %}
-          <a href="{{ '/tags.html' | relative_url }}#{{ tag | downcase | uri_escape }}">{{ tag | escape }}</a>
+          <a href="{{ '/tags.html' | relative_url }}#{{ tag | downcase | uri_escape }}">{{ site.data.topics.tags[tag].label | default: tag | escape }}</a>
         {% endfor %}
       </div>
       {% include share.html %}

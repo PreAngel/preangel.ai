@@ -105,3 +105,10 @@ div.profile {
     width: 80px;
   }
 }
+.profile .kicker {
+  display: flex;
+  margin-bottom: 8px;
+}
+.profile img {
+  background: var(--pale);
+}

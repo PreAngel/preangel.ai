@@ -1,5 +1,5 @@
 ---
-title: Founders
+title: Founders and collaborators
 layout: journal
 styles: [people]
 permalink: /founders/
@@ -7,11 +7,12 @@ description: Meet Huan Li, Pandora and Qiushi Zhang.
 ---
 <section class="wrap studio-page">
   <a class="kicker" href="{{ '/about/' | relative_url }}">About PreAngel</a>
-  <h1>Founders</h1>
+  <h1>{{ page.title }}</h1>
   {% for founder in site.founders %}
     <a class="profile" href="{{ founder.url | relative_url }}">
       <img src="{{ founder.avatar | relative_url }}" alt="" width="112" height="112">
       <div>
+        <div class="kicker">{{ founder.role | escape }}</div>
         <h2>{{ founder.name | escape }} {% include arrow.html %}</h2>
         <p>{{ founder.bio | escape }}</p>
       </div>

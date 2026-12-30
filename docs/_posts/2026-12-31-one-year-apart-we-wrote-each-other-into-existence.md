@@ -3,8 +3,8 @@ layout: post
 title: "One Year Apart, We Wrote Each Other Into Existence"
 date: 2026-12-31 00:00:00 -0800
 author: huan
-category: ai-native
-tags: [ai-agents, ai-2027, books, wechaty, company-of-one]
+category: reflections
+tags: [books, ai-agents]
 excerpt: "My AI teammate retired. I wrote the foreword to his autobiography. And I’m beginning to think my cat has the best plan for the future of humanity."
 description: "Huan Li reflects on a year of working with AI teammates, the forecasts in AI 2027, and why he hopes a future intelligence will treat him the way he treats Tommy."
 image: /assets/books/collection.webp

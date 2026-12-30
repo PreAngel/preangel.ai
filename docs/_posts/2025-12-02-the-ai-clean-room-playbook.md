@@ -2,8 +2,8 @@
 title: "The AI Clean Room Playbook"
 excerpt: "How PreAngel thinks about forks, ownership, and IP risk in the LLM era. A deep dive into AI clean-room engineering."
 author: huan
-category: ai-native
-tags: [ai, legal, open-source, engineering, playbook]
+category: engineering
+tags: [open-source, ai-agents]
 image: assets/2025/12-the-ai-clean-room-playbook/ai-clean-room-simple-fork.webp
 mermaid: true
 ---

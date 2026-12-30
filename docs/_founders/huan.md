@@ -1,6 +1,7 @@
 ---
 name: Huan Li
 site: https://github.com/huan
+role: Founder of PreAngel
 avatar: assets/founders/huan/avatar.webp
 bio: One-person startup lab exploring co-creation with autonomous AI agents.
 email: huan@PreAngel.AI

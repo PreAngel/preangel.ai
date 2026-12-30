@@ -553,7 +553,13 @@ nav a {
   font: 400 26px/1.25 var(--serif);
   letter-spacing: -0.02em;
 }
-.entry time {
+.entry-date small {
+  display: block;
+  margin-top: 5px;
+  color: var(--hot);
+  font: 500 13px var(--sans);
+}
+.entry-date {
   font: 400 13px/1.4 var(--mono);
   color: var(--trim);
   letter-spacing: 0;
@@ -564,7 +570,13 @@ nav a {
     gap: 7px;
     font-size: 22px;
   }
-  .entry time {
+  .entry-date small {
+    margin: 0;
+  }
+  .entry-date {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
     grid-column: 1/-1;
     font-size: 12px;
   }

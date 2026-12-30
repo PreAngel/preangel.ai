@@ -2,10 +2,11 @@
 layout: journal
 ---
 <div class="wrap studio-page">
-  <a class="kicker" href="{{ '/founders/' | relative_url }}">Founders</a>
+  <a class="kicker" href="{{ '/founders/' | relative_url }}">Founders and collaborators</a>
   <div class="profile">
     <img src="{{ page.avatar | relative_url }}" alt="" width="112" height="112">
     <div>
+      <div class="kicker">{{ page.role }}</div>
       <h1>{{ page.name | escape }}</h1>
       <p>{{ page.bio | escape }}</p>
       <div class="actions">

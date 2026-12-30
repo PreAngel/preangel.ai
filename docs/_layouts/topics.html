@@ -1,21 +1,40 @@
 ---
 layout: journal
 ---
-{% comment %}Older posts mix AI and ai. Keep a single lower-case bookmark for each topic.{% endcomment %}
-{% assign names = site.posts | map: page.group | join: '|' | downcase | split: '|' | uniq | sort %}
+{% assign groups = site.data.topics[page.group] %}
+{% assign posts = site[page.group] %}
 <section class="wrap archive">
   <a class="kicker" href="{{ '/blog/' | relative_url }}">Essays</a>
   <h1>{{ page.title }}</h1>
-  <div class="topics">
-    {% for name in names %}
-      <a href="#{{ name | uri_escape }}">{{ name | escape }}</a>
+  <nav class="topics" aria-label="{{ page.title }}">
+    {% for group in groups %}
+      {% assign key = group[0] %}
+      {% if posts[key].size > 0 %}
+        <a href="#{{ key }}">{{ group[1].label | escape }}</a>
+      {% endif %}
     {% endfor %}
-  </div>
-  {% for name in names %}
-    <h2 id="{{ name | escape }}">{{ name | escape }}</h2>
-    {% for post in site.posts %}
-      {% assign topics = post[page.group] | join: '|' | downcase | split: '|' %}
-      {% if topics contains name %}{% include entry.html post=post %}{% endif %}
-    {% endfor %}
+  </nav>
+  {% for group in groups %}
+    {% assign key = group[0] %}
+    {% if posts[key].size > 0 %}
+      <h2 id="{{ key }}">
+        {% for alias in group[1].aliases %}<span id="{{ alias }}"></span>{% endfor %}
+        {{ group[1].label | escape }}
+      </h2>
+      {% for post in posts[key] %}
+        {% include entry.html post=post %}
+      {% endfor %}
+    {% endif %}
   {% endfor %}
 </section>
+{% if page.group == 'tags' %}
+  <script>
+    // Two legacy fragments contained spaces, which are invalid in HTML IDs.
+    function normalizeTopic() {
+      if (location.hash === '#solo%20founder') location.replace('#company-of-one')
+      if (location.hash === '#servant%20leadership') location.replace('#company-of-one')
+    }
+    normalizeTopic()
+    window.addEventListener('hashchange', normalizeTopic)
+  </script>
+{% endif %}
