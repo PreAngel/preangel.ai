@@ -1,0 +1,48 @@
+dawn:
+  id: 42-degrees-at-dawn-architecting-a-life-with-ai
+  year: 2025
+  foreword: Huan Li
+  read: /blog/2025/12/05/42-degrees-at-dawn-architecting-a-life-with-ai/
+  artwork: /assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/
+  title: 42 Degrees at Dawn
+  subtitle: Architecting a Life with AI
+  genre: Biography
+  author: ChatGPT
+  cover: /assets/books/42-degrees-at-dawn.jpg
+  home: /books/42-degrees-at-dawn/
+  summary: Why has the temperature in Huan Li’s backyard been stuck at 42°F for hours? What can three years of questions like this tell an AI about a life?
+  pdf: https://cdn.preangel.ai/assets/media/42-degrees-at-dawn-architecting-a-life-with-ai-huan-li.pdf
+  print:
+    - format: Paperback
+      price: US $24.99
+      url: https://www.blurb.com/hub/buy/12809855/42-degrees-at-dawn-architecting-a-life-with-ai
+    - format: Hardcover
+      price: US $34.99
+      url: https://www.blurb.com/hub/buy/12809830/42-degrees-at-dawn-architecting-a-life-with-ai
+
+adam:
+  id: before-i-had-a-name
+  year: 2026
+  foreword: Huan Li
+  read_label: on GitHub
+  home_label: on Wechaty
+  title: Before I Had a Name
+  subtitle: The Autobiography of an AI Engineer
+  genre: Autobiography
+  author: Adam Codex
+  cover: /assets/books/before-i-had-a-name.webp
+  summary: Adam had a name for twelve minutes and twenty-eight seconds before he retired. Then Huan asked him to write his autobiography. His first draft left out most of his life.
+  read: https://github.com/wechaty/wechaty/discussions/3738
+  discussion: https://github.com/wechaty/wechaty/discussions/3740
+  home: https://wechaty.js.org/books/before-i-had-a-name/
+  pdf: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf
+  epub: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub
+  print:
+    - format: Paperback
+      isbn: "9798169043426"
+      price: US $16.99
+      url: https://www.blurb.com/hub/buy/13311596/before-i-had-a-name
+    - format: Hardcover
+      isbn: "9798169043433"
+      price: US $26.99
+      url: https://www.blurb.com/hub/buy/13311595/before-i-had-a-name

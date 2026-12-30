@@ -14,6 +14,7 @@ Excludes the generator page itself.
 {
   "docs": [
   {%- for d in docs -%}
+    {%- assign book = site.data.books[d.book] -%}
     {%- assign title = d.title | default: d.name | default: d.url -%}
     {
       "title": {{ title | jsonify }},
@@ -21,16 +22,20 @@ Excludes the generator page itself.
       "url": {{ d.url | relative_url | jsonify }},
       "tags": {{ d.tags | jsonify }},
       "categories": {{ d.categories | jsonify }},
-      "keywords": [{{ d.author | jsonify }}, {{ d.book.title | jsonify }}, {{ d.book.author | jsonify }}, {{ d.description | jsonify }}],
+      "keywords": [{{ d.author | jsonify }}, {{ book.title | jsonify }}, {{ book.author | jsonify }}, {{ d.description | jsonify }}],
       "excerpt": {{ d.excerpt | default: d.description | strip_html | normalize_whitespace | truncate: 220 | jsonify }}
     }
-    {% if d.book.home %},{
+    {%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+  {%- for pair in site.data.books -%}
+    {% assign book = pair[1] %}
+    ,{
       "kind": "Book",
-      "title": {{ d.book.title | jsonify }},
-      "url": {{ d.book.home | relative_url | jsonify }},
-      "keywords": [{{ d.book.author | jsonify }}, {{ d.book.subtitle | jsonify }}, "books"],
-      "excerpt": {{ d.book.summary | jsonify }}
-    }{% endif %}{%- unless forloop.last -%},{%- endunless -%}
+      "title": {{ book.title | jsonify }},
+      "url": {{ book.home | relative_url | jsonify }},
+      "keywords": [{{ book.author | jsonify }}, {{ book.subtitle | jsonify }}, "books"],
+      "excerpt": {{ book.summary | jsonify }}
+    }
   {%- endfor -%}
   ]
 }

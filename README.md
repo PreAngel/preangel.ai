@@ -27,8 +27,8 @@ The instructions below cover implementation and testing.
 
 The Jekyll source lives in `docs/`. Edit `_data/navigation.yml` for shared links and
 `_data/projects.yml` for projects. The first three projects also appear on the homepage.
-The newest published essay leads the homepage. Use `selected: true` in front matter
-for the four supporting selections. Keep these presentation choices out of the topic lists.
+The newest published essay leads the homepage. Order the supporting essays by slug
+in `_data/selections.yml`. Keep these presentation choices out of the topic lists.
 
 Give each post one category and one or two tags from `docs/_data/topics.yml`.
 Use the keys in front matter. The file supplies reader-facing labels and old fragment
@@ -37,9 +37,9 @@ Company of One, AI Agents, Product Strategy, Open Source, Memory & Identity and 
 Use Books for writing about the collection. Keep its reader discussion separate
 from the Giscus thread for an individual essay.
 
-The collection, search results and print offers use the `book` data on the associated
-post. Preserve the original reading URLs. Use `book.home` for the landing page,
-`book.read` for an external full text (defaults to the post’s preface) and
+The collection, search results and print offers use the records in `_data/books.yml`.
+Use a catalog key in an essay’s `book` field. Preserve the original reading URLs. Use `book.home` for the landing page,
+`book.read` for the reading destination and
 `book.discussion` for the readers’ thread when available. The chapter list and
 chapter links for 42 Degrees at Dawn share `docs/_data/dawn.yml`.
 

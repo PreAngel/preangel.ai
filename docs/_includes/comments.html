@@ -1,5 +1,5 @@
 <section class="conversation" id="comments" aria-labelledby="conversation-title">
-  <h2 id="conversation-title">{% if page.book.discussion %}Comments on this essay{% else %}Join the conversation{% endif %}</h2>
+  <h2 id="conversation-title">{% if site.data.books[page.book].discussion %}Comments on this essay{% else %}Join the conversation{% endif %}</h2>
   <p>Anyone can read. Sign in with GitHub to reply or react.</p>
   <details id="conversation">
     <summary><span>Show comments</span><span>Hide comments</span></summary>

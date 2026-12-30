@@ -43,7 +43,7 @@ defaults:
     values:
       layout: page
   - scope:
-      path: _founders
+      path: _people
     values:
       layout: author
       styles: [reading, people]
@@ -69,6 +69,6 @@ exclude:
   - node_modules
 
 collections:
-  founders:
+  people:
     output: true
-    permalink: /:collection/:path/
+    permalink: /founders/:path/

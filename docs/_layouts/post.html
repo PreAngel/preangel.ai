@@ -1,8 +1,8 @@
 ---
 layout: journal
 ---
-{% assign author_id = page.author | replace: 'huan-li', 'huan' %}
-{% assign author = site.founders | where: 'slug', author_id | first %}
+{% assign author_id = page.author %}
+{% assign author = site.people | where: 'slug', author_id | first %}
 <article class="wrap reading">
   <header class="article-head">
     <a class="kicker" href="{{ '/blog/' | relative_url }}">From the journal</a>

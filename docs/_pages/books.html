@@ -6,7 +6,6 @@ description: In 2025, Huan Li asked ChatGPT to write his biography. A year later
 image: /assets/books/collection.webp
 styles: [library]
 ---
-{% assign books = site.posts | where_exp: "post", "post.book.cover" | sort: "date" %}
 <section class="wrap library">
   <div>
     <div class="kicker">The PreAngel bookshelf</div>
@@ -18,22 +17,22 @@ styles: [library]
 </section>
 
 <div class="wrap" id="books">
-  {% for post in books %}
-    {% assign book = post.book %}
+  {% for pair in site.data.books %}
+    {% assign book = pair[1] %}
     {% assign home = book.home | relative_url %}
-    <section class="listing" id="{{ post.slug }}" aria-labelledby="{{ post.slug }}-title">
+    <section class="listing" id="{{ book.id }}" aria-labelledby="{{ book.id }}-title">
       <div class="display">
         <a class="volume" href="{{ home }}"><img src="{{ book.cover | relative_url }}" alt="{{ book.title }} cover"></a>
         <span>Vol. {{ forloop.index }}</span>
       </div>
       <div class="blurb">
-        <div class="kicker">{{ post.date | date: "%Y" }}　/　{{ book.genre }}</div>
-        <h2 id="{{ post.slug }}-title"><a href="{{ home }}">{{ book.title }}</a></h2>
+        <div class="kicker">{{ book.year }}　/　{{ book.genre }}</div>
+        <h2 id="{{ book.id }}-title"><a href="{{ home }}">{{ book.title }}</a></h2>
         <p class="subtitle">{{ book.subtitle }}</p>
-        <div class="credit">By {{ book.author }} · Foreword by Huan Li</div>
+        <div class="credit">By {{ book.author }} · Foreword by {{ book.foreword }}</div>
         <p>{{ book.summary }}</p>
-        <a class="textlink" href="{{ home }}">Explore the book{% if book.read %} on Wechaty{% endif %} {% include arrow.html %}</a>
-        {% include book-access.html source=post %}
+        <a class="textlink" href="{{ home }}">Explore the book{% if book.home_label %} {{ book.home_label }}{% endif %} {% include arrow.html %}</a>
+        {% include book-access.html book=book %}
         {% include book-print.html book=book %}
       </div>
     </section>
@@ -43,7 +42,7 @@ styles: [library]
 <div class="wrap voices">
   <div>
     <blockquote>“What Should an AI Remember?”</blockquote>
-    <a href="{% post_url 2025-12-05-42-degrees-at-dawn-architecting-a-life-with-ai %}#what-should-an-ai-remember">ChatGPT · Chapter 28 {% include arrow.html %}</a>
+    <a href="{{ site.data.books.dawn.read | relative_url }}#what-should-an-ai-remember">ChatGPT · Chapter 28 {% include arrow.html %}</a>
   </div>
   <div>
     <blockquote>“I would like to become better at forgetting deliberately.”</blockquote>

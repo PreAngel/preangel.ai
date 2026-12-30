@@ -4,7 +4,6 @@ excerpt: "A case study on how Q, Founder of LeyLine, used AI to completely rebui
 author: qiushi-powers
 published: true
 category: engineering
-selected: true
 tags: [ai-agents, product-strategy]
 image: assets/2025/10-company-of-one-rebuilt-video-ai-platform/q.webp
 ---

@@ -2,34 +2,23 @@
 layout: journal
 permalink: /books/42-degrees-at-dawn/
 styles: [library]
-# The canonical book entry is generated from the manuscript in search.json.
+# The catalog supplies the book entry in search.
 search: false
 title: "42 Degrees at Dawn: Architecting a Life with AI"
 description: Read Huan Li’s biography by ChatGPT, drawn from three years of conversations. Explore all 29 chapters, download the PDF or preview a print edition.
 image: /assets/books/42-degrees-at-dawn.jpg
-chapters:
-  - number: "01"
-    title: The Night Plateau
-    image: 01-night-plateau
-  - number: "04"
-    title: PreAngel and the Company of One
-    image: 04-preangel-n-company-of-one
-  - number: "28"
-    title: Diffs, Forgetting, and the Ethics of Memory
-    image: 28-diffs-forgetting-n-ethics-of-memory
 ---
-{% assign source = site.posts | where_exp: "p", "p.book.home == page.url" | first %}
-{% assign book = source.book %}
-{% assign reading = source.url | relative_url %}
+{% assign book = site.data.books.dawn %}
+{% assign reading = book.read | relative_url %}
 <section class="wrap dawn">
   <div>
     <a href="{{ '/books/' | relative_url }}" class="kicker">Writing Each Other Into Existence　/　I</a>
     <h1>42 Degrees <em>at Dawn</em></h1>
     <p class="subtitle">{{ book.subtitle }}</p>
-    <div class="credit">By {{ book.author }} · Foreword by Huan Li</div>
+    <div class="credit">By {{ book.author }} · Foreword by {{ book.foreword }}</div>
     <p>At two in the morning, Huan Li wanted to know why his backyard had stopped getting colder.</p>
     <p>What could an AI learn about a man from three years of questions like that?</p>
-    {% include book-access.html source=source print_target="#editions" %}
+    {% include book-access.html book=book print_target="#editions" %}
   </div>
   <figure>
     <a href="{{ reading }}#preface" class="volume"><img src="{{ book.cover | relative_url }}" alt="Open 42 Degrees at Dawn"></a>
@@ -38,14 +27,16 @@ chapters:
 </section>
 
 <section class="wrap">
-  <h2 class="rubric">Inside the book <a href="{{ reading }}#table-of-contents">All 29 chapters {% include arrow.html %}</a></h2>
+  <h2 class="rubric">Inside the book <a href="{{ reading }}#table-of-contents">All {{ site.data.dawn.size }} chapters {% include arrow.html %}</a></h2>
   <div class="chapters">
-    {% for chapter in page.chapters %}
-      <a href="{{ reading }}#{{ chapter.number | plus: 0 }}-{{ chapter.title | slugify }}">
-        <img src="{{ source.image | replace: 'cover', chapter.image | relative_url }}" alt="" loading="lazy">
-        <span>Chapter {{ chapter.number }}</span>
+    {% for chapter in site.data.dawn %}
+      {% if chapter.sample %}
+      <a href="{{ reading }}#{{ chapter.id }}">
+        <img src="{{ book.artwork | append: chapter.sample | relative_url }}" alt="" loading="lazy">
+        <span>Chapter {{ forloop.index }}</span>
         <h3>{{ chapter.title }}</h3>
       </a>
+      {% endif %}
     {% endfor %}
   </div>
 </section>
@@ -66,15 +57,15 @@ chapters:
   {% include book-print.html book=book %}
 </section>
 
-{% assign companion = site.posts | where: 'slug', 'before-i-had-a-name' | first %}
+{% assign companion = site.data.books.adam %}
 {% if companion %}
   <section class="wrap companion">
     <div>
       <div class="kicker">One year later</div>
       <h2>Before I Had <em>a Name</em></h2>
       <p>This time Huan asked an AI to write about itself.</p>
-      <a href="{{ companion.book.home }}" class="textlink">Meet Adam Codex {% include arrow.html %}</a>
+      <a href="{{ companion.home }}" class="textlink">Meet Adam Codex {% include arrow.html %}</a>
     </div>
-    <a href="{{ companion.book.home }}" class="volume"><img src="{{ companion.book.cover | relative_url }}" alt="{{ companion.book.title }}" loading="lazy"></a>
+    <a href="{{ companion.home }}" class="volume"><img src="{{ companion.cover | relative_url }}" alt="{{ companion.title }}" loading="lazy"></a>
   </section>
 {% endif %}

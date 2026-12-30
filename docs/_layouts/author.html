@@ -20,7 +20,7 @@ layout: journal
   <div class="prose">{{ content }}</div>
   <div class="endnotes">
     {% for post in site.posts %}
-      {% assign author_id = post.author | replace: 'huan-li', 'huan' %}
+      {% assign author_id = post.author %}
       {% if author_id == page.slug %}{% include entry.html post=post %}{% endif %}
     {% endfor %}
     {% if page.comments != false %}{% include comments.html %}{% endif %}

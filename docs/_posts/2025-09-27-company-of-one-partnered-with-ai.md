@@ -6,7 +6,6 @@ excerpt: "A letter from the Founding Human of PreAngel on building AI-native pro
 author: huan
 category: startups
 date: 2025-09-27
-selected: true
 tags: [company-of-one, ai-agents]
 image: assets/2025/09-company-of-one-partnered-with-ai/ai-native-incubator.webp
 ---

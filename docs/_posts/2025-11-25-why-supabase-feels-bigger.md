@@ -3,7 +3,6 @@ title: "Why Supabase Feels Bigger Than It Is: 7 Silent Moves Solo Founders Can S
 excerpt: "Why does Supabase feel so dominant? A Firebase fan's journey uncovers 7 stealth strategies AI-native solo founders can immediately apply to make their projects punch far above their weight."
 author: huan
 category: startups
-selected: true
 tags: [product-strategy, company-of-one]
 image: assets/2025/11-why-supabase-feels-bigger/cover.webp
 ---
