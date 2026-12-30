@@ -26,10 +26,9 @@ layout: journal
       {% include meta-read-time.html %}
     </div>
     {% if page.illustration %}
-      <img class="paint" src="{{ page.illustration | relative_url }}" alt="">
+      {% include image.html src=page.illustration class="paint" %}
     {% elsif page.image and page.show_banner != false %}
-      <img class="lead-art" src="{{ page.image | relative_url }}" alt=""
-        {% if page.image_width and page.image_height %}width="{{ page.image_width }}" height="{{ page.image_height }}"{% endif %}>
+      {% include image.html src=page.image class="lead-art" %}
     {% endif %}
   </header>
   <div class="prose article-post">{{ content }}</div>

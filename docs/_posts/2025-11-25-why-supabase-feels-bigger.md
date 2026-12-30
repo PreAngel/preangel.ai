@@ -304,26 +304,26 @@ Here’s a compact checklist you can copy into your own README or notebook.
 
 ### 1. Narrative
 
-* [ ] Write a **comparative one‑liner**.
-* [ ] Make sure it names the incumbent or existing mental model.
-* [ ] Include your sharp difference.
+* ☐ Write a **comparative one‑liner**.
+* ☐ Make sure it names the incumbent or existing mental model.
+* ☐ Include your sharp difference.
 
 ### 2. Product surface
 
-* [ ] Make your UI/flows feel **familiar** to what people already know.
-* [ ] Fix one big, painful limitation of that familiar tool.
+* ☐ Make your UI/flows feel **familiar** to what people already know.
+* ☐ Fix one big, painful limitation of that familiar tool.
 
 ### 3. Community
 
-* [ ] Open‑source what you can: SDKs, starters, templates.
-* [ ] Maintain one great example repo.
-* [ ] Highlight user projects.
+* ☐ Open‑source what you can: SDKs, starters, templates.
+* ☐ Maintain one great example repo.
+* ☐ Highlight user projects.
 
 ### 4. Philosophy & waves
 
-* [ ] Write down your **non‑negotiable beliefs**.
-* [ ] Turn at least one belief into a default behavior.
-* [ ] Decide which macro wave you’re surfing.
+* ☐ Write down your **non‑negotiable beliefs**.
+* ☐ Turn at least one belief into a default behavior.
+* ☐ Decide which macro wave you’re surfing.
 
 If you do just these things, you don’t automatically become “the next Supabase.”
 

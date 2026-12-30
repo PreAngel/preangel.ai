@@ -2106,7 +2106,7 @@ It is, in its own small way, a story about **how humans and AIs began to write e
 {% assign companion = site.data.books.adam %}
 {% if companion %}
 <aside class="book-companion" aria-label="Companion book">
-  <img src="{{ companion.cover | relative_url }}" alt="" width="960" height="1440" loading="lazy">
+  {% include image.html src=companion.cover sizes="216px" lazy=true %}
   <div>
     <a class="book-label" href="{{ '/books/' | relative_url }}">Writing Each Other Into Existence</a>
     <h2>{{ companion.title }}</h2>

@@ -31,7 +31,11 @@ description: Notes on building a company of one, working with AI teammates and t
     {% if forloop.first %}
       <a class="issue" data-topics="{{ post.categories | concat: post.tags | join: ' ' }}" href="{{ post.url | relative_url }}">
         {% assign art = post.illustration | default: post.image | default: site.image %}
-        {% if art %}<img src="{{ art | relative_url }}" alt="" {% if post.illustration %}class="paint"{% endif %}>{% endif %}
+        {% if post.illustration %}
+          {% include image.html src=art class="paint" sizes="(max-width: 800px) 88vw, 365px" %}
+        {% elsif art %}
+          {% include image.html src=art sizes="(max-width: 800px) 88vw, 365px" %}
+        {% endif %}
         <div>
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
           <h2>{{ post.title | escape }}</h2>

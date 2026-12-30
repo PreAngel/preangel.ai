@@ -36,6 +36,29 @@ def check_button_contrast(button):
     assert (light + 0.05) / (dark + 0.05) >= 4.5, (button.inner_text(), colors)
 
 
+def check_mobile_start(browser, origin):
+    # Compare the no-script starting layout with the interactive page.
+    positions = []
+    for enabled in (False, True):
+        page = browser.new_page(java_script_enabled=enabled, device_scale_factor=2,
+                                viewport={"width": 390, "height": 844})
+        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+        page.goto(origin + "/")
+        positions.append(page.locator("main").bounding_box()["y"])
+        expect(page.locator("#navigation")).to_be_hidden()
+        if enabled:
+            expect(page.locator("#theme")).to_be_visible()
+            covers = page.locator(".shelf img")
+            covers.first.scroll_into_view_if_needed()
+            for img in covers.all():
+                img.evaluate("el => el.decode()")
+                assert "/responsive/books/" in img.evaluate("el => el.currentSrc")
+        page.locator("#menu").click()
+        expect(page.locator("#navigation a").first).to_be_visible()
+        page.close()
+    assert positions[0] == positions[1], positions
+
+
 def exercise(page, origin, screenshots):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -207,7 +230,9 @@ if __name__ == "__main__":
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=args.chromium)
         try:
-            exercise(browser.new_page(), f"http://127.0.0.1:{server.server_port}", args.screenshots)
+            origin = f"http://127.0.0.1:{server.server_port}"
+            check_mobile_start(browser, origin)
+            exercise(browser.new_page(), origin, args.screenshots)
             print("Reading, navigation, responsive layout and comment fallback checks passed.")
         finally:
             browser.close()

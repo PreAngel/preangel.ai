@@ -15,7 +15,9 @@ class Page(HTMLParser):
         self.links = []
         self.ids = set()
         self.path = path
-        self.feed(path.read_text(encoding="utf-8"))
+        markup = path.read_text(encoding="utf-8")
+        assert "&lt;img src=" not in markup, f"{path} escaped a local image"
+        self.feed(markup)
         self.close()
 
     def handle_starttag(self, tag, attrs):

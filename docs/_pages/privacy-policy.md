@@ -26,7 +26,7 @@ Use the unsubscribe link in a newsletter to stop receiving it.
 
 Opening comments or following a comment link loads [Giscus](https://giscus.app/)
 and GitHub Discussions. Replies and reactions are public and require a GitHub
-account. Some technical articles load diagrams from a third-party service.
+account.
 
 Book links can take you to Wechaty, GitHub, our download host or Blurb.
 Blurb handles print previews, orders and payment details under its own policies.

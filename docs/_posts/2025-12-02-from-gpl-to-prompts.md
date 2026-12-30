@@ -200,7 +200,7 @@ If you strip away the UI, the logging, and the billing, many products are basica
 Prompt Source  +  Generic LLM API  =  “Our AI product”
 ```
 
-![Prompt Driven Product]({{ 'assets/2025/12-from-gpl-to-prompts/prompt-driven-product.webp' | relative_url }})
+{% include image.html src="/assets/2025/12-from-gpl-to-prompts/prompt-driven-product.webp" alt="Prompt Driven Product" lazy=true %}
 
 As a long-time open source person, I look at that and think:
 
@@ -329,7 +329,7 @@ So PPL-B is for authors who want to:
 * invite collaboration and transparency,
 * but keep a **commercial moat** for a few years before fully donating the prompts to the commons.
 
-![Prompt Public Licenses]({{ 'assets/2025/12-from-gpl-to-prompts/ppl-family.webp' | relative_url }})
+{% include image.html src="/assets/2025/12-from-gpl-to-prompts/ppl-family.webp" alt="Prompt Public Licenses" lazy=true %}
 
 ---
 

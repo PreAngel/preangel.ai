@@ -32,28 +32,32 @@ document.addEventListener(
 )
 
 const menu = document.querySelector('#menu')
-const mobile = matchMedia('(max-width: 800px)')
-const nav = document.querySelector('#navigation')
-function setMenu(open) {
-  menu.hidden = !mobile.matches
-  menu.setAttribute('aria-expanded', String(open))
-  nav.hidden = mobile.matches && !open
-}
-setMenu(false)
-mobile.addEventListener('change', () => setMenu(false))
-menu.addEventListener('click', () => {
-  setMenu(nav.hidden)
-  if (!nav.hidden) nav.querySelector('a').focus()
+const disclosure = menu.closest('details')
+disclosure.addEventListener('toggle', () => {
+  if (disclosure.open) disclosure.querySelector('a').focus()
 })
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && mobile.matches && !nav.hidden) {
-    setMenu(false)
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && disclosure.open) {
+    disclosure.open = false
     menu.focus()
   }
 })
-document.addEventListener('click', (e) => {
-  if (!menu.contains(e.target)) setMenu(false)
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) disclosure.open = false
 })
+disclosure.addEventListener('focusout', event => {
+  if (event.relatedTarget && !disclosure.contains(event.relatedTarget)) disclosure.open = false
+})
+
+// Only horizontal overflow needs a separate keyboard stop.
+const scrollables = document.querySelectorAll('.prose table, .prose pre')
+const observeOverflow = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    if (target.scrollWidth > target.clientWidth) target.tabIndex = 0
+    else target.removeAttribute('tabindex')
+  }
+})
+scrollables.forEach(element => observeOverflow.observe(element))
 
 // A collapsed discussion makes no third-party request. Keep the frame when
 // closing so that reopening it retains the editor, replies and sign-in state.
