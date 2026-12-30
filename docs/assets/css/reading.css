@@ -125,8 +125,8 @@
 }
 .prose pre {
   padding: 15px;
-  background: #f2f0e9;
-  color: #142725;
+  background: var(--pale);
+  color: var(--ink);
   border-radius: 6px;
   font-size: 19px;
   overflow-wrap: normal;
