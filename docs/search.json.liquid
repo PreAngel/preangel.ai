@@ -15,7 +15,7 @@ sitemap: false
       "tags": {{ d.tags | jsonify }},
       "categories": {{ d.categories | jsonify }},
       "keywords": [{{ author.name | jsonify }}, {{ book.title | jsonify }}, {{ book.author | jsonify }}, {{ d.description | jsonify }}],
-      "excerpt": {{ d.excerpt | default: d.description | strip_html | normalize_whitespace | truncate: 220 | jsonify }}
+      "excerpt": {{ d.excerpt | default: d.description | strip_html | replace: "&amp;", "&" | normalize_whitespace | truncate: 220 | jsonify }}
     }{% unless forloop.last %},{% endunless %}
   {% endfor %}
   {% for pair in site.data.books %}
@@ -44,7 +44,7 @@ sitemap: false
       {% unless tag contains 'id="' %}{% continue %}{% endunless %}
       {% unless level == '2' or level == '3' or level == '4' %}{% continue %}{% endunless %}
       {% assign id = tag | split: 'id="' | last | split: '"' | first %}
-      {% assign label = heading | split: '</h' | first | remove_first: tag | remove_first: '>' | strip_html | normalize_whitespace %}
+      {% assign label = heading | split: '</h' | first | remove_first: tag | remove_first: '>' | strip_html | replace: "&amp;", "&" | normalize_whitespace %}
       {% assign chapter = id | split: "-" | first | plus: 0 %}
       ,{
         "kind": "{% if work.manuscript and level == '3' and chapter > 0 %}Chapter{% elsif work.manuscript %}Book section{% else %}Section{% endif %}",
