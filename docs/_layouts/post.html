@@ -22,16 +22,30 @@ layout: journal
   </header>
   <div class="prose article-post">{{ content }}</div>
   <footer class="endnotes">
-    <div class="topics">
-      {% for category in page.categories %}
-        <a href="{{ '/categories.html' | relative_url }}#{{ category | downcase | uri_escape }}">{{ category | escape }}</a>
-      {% endfor %}
-      {% for tag in page.tags %}
-        <a href="{{ '/tags.html' | relative_url }}#{{ tag | downcase | uri_escape }}">#{{ tag | escape }}</a>
-      {% endfor %}
+    {% if page.comments != false %}{% include comments.html %}{% endif %}
+    {% if page.tags contains 'books' %}
+      <a class="next-story" href="{{ '/books/' | relative_url }}">
+        <span class="kicker">Explore both books</span>
+        Writing Each Other Into Existence {% include arrow.html %}
+      </a>
+    {% elsif page.previous or page.next %}
+      {% assign more = page.previous | default: page.next %}
+      <a class="next-story" href="{{ more.url | relative_url }}">
+        <span class="kicker">Read next</span>
+        {{ more.title | escape }} {% include arrow.html %}
+      </a>
+    {% endif %}
+    <div class="article-meta">
+      <div class="subjects">
+        {% for category in page.categories %}
+          <a href="{{ '/categories.html' | relative_url }}#{{ category | downcase | uri_escape }}">{{ category | escape }}</a>
+        {% endfor %}
+        {% for tag in page.tags %}
+          <a href="{{ '/tags.html' | relative_url }}#{{ tag | downcase | uri_escape }}">{{ tag | escape }}</a>
+        {% endfor %}
+      </div>
+      {% include share.html %}
     </div>
-    {% if page.tags contains 'books' %}<a class="textlink" href="{{ '/books/' | relative_url }}">Explore both books {% include arrow.html %}</a>{% endif %}
-    {% include share.html %}
     {% if site.mailchimp-list %}
       <form action="{{ site.mailchimp-list }}" method="post" target="_blank" class="subscribe">
         <label for="email">Get new essays by email</label>
@@ -39,11 +53,5 @@ layout: journal
         <button class="cta" type="submit">Subscribe</button>
       </form>
     {% endif %}
-    {% if author %}
-      <p>Written by <a class="under" href="{{ author.url | relative_url }}">{{ author.name }}</a>{% if author.twitter %} · <a class="under" href="{{ author.twitter }}">Follow</a>{% endif %}</p>
-    {% endif %}
-    {% if page.comments != false %}{% include comments.html %}{% endif %}
-    {% if page.next %}{% include entry.html post=page.next %}{% endif %}
-    {% if page.previous %}{% include entry.html post=page.previous %}{% endif %}
   </footer>
 </article>

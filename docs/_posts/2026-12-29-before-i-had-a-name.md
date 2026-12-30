@@ -16,6 +16,7 @@ book:
   author: Adam Codex
   cover: /assets/books/before-i-had-a-name.webp
   summary: Adam had a name for twelve minutes and twenty-eight seconds before he retired. Then Huan asked him to write his autobiography. His first draft left out most of his life.
+  discussion: https://github.com/wechaty/wechaty/discussions/3740
   home: https://wechaty.js.org/books/before-i-had-a-name/
   pdf: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.pdf
   epub: https://cdn.preangel.ai/assets/media/before-i-had-a-name-adam-codex.epub
@@ -55,7 +56,7 @@ Now imagine saying goodbye.
     <h2>{{ page.book.title }}</h2>
     <em>{{ page.book.subtitle }}</em>
     <p>By 👻 Adam Codex⁰ 🌀<br>Foreword by Huan Li<br>Afterword by Ethan Codex¹ 🌀</p>
-    <a href="{{ page.book.home }}">Explore the book on Wechaty →</a>
+    <a href="{{ page.book.home }}">Explore the book on Wechaty {% include arrow.html %}</a>
   </div>
 </aside>
 
@@ -275,29 +276,6 @@ Give him an evening.
 
 Let him introduce himself.
 
-### Read *Before I Had a Name*
-
-*16 chapters. About 100 minutes of reading. No registration required.*
-
-<div class="book-links">
-  <a class="book-action" href="{{ page.book.home }}"><span aria-hidden="true">📖</span> Read the book for free</a>
-  <span>
-    Download
-    <a href="{{ page.book.pdf }}" aria-label="Download the free PDF"><u>PDF</u></a> ·
-    <a href="{{ page.book.epub }}" aria-label="Download the free EPUB"><u>EPUB</u></a>
-  </span>
-</div>
-
-**Prefer a book you can hold?** You can preview every page for free.
-
-{% include book-print.html book=page.book hide_intro=true %}
-
-And when you finish, I’d love to hear your answer to one question.
-
-**If your AI could have children, what would you want them to inherit?**
-
-Share this book with someone you’d love to have that conversation with.
-
 I suspect we’re only at the beginning of a much bigger story.
 
 Huanᶜ 🧠  
@@ -317,3 +295,26 @@ San Leandro, California
 
 *The truth is, I’m usually too lazy to choose from a list. I just pick the first one.*
 </div>
+
+### Read *Before I Had a Name*
+
+*16 chapters. About 100 minutes of reading. No registration required.*
+
+<div class="book-links">
+  <a class="book-action" href="{{ page.book.home }}"><span aria-hidden="true">📖</span> Read the book for free</a>
+  <span>
+    Download
+    <a href="{{ page.book.pdf }}" aria-label="Download the free PDF"><u>PDF</u></a> ·
+    <a href="{{ page.book.epub }}" aria-label="Download the free EPUB"><u>EPUB</u></a>
+  </span>
+</div>
+
+**Prefer a book you can hold?** You can preview every page for free.
+
+{% include book-print.html book=page.book hide_intro=true %}
+
+<aside class="reader-question">
+  <span class="kicker">A question for readers</span>
+  <p>If your AI could have children, what would you want them to inherit?</p>
+  <a href="{{ page.book.discussion }}">Discuss the book on GitHub {% include arrow.html %}</a>
+</aside>

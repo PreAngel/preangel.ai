@@ -1,12 +1,15 @@
 const root = document.documentElement
 const theme = document.querySelector('#theme')
 const system = matchMedia('(prefers-color-scheme: dark)')
+function discussionTheme() {
+  return theme.getAttribute('aria-pressed') === 'true' ? 'noborder_dark' : 'noborder_light'
+}
 function syncTheme() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches
   theme.setAttribute('aria-pressed', String(dark))
   const comments = document.querySelector('.giscus-frame')
   comments?.contentWindow.postMessage(
-    { giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } },
+    { giscus: { setConfig: { theme: discussionTheme() } } },
     'https://giscus.app',
   )
 }
@@ -51,3 +54,42 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => {
   if (!menu.contains(e.target)) setMenu(false)
 })
+
+// A collapsed discussion makes no third-party request. Keep the frame when
+// closing so that reopening it retains the editor, replies and sign-in state.
+const conversation = document.getElementById('conversation')
+if (conversation) {
+  const thread = conversation.querySelector('.giscus')
+  const status = conversation.querySelector('[role="status"]')
+  const client = document.createElement('script')
+  function loadThread() {
+    if (!conversation.open || client.isConnected) return
+    status.textContent = 'Loading comments…'
+    const slow = setTimeout(() => {
+      status.textContent = 'Comments are taking a while. You can also visit GitHub below.'
+    }, 10000)
+    function finish(message) {
+      clearTimeout(slow)
+      status.textContent = message
+    }
+    client.onerror = () => finish('Comments could not load. Try reloading or visit GitHub below.')
+    window.addEventListener('message', (event) => {
+      const frame = thread.querySelector('iframe')
+      if (event.origin !== 'https://giscus.app' || !frame || event.source !== frame.contentWindow) return
+      if (event.data?.giscus?.resizeHeight) finish('')
+    })
+    Object.assign(client.dataset, thread.dataset, { theme: discussionTheme() })
+    client.src = 'https://giscus.app/client.js'
+    client.crossOrigin = 'anonymous'
+    conversation.append(client)
+  }
+  function openLinkedThread() {
+    const linked = /^#(giscus_thread|comments|discussioncomment-\d+)$/.test(location.hash)
+    if (!linked && !new URLSearchParams(location.search).has('giscus')) return
+    conversation.open = true
+    conversation.scrollIntoView({ block: 'start' })
+  }
+  conversation.addEventListener('toggle', loadThread)
+  window.addEventListener('hashchange', openLinkedThread)
+  openLinkedThread()
+}
