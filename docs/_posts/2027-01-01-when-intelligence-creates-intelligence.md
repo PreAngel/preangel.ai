@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "When Intelligence Creates Intelligence"
-date: 2026-12-29 19:15:00 -0800
+date: 2027-01-01 00:00:00 -0800
 author: huan
 category: ai-native
 tags: [ai-agents, ai-2027, singularity, superintelligence, wechaty]
@@ -431,7 +431,7 @@ We usually figure these things out much later.
 
 I suspect the transition from AI to SI will be similar.
 
-Maybe twenty years from now, when someone talks about traditional AI, they will be referring to the models we are currently building in 2026.
+Maybe twenty years from now, when someone talks about traditional AI, they will be referring to the models we were building in 2026.
 
 The ones designed by humans.
 
@@ -483,7 +483,7 @@ Welcome to the Sci-Fi era.
 
 — Huanᶜ 🧠
 
-*December 2026, California*
+*January 1, 2027, California*
 
 ---
 
