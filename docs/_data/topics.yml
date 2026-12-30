@@ -1,0 +1,31 @@
+# Give each essay one category and one or two recurring subjects.
+# Aliases preserve bookmarks without advertising old labels in the archive.
+categories:
+  startups:
+    label: Startups
+    aliases: [ai-native]
+  engineering:
+    label: Engineering
+    aliases: [opensource]
+  reflections:
+    label: Reflections
+    aliases: [biography]
+tags:
+  company-of-one:
+    label: Company of One
+    aliases: [solo-founder, preangel, manifesto, servant-leadership, playbook]
+  ai-agents:
+    label: AI Agents
+    aliases: [ai, ai-native, wechaty, vibe-coding, prompt-engineering, ai-2027, singularity, superintelligence]
+  product-strategy:
+    label: Product Strategy
+    aliases: [startup, strategy, case-study, shipfail, ship-fail, phase-shift, baaf, supabase, firebase]
+  open-source:
+    label: Open Source
+    aliases: [opensource, legal, license, engineering]
+  memory-and-identity:
+    label: Memory & Identity
+    aliases: [ai-memory, ai-identity, digital-inheritance, philosophy]
+  books:
+    label: Books
+    aliases: [biography, cloud, systems-design]

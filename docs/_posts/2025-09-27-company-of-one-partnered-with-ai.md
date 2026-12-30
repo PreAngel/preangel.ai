@@ -2,14 +2,10 @@
 title: "Company of One, Partnered with AI — How I Build at PreAngel"
 excerpt: "A letter from the Founding Human of PreAngel on building AI-native products, orchestrating agents, and shipping bold ideas fast."
 author: huan
-category: ai-native
+category: startups
 date: 2025-09-27
-tags:
-  - home
-  - AI
-  - ShipFail
-  - Solo Founder
-  - pinned
+selected: true
+tags: [company-of-one, ai-agents]
 image: assets/2025/09-company-of-one-partnered-with-ai/ai-native-incubator.webp
 ---
 

@@ -8,10 +8,11 @@ description: Notes on building a company of one, working with AI teammates and t
   <div class="kicker">The founder’s journal</div>
   <h1>Essays</h1>
   <div class="topics">
-    <a href="{{ '/categories.html' | relative_url }}">Categories</a>
+    {% for category in site.data.topics.categories %}
+      <a href="{{ '/categories.html' | relative_url }}#{{ category[0] }}">{{ category[1].label | escape }}</a>
+    {% endfor %}
     <a href="{{ '/tags.html' | relative_url }}">Tags</a>
     <a href="{{ '/search/' | relative_url }}">Search</a>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </div>
   {% assign entries = paginator.posts | default: site.posts %}
   {% for post in entries %}
@@ -25,11 +26,12 @@ description: Notes on building a company of one, working with AI teammates and t
         </div>
       </a>
     {% else %}
-      {% include entry.html post=post %}
+      {% include entry.html post=post category=true %}
     {% endif %}
   {% endfor %}
   <div class="actions">
     {% if paginator.previous_page %}<a class="under" href="{{ paginator.previous_page_path | relative_url }}">← Newer essays</a>{% endif %}
     {% if paginator.next_page %}<a class="under" href="{{ paginator.next_page_path | relative_url }}">Older essays →</a>{% endif %}
+    <a class="under" href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
   </div>
 </section>

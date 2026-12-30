@@ -3,8 +3,8 @@ layout: post
 title: "When Intelligence Creates Intelligence"
 date: 2027-01-01 00:00:00 -0800
 author: huan
-category: ai-native
-tags: [ai-agents, ai-2027, singularity, superintelligence, wechaty]
+category: reflections
+tags: [ai-agents]
 excerpt: "Which generation of AI will be the last generation that requires human intelligence to develop its successor?"
 description: "Huan Li explores recursive self-improvement, the 2027 Singularity Hypothesis, and why the next era of intelligence might share its name with Slovenia’s domain."
 image: /assets/images/when-intelligence-creates-intelligence.webp

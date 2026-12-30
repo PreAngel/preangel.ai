@@ -1,6 +1,7 @@
 ---
 name: Qiushi Zhang
 site: https://github.com/AgentQ25
+role: Founder of LeyLine AI
 avatar: assets/founders/qiushi-powers/avatar.webp
 bio: Founder of LeyLine, building AI-native video production tools for creators.
 email: qiushi@leylinepro.ai

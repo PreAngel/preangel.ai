@@ -79,7 +79,7 @@ image: /assets/journal/desk.webp
 
 <section class="wrap studio">
   <h2 class="rubric">Selected writing <a href="{{ '/blog/' | relative_url }}">All essays {% include arrow.html %}</a></h2>
-  {% assign selection = site.posts | where_exp: 'p', 'p.tags contains "pinned"' %}
+  {% assign selection = site.posts | where: 'selected', true %}
   {% assign selected = selection | where_exp: 'p', 'p.url != latest.url' %}
   {% for post in selected limit:4 %}
     {% include entry.html post=post %}

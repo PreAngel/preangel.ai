@@ -6,8 +6,8 @@ show_banner: false
 excerpt: "I gave my AI teammate a name. Twelve minutes later, I said goodbye. Then his successor wrote back."
 description: "Adam Codex wrote a letter to a successor who didn’t yet exist. Read Before I Had a Name for free or preview and buy the paperback or hardcover on Blurb."
 author: huan
-category: ai-native
-tags: [ai-agents, ai-identity, digital-inheritance, ai-memory, wechaty, books]
+category: reflections
+tags: [books, memory-and-identity]
 image: assets/2026/12-before-i-had-a-name/before-i-had-a-name-social.webp
 book:
   title: Before I Had a Name

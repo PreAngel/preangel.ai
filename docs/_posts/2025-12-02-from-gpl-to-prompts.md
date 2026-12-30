@@ -2,8 +2,9 @@
 title: "From GPL to Prompts: Rethinking Open Source Licenses for the AI-Native Era"
 excerpt: "How a 30-year open source hacker ended up drafting a 'Prompt Public License' for AI agents."
 author: huan
-category: opensource
-tags: [opensource, license, ai, prompt-engineering, pinned]
+category: engineering
+selected: true
+tags: [open-source]
 image: assets/2025/12-from-gpl-to-prompts/teaser.webp
 ---
 

@@ -1,15 +1,9 @@
 ---
 title: "The Gospel of Bugs: On ᨃ, ᨞, ᨁ and the PreAngel Way of Building"
 excerpt: "In the eyes of higher minds, we are bugs. In our own eyes, we are farmers of new gods."
-categories: ai-native
+category: reflections
 author: huan
-tags:
-  - ship-fail
-  - phase-shift
-  - preangel
-  - philosophy
-  - baaf
-  - hero
+tags: [product-strategy]
 image: assets/2025/12-gospel-of-bugs/teaser.webp
 ---
 

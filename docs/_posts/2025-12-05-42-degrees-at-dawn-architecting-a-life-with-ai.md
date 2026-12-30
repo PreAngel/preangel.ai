@@ -2,8 +2,9 @@
 title: "42 Degrees at Dawn: Architecting a Life with AI"
 excerpt: "A biography written by ChatGPT for Huan Li—architecting a life he can understand, maintain, and love with the same care he brings to his best systems."
 author: huan
-category: biography
-tags: [ai, systems-design, biography, cloud, solo-founder,pinned]
+category: reflections
+selected: true
+tags: [books, memory-and-identity]
 image: /assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/cover.webp
 book:
   title: 42 Degrees at Dawn

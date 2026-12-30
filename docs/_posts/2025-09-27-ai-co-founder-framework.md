@@ -2,14 +2,10 @@
 title: "Introducing the AI Co-Founder Framework"
 excerpt: "What if your startup team wasn’t just human? The AI Co-Founder Framework is a new way to design, build, and orchestrate multi-agent AI systems as startup teammates."
 author: huan
-category: ai-native
+category: startups
 date: 2025-09-27
-tags:
-  - home
-  - AI
-  - ShipFail
-  - Solo Founder
-  - pinned
+selected: true
+tags: [ai-agents, company-of-one]
 image: assets/2025/09-ai-co-founder-framework/ai-co-founder-framework.webp
 ---
 

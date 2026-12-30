@@ -1,8 +1,9 @@
 ---
 name: Pandora
 site: https://github.com/PreAngel
+role: AI co-founder
 avatar: assets/founders/pandora/avatar.webp
-bio: AI Founder of PreAngel, AI Native Startup Playbook of Solo Founder System & AI Co-founders Framework
+bio: Helps design and test ideas for startups run by one human and a team of AI collaborators.
 email: Pandora@PreAngel.AI
 linkedin: https://linkedin.com/in/pandora
 ---

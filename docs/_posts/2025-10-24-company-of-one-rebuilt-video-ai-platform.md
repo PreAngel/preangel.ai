@@ -3,13 +3,9 @@ title: "How a Non-Technical CEO Rebuilt a Video AI Platform in 30 Days"
 excerpt: "A case study on how Q, Founder of LeyLine, used AI to completely rebuild their video AI platform in just one month."
 author: qiushi-powers
 published: true
-category: ai-native
-tags:
-  - vibe-coding
-  - solo-founder
-  - ai-native
-  - case-study
-  - pinned
+category: engineering
+selected: true
+tags: [ai-agents, product-strategy]
 image: assets/2025/10-company-of-one-rebuilt-video-ai-platform/q.webp
 ---
 

@@ -9,7 +9,7 @@ sitemap: false
 <section class="wrap archive">
   <div class="kicker">PreAngel.AI</div>
   <h1><label for="q">Search</label></h1>
-  <input id="q" type="search" placeholder="Search essays, books and projects" data-index="{{ '/search.json' | relative_url }}" aria-controls="results">
+  <input id="q" type="search" placeholder="Search essays, books and projects" data-archive="{{ '/blog/' | relative_url }}" data-index="{{ '/search.json' | relative_url }}" aria-controls="results">
   <p id="result-count" role="status"></p>
   <div id="results"></div>
   <noscript>Search requires JavaScript. <a class="under" href="{{ '/blog/' | relative_url }}">Browse all essays</a></noscript>
