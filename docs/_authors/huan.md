@@ -4,7 +4,6 @@ site: https://github.com/huan
 avatar: assets/authors/huan/avatar.webp
 bio: One-person startup lab exploring co-creation with autonomous AI agents.
 email: huan@PreAngel.AI
-twitter: https://twitter.com/huan2027
 ---
 
 👋 Hey there — Huan here, solo founder currently building PreAngel, an AI-native, one-person incubator.
@@ -65,7 +64,7 @@ My core values? **Health** and **Happiness**.
 
 - GitHub: <https://github.com/huan>
 - LinkedIn: <https://linkedin.com/in/huan42>
-- Twitter/X: [@huan2027](https://twitter.com/huan2027)
+- X: [@{{ site.data.social.huan.x }}](https://x.com/{{ site.data.social.huan.x }})
 - Email: <huan@pre-angel.com>
 
 ---

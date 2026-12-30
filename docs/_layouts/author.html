@@ -11,7 +11,8 @@ layout: journal
       <p>{{ page.bio | escape }}</p>
       <div class="actions">
         {% if page.site %}<a class="under" href="{{ page.site }}">Website</a>{% endif %}
-        {% if page.twitter %}<a class="under" href="{{ page.twitter }}">X</a>{% endif %}
+        {% assign x_handle = site.data.social[page.slug].x %}
+        {% if x_handle %}<a class="under" href="https://x.com/{{ x_handle }}">X</a>{% endif %}
         {% if page.linkedin %}<a class="under" href="{{ page.linkedin }}">LinkedIn</a>{% endif %}
       </div>
     </div>
