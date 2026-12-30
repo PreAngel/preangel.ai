@@ -1,6 +1,6 @@
 # Site
 name: PreAngel
-description: AI Native Startup Playbook for the One-Person Company of the AI Age
+description: Huan Li’s essays, books and projects on building a company of one with AI teammates.
 logo: assets/images/preangel-logo-orange.svg
 favicon: assets/images/favicon.ico
 url: https://PreAngel.AI
@@ -35,8 +35,7 @@ defaults:
       layout: post
       styles: [reading]
       comments: true
-      author: Felix
-      avatar: /assets/founders/felix/avatar.webp
+      author: PreAngel
 
   # all pages
   - scope:

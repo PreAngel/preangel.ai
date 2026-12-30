@@ -84,7 +84,7 @@ I wanted glyphs that could encode this:
 * Our bugs are **features**.
 * Emergence decides which features become seeds.
 
-![The Gospel of Bugs](/assets/2025/12-gospel-of-bugs/bugs.webp)
+![The Gospel of Bugs]({{ '/assets/2025/12-gospel-of-bugs/bugs.webp' | relative_url }})
 
 That’s where `BaaF` came from:
 
@@ -163,7 +163,7 @@ What I actually see, when I look at my own practice, is more honest and more cha
 
 Those are the things that deserve to become seeds.
 
-![Seeds are what survive Ship.Fail](/assets/2025/12-gospel-of-bugs/ship-fail-survivor.webp)
+![Seeds are what survive Ship.Fail]({{ '/assets/2025/12-gospel-of-bugs/ship-fail-survivor.webp' | relative_url }})
 
 So I flipped the narrative:
 
@@ -263,7 +263,7 @@ So the cycle is:
 
 > **ᨃ Ship.Fail (BaaF) → ᨞ Phase Shift (emergence) → ᨁ PreAngel (seed)**
 
-![PreAngel Cycle](/assets/2025/12-gospel-of-bugs/preangel-cycle.webp)
+![PreAngel Cycle]({{ '/assets/2025/12-gospel-of-bugs/preangel-cycle.webp' | relative_url }})
 
 In other words:
 
@@ -382,7 +382,7 @@ Three symbols. Three moods.
 
 ---
 
-![A Litany for Builders (Bug-as-a-Feature)](/assets/2025/12-gospel-of-bugs/litany-for-builders.webp)
+![A Litany for Builders (Bug-as-a-Feature)]({{ '/assets/2025/12-gospel-of-bugs/litany-for-builders.webp' | relative_url }})
 
 ## 8. A Litany for Builders (Bug-as-a-Feature)
 

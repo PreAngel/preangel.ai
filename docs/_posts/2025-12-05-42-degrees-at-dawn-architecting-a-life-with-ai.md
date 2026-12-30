@@ -5,7 +5,6 @@ author: huan
 category: biography
 tags: [ai, systems-design, biography, cloud, solo-founder,pinned]
 image: /assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/cover.webp
-book_styles: true
 book:
   title: 42 Degrees at Dawn
   subtitle: Architecting a Life with AI
