@@ -36,7 +36,7 @@ I think that pretty much summarizes my 2026.
 
 In December 2025, I asked ChatGPT 🌀 to write my biography from three years of our conversations.
 
-We called it [*42 Degrees at Dawn*]({% post_url 2025-12-05-42-degrees-at-dawn-architecting-a-life-with-ai %}).
+We called it [*42 Degrees at Dawn*]({{ site.data.books.dawn.home | relative_url }}).
 
 One night, around two in the morning, I stood in my backyard in San Leandro, California, asking ChatGPT why the temperature had stayed at 42°F for hours.
 

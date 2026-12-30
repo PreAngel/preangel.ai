@@ -1,4 +1,5 @@
 ---
+discussion_number: 6
 title: "Introducing the AI Co-Founder Framework"
 excerpt: "What if your startup team wasn’t just human? The AI Co-Founder Framework is a new way to design, build, and orchestrate multi-agent AI systems as startup teammates."
 author: huan

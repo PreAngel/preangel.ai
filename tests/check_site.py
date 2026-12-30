@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -54,22 +55,27 @@ def check(root, future):
 
     assert len(versions) == 1, f"Expected one asset revision across all pages, got {versions}"
     home = pages[root / "index.html"]
-    for section in ("blog", "books", "projects", "about", "playbook", "search"):
+    for section in ("essays", "books", "projects", "about", "playbook", "search"):
         assert f"/{section}/" in home.links, f"Missing navigation to {section}"
 
     feed = ElementTree.parse(root / "feed.xml")
     entries = feed.findall("{*}entry")
     latest = urlsplit(entries[0].find("{*}link").get("href")).path
-    assert latest in home.links and latest in pages[root / "blog/index.html"].links
+    assert latest in home.links and latest in pages[root / "essays/index.html"].links
     if not future:
         built = datetime.fromisoformat(feed.findtext("{*}updated"))
         assert all(datetime.fromisoformat(p.findtext("{*}published")) <= built for p in entries)
 
     index = json.loads((root / "search.json").read_text(encoding="utf-8"))["docs"]
-    indexed = {doc["url"] for doc in index}
+    indexed = [doc["url"] for doc in index if doc["kind"] == "Essay"]
     published = {"/" + f.parent.relative_to(root).as_posix() + "/"
-                 for f in root.glob("blog/*/*/*/*/index.html")}
-    assert published == {url for url in indexed if url.startswith("/blog/") and url.removeprefix("/blog/")[:1].isdigit()}
+                 for f in root.glob("essays/*/index.html") if not re.fullmatch(r"page[0-9]+", f.parent.name)}
+    assert sorted(published) == sorted(indexed)
+    assert all(urlsplit(e.find("{*}link").get("href")).path in published for e in entries)
+    assert not (root / "blog").exists()
+    reader = pages[root / "books/42-degrees-at-dawn/read/index.html"]
+    assert "what-should-an-ai-remember" in reader.ids
+    assert sum(key.split("-")[0].isdigit() for key in reader.ids) >= 29
 
     # Only the visible archive filters are current. Old aliases still work as bookmarks.
     for group, maximum in (("categories", 1), ("tags", 2)):

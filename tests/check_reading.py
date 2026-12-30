@@ -15,9 +15,9 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-ADAM = "/blog/2026/12/29/before-i-had-a-name/"
-DAWN = "/blog/2025/12/05/42-degrees-at-dawn-architecting-a-life-with-ai/"
-COMPANY = "/blog/2025/09/27/company-of-one-partnered-with-ai/"
+ADAM = "/essays/before-i-had-a-name/"
+DAWN = "/books/42-degrees-at-dawn/read/"
+COMPANY = "/essays/company-of-one-partnered-with-ai/"
 
 
 def check_button_contrast(button):
@@ -49,7 +49,7 @@ def exercise(page, origin, screenshots):
 
     routes = {
         "home": "/", "essay": ADAM, "contents": DAWN + "#table-of-contents",
-        "contact": "/contact.html", "archive": "/blog/", "books": "/books/",
+        "contact": "/contact/", "archive": "/essays/", "books": "/books/",
         "tags": "/tags.html", "playbook": "/playbook/#architecture", "letter": COMPANY,
     }
     for name, path in routes.items():
@@ -96,20 +96,21 @@ def exercise(page, origin, screenshots):
     expect(page.locator("#navigation a").first).to_be_focused()
     page.keyboard.press("Escape")
     expect(page.locator("#menu")).to_be_focused()
-    visit("/founders/huan/")
+    visit("/about/huan/")
     profile = page.get_by_role("link", name="X", exact=True)
     destination = profile.get_attribute("href")
     assert re.fullmatch(r"https://x\.com/[A-Za-z0-9_]+", destination)
     handle = "@" + destination.rsplit("/", 1)[1]
     expect(page.get_by_role("link", name=handle, exact=True)).to_have_attribute("href", destination)
 
-    visit("/contact.html")
+    visit("/contact/")
     expect(page.locator("iframe")).to_have_count(0)
     for label in ("Your name", "Email address", "Message"):
         expect(page.get_by_label(label, exact=True)).to_be_visible()
 
     visit(DAWN)
     expect(page.locator("main h1")).to_have_count(1)
+    expect(page.locator(".giscus")).to_have_attribute("data-term", "5")
     read = page.locator(".book-intro .cta")
     for scheme in ("dark", "light"):
         page.emulate_media(color_scheme=scheme)
@@ -170,8 +171,8 @@ def exercise(page, origin, screenshots):
     expect(client).to_have_attribute("data-theme", "noborder_dark")
     page.locator("#theme").click()
     visit("/about/#giscus_thread")
-    expect(client).to_have_attribute("data-term", "about")
-    expect(client).to_have_attribute("data-mapping", "specific")
+    expect(client).to_have_attribute("data-term", "3")
+    expect(client).to_have_attribute("data-mapping", "number")
     expect(client).to_have_attribute("data-theme", "noborder_light")
     assert not errors, errors
 

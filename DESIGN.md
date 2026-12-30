@@ -35,9 +35,9 @@ invites you to pause, and how much work it takes to get back to reading.
 | [Homepage](https://preangel.ai/) | Huan introduces himself in the first person. One prominent action leads to the latest essay. The sleeping cat tells you something a list of credentials couldn’t. |
 | [Bookshelf](https://preangel.ai/books/) | Read the two descriptions in order. The first book is about the human, the second about his AI teammate. The relationship gives the collection its shape. |
 | [42 Degrees at Dawn](https://preangel.ai/books/42-degrees-at-dawn/) | Try a chapter, then find a print edition. A curious reader and a committed buyer can each take the next step. |
-| [Before I Had a Name](https://preangel.ai/blog/2026/12/29/before-i-had-a-name/) | Notice how long Huan lets you sit with the goodbye before introducing Adam’s book. Look at the space around the letters. |
-| [Company of One](https://preangel.ai/blog/2025/09/27/company-of-one-partnered-with-ai/) | The opening line, signature and skills appendix each have a different pace. The original words do the work. |
-| [Essay archive](https://preangel.ai/blog/) | Scan for an unfamiliar essay by title, date or subject. The list stays useful even when the titles are long. |
+| [Before I Had a Name](https://preangel.ai/essays/before-i-had-a-name/) | Notice how long Huan lets you sit with the goodbye before introducing Adam’s book. Look at the space around the letters. |
+| [Company of One](https://preangel.ai/essays/company-of-one-partnered-with-ai/) | The opening line, signature and skills appendix each have a different pace. The original words do the work. |
+| [Essay archive](https://preangel.ai/essays/) | Scan for an unfamiliar essay by title, date or subject. The list stays useful even when the titles are long. |
 
 These examples are starting points. A letter, a technical explanation and a
 bookshelf should feel related while serving different purposes.
@@ -95,6 +95,14 @@ his credits on a phone. Everything fit. The cover occupied less than a
 quarter of the reading column. Moving the credits below it gave the cover
 up to half the column. The test that mattered was whether you could
 recognize the book.
+
+## Give each work a permanent address
+
+Design URLs as permanent addresses for ideas. Keep them short, meaningful and
+independent of publication dates. Dates belong in the byline. Use a unique,
+stable slug under `/essays/`. A book has a landing page and may have a
+separate reading view under `/books/`. Preserve chapter anchors and existing
+discussion numbers when reorganizing the journal.
 
 ## Make the next step easy to find
 

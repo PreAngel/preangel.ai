@@ -4,7 +4,7 @@ layout: journal
 {% assign groups = site.data.topics[page.group] %}
 {% assign posts = site[page.group] %}
 <section class="wrap archive">
-  <a class="kicker" href="{{ '/blog/' | relative_url }}">Essays</a>
+  <a class="kicker" href="{{ '/essays/' | relative_url }}">Essays</a>
   <h1>{{ page.title }}</h1>
   <nav class="topics" aria-label="{{ page.title }}">
     {% for group in groups %}

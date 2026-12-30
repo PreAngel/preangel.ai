@@ -1,6 +1,6 @@
 primary:
   - label: Essays
-    url: /blog/
+    url: /essays/
   - label: Books
     url: /books/
   - label: Projects
@@ -15,6 +15,6 @@ more:
   - label: RSS
     url: /feed.xml
   - label: Contact
-    url: /contact.html
+    url: /contact/
   - label: Privacy
-    url: /privacy-policy.html
+    url: /privacy/

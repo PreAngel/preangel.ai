@@ -5,7 +5,11 @@ layout: journal
 {% assign author = site.people | where: 'slug', author_id | first %}
 <article class="wrap reading">
   <header class="article-head">
-    <a class="kicker" href="{{ '/blog/' | relative_url }}">From the journal</a>
+    {% if page.manuscript %}
+    <a class="kicker" href="{{ site.data.books[page.book].home | relative_url }}">Back to the book</a>
+    {% else %}
+    <a class="kicker" href="{{ '/essays/' | relative_url }}">From the journal</a>
+    {% endif %}
     {% if page.title_break and page.title contains page.title_break %}
       {% assign parts = page.title | split: page.title_break %}
       <h1 class="titled-letter">{{ parts.first | escape }} <em>{{ parts | shift | join: page.title_break | escape }}</em></h1>
@@ -31,7 +35,7 @@ layout: journal
   <div class="prose article-post">{{ content }}</div>
   <footer class="endnotes">
     {% if page.comments != false %}{% include comments.html %}{% endif %}
-    {% if page.tags contains 'books' %}
+    {% if page.manuscript or page.tags contains 'books' %}
       <a class="next-story" href="{{ '/books/' | relative_url }}">
         <span class="kicker">Explore both books</span>
         Writing Each Other Into Existence {% include arrow.html %}

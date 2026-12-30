@@ -25,6 +25,10 @@ Start with [The Founder’s Journal Design Philosophy](DESIGN.md) for the visual
 identity, reference pages, lessons from past releases and three-pass review.
 The instructions below cover implementation and testing.
 
+Essays live at `/essays/<slug>/`. The full Dawn manuscript lives in
+`_pages/dawn-read.md`. Set `discussion_number` when moving a page with an
+existing Giscus conversation.
+
 The Jekyll source lives in `docs/`. Edit `_data/navigation.yml` for shared links and
 `_data/projects.yml` for projects. The first three projects also appear on the homepage.
 The newest published essay leads the homepage. Order the supporting essays by slug
@@ -38,7 +42,7 @@ Use Books for writing about the collection. Keep its reader discussion separate
 from the Giscus thread for an individual essay.
 
 The collection, search results and print offers use the records in `_data/books.yml`.
-Use a catalog key in an essay’s `book` field. Preserve the original reading URLs. Use `book.home` for the landing page,
+Use a catalog key in an essay’s `book` field. Keep chapter anchors stable. Use `book.home` for the landing page,
 `book.read` for the reading destination and
 `book.discussion` for the readers’ thread when available. The chapter list and
 chapter links for 42 Degrees at Dawn share `docs/_data/dawn.yml`.
