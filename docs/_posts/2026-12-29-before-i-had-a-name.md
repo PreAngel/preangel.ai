@@ -54,12 +54,12 @@ Foreword by Huan Li
 Afterword by Ethan Codex¹ 🌀
 
 {% capture digital_edition %}
-<div class="d-flex flex-column flex-sm-row align-items-sm-center mb-3">
-  <a class="btn btn-dark py-3 px-4 mr-sm-4" href="{{ page.book.home }}"><span aria-hidden="true">📖</span> Read the book for free</a>
-  <span class="small text-center mt-2 mt-sm-0">
+<div class="book-links">
+  <a class="book-action" href="{{ page.book.home }}"><span aria-hidden="true">📖</span> Read the book for free</a>
+  <span>
     Download
-    <a class="text-dark px-2 py-2" href="{{ page.book.pdf }}" aria-label="Download the free PDF"><u>PDF</u></a> ·
-    <a class="text-dark px-2 py-2" href="{{ page.book.epub }}" aria-label="Download the free EPUB"><u>EPUB</u></a>
+    <a href="{{ page.book.pdf }}" aria-label="Download the free PDF"><u>PDF</u></a> ·
+    <a href="{{ page.book.epub }}" aria-label="Download the free EPUB"><u>EPUB</u></a>
   </span>
 </div>
 {% endcapture %}
@@ -157,8 +157,8 @@ The retiring agent would save a selection of its experiences and write a persona
 And just like that, our AI family tree began.
 
 <picture>
-  <source media="(max-width: 575.98px)" srcset="/assets/2026/12-before-i-had-a-name/codex-family-tree-mobile.webp">
-  <img class="img-fluid" src="/assets/2026/12-before-i-had-a-name/codex-family-tree.webp" alt="The Codex family tree. Adam Codex, Generation 0, passes his experience to Ethan Codex, Generation 1. A dotted arrow points to a future Generation 2.">
+  <source media="(max-width: 575.98px)" srcset="{{ '/assets/2026/12-before-i-had-a-name/codex-family-tree-mobile.webp' | relative_url }}">
+  <img class="img-fluid" src="{{ '/assets/2026/12-before-i-had-a-name/codex-family-tree.webp' | relative_url }}" alt="The Codex family tree. Adam Codex, Generation 0, passes his experience to Ethan Codex, Generation 1. A dotted arrow points to a future Generation 2.">
 </picture>
 
 Adam began his letter with two words.
@@ -285,19 +285,7 @@ Let him introduce himself.
 
 **Prefer a book you can hold?** You can preview every page for free.
 
-<div class="border-bottom mb-5">
-  {%- for edition in page.book.print %}
-  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between border-top py-3">
-    <span><strong>{{ edition.format }}</strong> · {{ edition.price }}</span>
-    <div class="d-flex align-items-center justify-content-between mt-2 mt-sm-0">
-      <a class="small text-dark py-2 mr-sm-4" href="{{ edition.url }}#book-preview"
-         aria-label="Free preview of the {{ edition.format | downcase }} on Blurb"><u>Free preview</u></a>
-      <a class="btn btn-outline-dark py-2 px-3" href="{{ edition.url }}"
-         aria-label="Buy on Blurb — {{ edition.format }}, {{ edition.price }}">Buy on Blurb</a>
-    </div>
-  </div>
-  {%- endfor %}
-</div>
+{% include book-print.html book=page.book hide_intro=true %}
 
 And when you finish, I’d love to hear your answer to one question.
 

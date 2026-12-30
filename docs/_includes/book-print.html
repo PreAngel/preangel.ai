@@ -1,5 +1,5 @@
 <div class="book-print">
-  <p>Preview every page for free on Blurb.</p>
+  {% unless include.hide_intro %}<p>Preview every page for free on Blurb.</p>{% endunless %}
   {%- for edition in include.book.print %}
   <div class="book-format">
     <span><strong>{{ edition.format }}</strong> · {{ edition.price }}</span>
