@@ -17,6 +17,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 ADAM = "/blog/2026/12/29/before-i-had-a-name/"
 DAWN = "/blog/2025/12/05/42-degrees-at-dawn-architecting-a-life-with-ai/"
+COMPANY = "/blog/2025/09/27/company-of-one-partnered-with-ai/"
 
 
 def check_button_contrast(button):
@@ -49,7 +50,7 @@ def exercise(page, origin, screenshots):
     routes = {
         "home": "/", "essay": ADAM, "contents": DAWN + "#table-of-contents",
         "contact": "/contact.html", "archive": "/blog/", "books": "/books/",
-        "tags": "/tags.html", "playbook": "/playbook/#architecture",
+        "tags": "/tags.html", "playbook": "/playbook/#architecture", "letter": COMPANY,
     }
     for name, path in routes.items():
         visit(path)
@@ -73,6 +74,12 @@ def exercise(page, origin, screenshots):
                     assert link.bounding_box()["height"] >= 44, (link.inner_text(), width)
             if name == "contents":
                 assert page.locator(".chapter-index").evaluate("el => el.scrollWidth <= el.clientWidth")
+            if name == "letter":
+                expect(page.locator(".article-head .lead-art")).to_have_count(0)
+                expect(page.locator(".opening-quote")).to_be_in_viewport(ratio=1)
+                expect(page.locator(".skill-tree ~ h3")).to_have_count(11)
+                expect(page.locator('meta[property="og:image"]')).to_have_attribute(
+                    "content", re.compile(r"/ai-native-incubator\.webp$"))
             if screenshots and width in (390, 1440):
                 if "#" in path:
                     page.locator("#" + path.split("#")[1]).evaluate("el => el.scrollIntoView()")
