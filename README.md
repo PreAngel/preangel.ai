@@ -43,6 +43,10 @@ The header and footer share the original inline logo and Major Mono Display.
 Self-hosted Latin fonts come from Fontsource. Their license files are in
 `docs/assets/fonts/`.
 
+Use `_includes/asset-url.html` for local CSS, JavaScript and the search index.
+GitHub Pages supplies the commit revision. Local builds fall back to the build
+time. Returning readers get a new URL when the site changes.
+
 Run the link and publication checks from the repository root with Python 3.9+.
 
 ```sh

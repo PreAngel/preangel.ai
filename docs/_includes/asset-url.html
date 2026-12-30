@@ -1,0 +1,2 @@
+{%- assign built_at = site.time | date: '%s%N' -%}
+{{ include.path | relative_url }}?v={{ site.github.build_revision | default: built_at | url_encode -}}

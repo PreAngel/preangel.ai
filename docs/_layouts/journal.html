@@ -15,11 +15,14 @@
       if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
-  {% if page.book %}<link rel="stylesheet" href="{{ '/assets/css/library.css' | relative_url }}">{% endif %}
-  {% for style in page.styles %}<link rel="stylesheet" href="{{ style | prepend: '/assets/css/' | append: '.css' | relative_url }}">{% endfor %}
-  <link rel="stylesheet" href="{{ '/assets/css/highlight.css' | relative_url }}">
-  <script src="{{ '/assets/js/journal.js' | relative_url }}" defer></script>
+  <link rel="stylesheet" href="{% include asset-url.html path='/assets/css/journal.css' %}">
+  {% if page.book %}<link rel="stylesheet" href="{% include asset-url.html path='/assets/css/library.css' %}">{% endif %}
+  {% for style in page.styles %}
+    {% assign stylesheet = style | prepend: '/assets/css/' | append: '.css' %}
+    <link rel="stylesheet" href="{% include asset-url.html path=stylesheet %}">
+  {% endfor %}
+  <link rel="stylesheet" href="{% include asset-url.html path='/assets/css/highlight.css' %}">
+  <script src="{% include asset-url.html path='/assets/js/journal.js' %}" defer></script>
   {% include math-support.html %}
 </head>
 <body>
