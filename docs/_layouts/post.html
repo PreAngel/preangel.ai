@@ -16,7 +16,7 @@ layout: journal
     </div>
     {% if page.illustration %}
       <img class="paint" src="{{ page.illustration | relative_url }}" alt="">
-    {% elsif page.image %}
+    {% elsif page.image and page.show_banner != false %}
       <img class="lead-art" src="{{ page.image | relative_url }}" alt="">
     {% endif %}
   </header>

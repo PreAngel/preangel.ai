@@ -370,3 +370,96 @@
 .prose h4 {
   font: 500 1.2em/1.25 var(--serif);
 }
+
+/* An essay opens with its voice. A separate image can still be used for sharing. */
+.reading .article-head h1 {
+  font-size: clamp(36px, 4.7vw, 64px);
+  line-height: 1.06;
+  max-width: 28ch;
+  margin-inline: auto;
+}
+.article-post > p {
+  margin-block: .78em;
+}
+.article-post .opening-quote {
+  color: var(--sea);
+  font: italic 400 clamp(26px, 2.55vw, 34px)/1.32 var(--serif);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  margin-bottom: 1em;
+}
+.article-post .pause {
+  margin-block: 1.4em;
+}
+.article-post :is(.letter, .dedication) {
+  border-left: 2px solid var(--accent);
+  padding: .2em 0 .2em 1.1em;
+  margin-block: 1.35em;
+}
+.article-post blockquote p {
+  margin: 0;
+}
+.article-post blockquote p + p {
+  margin-top: .75em;
+}
+.article-post .dedication {
+  text-align: center;
+  border: 0;
+  padding-inline: 0;
+}
+.article-post .signature {
+  font: 400 16px/1.6 var(--sans);
+  color: var(--trim);
+  margin-top: 2em;
+}
+.article-post .signature::first-line {
+  font: 500 26px/1.6 var(--serif);
+  color: var(--ink);
+}
+.article-post .postscript {
+  font-size: .93em;
+}
+.book-note {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 4vw, 48px);
+  border-block: 1px solid var(--line);
+  margin-block: 2em;
+  padding: 30px 5%;
+  font: 500 15px/1.5 var(--sans);
+}
+.book-note img {
+  width: 24%;
+  margin: 0;
+  border-radius: 2px;
+  box-shadow: 0 8px 15px #142b3229;
+  transform: rotate(-4deg);
+}
+.book-note h2 {
+  margin: 12px 0 4px;
+  font-size: clamp(25px, 3vw, 34px);
+}
+.book-note em {
+  color: var(--sea);
+  font: italic 20px/1.2 var(--serif);
+}
+.book-note p {
+  margin-block: 12px;
+  color: var(--trim);
+}
+@media (max-width: 650px) {
+  .reading .article-head h1 {
+    font-size: clamp(30px, 8.5vw, 42px);
+  }
+  .book-note {
+    padding-inline: 0;
+    align-items: start;
+    font-size: 14px;
+  }
+  .book-note img {
+    margin-top: 8px;
+  }
+  .book-note em {
+    font-size: 17px;
+  }
+}
