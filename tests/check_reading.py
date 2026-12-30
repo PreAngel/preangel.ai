@@ -71,6 +71,12 @@ def exercise(page, origin, screenshots):
 
     visit(DAWN)
     expect(page.locator("main h1")).to_have_count(1)
+    # Reserve the space above deep links even when the artwork is still downloading.
+    artwork = page.locator(".lead-art, .article-post img")
+    assert artwork.count() > 29
+    assert artwork.evaluate_all("""images => images.every(img =>
+        img.hasAttribute('width') && img.hasAttribute('height') && img.offsetHeight > 0 &&
+        (img.matches('.lead-art') || img.loading === 'lazy'))""")
     appendix = page.locator('h2[id^="appendix-"]')
     assert appendix.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") > 24
     chapters = page.locator(".chapter-index a").evaluate_all("items => items.map(a => a.hash)")
@@ -84,6 +90,7 @@ def exercise(page, origin, screenshots):
         assert links == chapters[max(0, i-1):i] + ["#table-of-contents"] + chapters[i+1:i+2]
     page.locator(".chapter-index a").nth(16).click()
     assert page.url.endswith(chapters[16])
+    expect(page.locator("h3:target")).to_be_in_viewport()
     nav.nth(16).get_by_text("Contents").click()
     assert page.url.endswith("#table-of-contents")
 

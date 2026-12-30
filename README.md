@@ -28,7 +28,7 @@ for the four supporting selections. Keep these presentation choices out of the t
 
 Give each post one category and one or two tags from `docs/_data/topics.yml`.
 Use the keys in front matter. The file supplies reader-facing labels and old fragment
-aliases. The draft categories are Startups, Engineering and Reflections. The tags are
+aliases. The categories are Startups, Engineering and Reflections. The tags are
 Company of One, AI Agents, Product Strategy, Open Source, Memory & Identity and Books.
 Use Books for writing about the collection. Keep its reader discussion separate
 from the Giscus thread for an individual essay.
@@ -59,7 +59,8 @@ python3 tests/check_site.py "$preview" --future
 ```
 
 The checks expect a root deployment. They cover navigation, local links, anchors,
-search results, the Atom feed and the pairing of Blurb store and preview links.
+the approved categories and tags, search results, the Atom feed and the pairing
+of Blurb store and preview links.
 
 The optional browser checks use Python Playwright and Chromium. They test a local
 build at five widths, cover search, chapter navigation and comments, and block
