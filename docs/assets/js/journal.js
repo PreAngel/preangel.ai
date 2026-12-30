@@ -1,13 +1,18 @@
 const root = document.documentElement
 const theme = document.querySelector('#theme')
 const system = matchMedia('(prefers-color-scheme: dark)')
+const conversation = document.getElementById('conversation')
 function discussionTheme() {
-  return theme.getAttribute('aria-pressed') === 'true' ? 'noborder_dark' : 'noborder_light'
+  const dark = theme.getAttribute('aria-pressed') === 'true'
+  const path = dark ? conversation.dataset.themeDark : conversation.dataset.themeLight
+  // The HTTPS widget cannot load a theme from a local HTTP preview.
+  if (!path || location.protocol !== 'https:') return dark ? 'noborder_dark' : 'noborder_light'
+  return new URL(path, location.href).href
 }
 function syncTheme() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches
   theme.setAttribute('aria-pressed', String(dark))
-  const comments = document.querySelector('.giscus-frame')
+  const comments = conversation?.querySelector('.giscus-frame')
   comments?.contentWindow.postMessage(
     { giscus: { setConfig: { theme: discussionTheme() } } },
     'https://giscus.app',
@@ -61,7 +66,6 @@ scrollables.forEach(element => observeOverflow.observe(element))
 
 // A collapsed discussion makes no third-party request. Keep the frame when
 // closing so that reopening it retains the editor, replies and sign-in state.
-const conversation = document.getElementById('conversation')
 if (conversation) {
   const thread = conversation.querySelector('.giscus')
   const status = conversation.querySelector('[role="status"]')

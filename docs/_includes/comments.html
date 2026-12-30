@@ -1,7 +1,9 @@
 <section class="conversation" id="comments" aria-labelledby="conversation-title">
   <h2 id="conversation-title">{% if site.data.books[page.book].discussion %}Comments on this essay{% else %}Join the conversation{% endif %}</h2>
   <p>Anyone can read. Sign in with GitHub to reply or react.</p>
-  <details id="conversation">
+  <details id="conversation"
+           data-theme-light="{% include asset-url.html path='/assets/css/giscus-light.css' %}"
+           data-theme-dark="{% include asset-url.html path='/assets/css/giscus-dark.css' %}">
     <summary><span>Show comments</span><span>Hide comments</span></summary>
     <p role="status"></p>
     <div class="giscus" id="giscus_thread"

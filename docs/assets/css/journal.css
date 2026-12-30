@@ -1,80 +1,10 @@
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fonts/caveat-latin-500-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(../fonts/dm-sans-latin-wght-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Major Mono Display';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/major-mono-display-latin-400-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/newsreader-latin-400-italic.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/newsreader-latin-400-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fonts/newsreader-latin-500-italic.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fonts/newsreader-latin-500-normal.woff2) format('woff2');
-}
+---
+layout: null
+sitemap: false
+search: false
+---
+{% include journal-theme.css %}
 :root {
-  --paper: #fcfaf3;
-  --ink: #183632;
-  --sea: #08645a;
-  --accent: #d75a24;
-  --hot: #ad4319;
-  --pale: #edf1e5;
-  --word: #6a737b;
-  --logo: #d54a07;
-  --line: color-mix(in srgb, var(--ink) 22%, transparent);
-  --trim: color-mix(in srgb, var(--ink) 75%, var(--paper));
-  --sans: 'DM Sans', Arial, sans-serif;
-  --serif: 'Newsreader', Georgia, serif;
-  --mono: 'IBM Plex Mono', monospace;
   --gap: clamp(38px, 5.4vw, 86px);
   scroll-padding-top: 25px;
 }
@@ -84,17 +14,6 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-  }
-}
-@supports (color: light-dark(white, black)) {
-  :root {
-    --paper: light-dark(#fcfaf3, #0b232b);
-    --ink: light-dark(#183632, #fff6df);
-    --sea: light-dark(#08645a, #a1d5c2);
-    --accent: light-dark(#d75a24, #f7a882);
-    --hot: light-dark(#ad4319, #f7a882);
-    --pale: light-dark(#edf1e5, #123541);
-    --word: light-dark(#6a737b, #dae0db);
   }
 }
 * {
