@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: page.name | default: site.name | escape }} · PreAngel.AI</title>
+  {% seo title=false %}
+  <link rel="icon" href="{{ site.favicon | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/preangel-icon.svg' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="PreAngel.AI" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/major-mono-display-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const saved = localStorage.getItem('preangel-theme')
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/highlight.css' | relative_url }}">
+  <script src="{{ '/assets/js/journal.js' | relative_url }}" defer></script>
+  {% include math-support.html %}
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="wrap masthead">
+    {% include brand.html %}
+    <nav aria-label="Main" id="navigation">
+      {% include navigation.html links=site.data.navigation.primary %}
+      <span class="extras">{% include navigation.html links=site.data.navigation.more %}</span>
+    </nav>
+    <div class="tools">
+      <button hidden id="theme" type="button" aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M21 13A9.05 9.05 0 0 1 11 3 9.07 9.07 0 1 0 21 13Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+        </svg>
+      </button>
+      <a href="{{ '/search/' | relative_url }}" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6.2 6.2"/></svg>
+      </a>
+      <button hidden id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="wrap colophon">
+    <div>{% include brand.html %}<p>A Company of One. A Team of Many.</p></div>
+    <nav aria-label="Footer">
+      {% include navigation.html links=site.data.navigation.primary %}
+      {% include navigation.html links=site.data.navigation.more %}
+    </nav>
+    <small>© {{ site.time | date: '%Y' }} PreAngel LLC</small>
+  </footer>
+  {% include mermaid-support.html %}
+</body>
+</html>
