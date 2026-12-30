@@ -183,15 +183,47 @@
   border-top: 1px solid var(--line);
   padding-block: 30px;
 }
-.topics,
-.sharing,
-.subscribe,
-.endnotes > p,
-#comments {
+.topics {
   margin-bottom: 32px;
 }
-.sharing {
-  margin-top: 30px;
+.article-meta,
+.subjects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--trim);
+  font: 500 14px/1.5 var(--sans);
+}
+.article-meta {
+  justify-content: space-between;
+  margin-block: 20px;
+}
+.subjects a:first-child {
+  color: var(--hot);
+}
+.next-story {
+  display: block;
+  padding-block: 28px;
+  border-block: 1px solid var(--line);
+  font: 500 clamp(24px, 3vw, 31px)/1.25 var(--serif);
+  letter-spacing: -.03em;
+}
+.next-story .kicker {
+  margin-bottom: 10px;
+}
+.reader-question {
+  margin-top: 2.2em;
+}
+.reader-question p {
+  font: italic 400 clamp(26px, 2.5vw, 32px)/1.3 var(--serif);
+  margin: .5em 0;
+}
+.reader-question a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 16px/1.5 var(--sans);
 }
 .topics a {
   color: var(--sea);
