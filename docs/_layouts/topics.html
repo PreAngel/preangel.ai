@@ -1,0 +1,21 @@
+---
+layout: journal
+---
+{% comment %}Older posts mix AI and ai. Keep a single lower-case bookmark for each topic.{% endcomment %}
+{% assign names = site.posts | map: page.group | join: '|' | downcase | split: '|' | uniq | sort %}
+<section class="wrap archive">
+  <a class="kicker" href="{{ '/blog/' | relative_url }}">Essays</a>
+  <h1>{{ page.title }}</h1>
+  <div class="topics">
+    {% for name in names %}
+      <a href="#{{ name | uri_escape }}">{{ name | escape }}</a>
+    {% endfor %}
+  </div>
+  {% for name in names %}
+    <h2 id="{{ name | escape }}">{{ name | escape }}</h2>
+    {% for post in site.posts %}
+      {% assign topics = post[page.group] | join: '|' | downcase | split: '|' %}
+      {% if topics contains name %}{% include entry.html post=post %}{% endif %}
+    {% endfor %}
+  {% endfor %}
+</section>

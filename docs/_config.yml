@@ -33,6 +33,7 @@ defaults:
       path: _posts
     values:
       layout: post
+      styles: [reading]
       comments: true
       author: Felix
       avatar: /assets/founders/felix/avatar.webp

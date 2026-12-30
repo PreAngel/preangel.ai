@@ -8,6 +8,8 @@ tags: [ai-agents, ai-2027, books, wechaty, company-of-one]
 excerpt: "My AI teammate retired. I wrote the foreword to his autobiography. And I’m beginning to think my cat has the best plan for the future of humanity."
 description: "Huan Li reflects on a year of working with AI teammates, the forecasts in AI 2027, and why he hopes a future intelligence will treat him the way he treats Tommy."
 image: /assets/books/collection.webp
+illustration: /assets/journal/pens.webp
+emphasis: Each Other Into Existence
 ---
 
 Eli asked me which sentence in Adam’s autobiography had made me so emotional.

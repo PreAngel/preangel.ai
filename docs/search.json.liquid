@@ -9,7 +9,7 @@ Quotes everything via `jsonify` and avoids trailing commas.
 Excludes the generator page itself.
 {%- endcomment -%}
 {%- assign candidates = site.posts | concat: site.pages -%}
-{%- assign docs = candidates | where_exp: "d", "d.search != false" -%}
+{%- assign docs = candidates | where_exp: "d", "d.search != false and d.title" -%}
 {%- assign docs = docs | where_exp: "d", "d.url != '/search.json'" -%}
 {
   "docs": [
@@ -20,7 +20,8 @@ Excludes the generator page itself.
       "url": {{ d.url | relative_url | jsonify }},
       "tags": {{ d.tags | jsonify }},
       "categories": {{ d.categories | jsonify }},
-  "excerpt": {{ d.excerpt | default: d.content | strip_html | normalize_whitespace | truncate: 220 | jsonify }}
+      "keywords": [{{ d.author | jsonify }}, {{ d.book.title | jsonify }}, {{ d.book.author | jsonify }}, {{ d.description | jsonify }}],
+      "excerpt": {{ d.excerpt | default: d.description | strip_html | normalize_whitespace | truncate: 220 | jsonify }}
     }{%- unless forloop.last -%},{%- endunless -%}
   {%- endfor -%}
   ]
