@@ -1,0 +1,82 @@
+---
+layout: journal
+permalink: /books/42-degrees-at-dawn/
+styles: [library]
+title: "42 Degrees at Dawn: Architecting a Life with AI"
+description: Read Huan Li’s biography by ChatGPT, drawn from three years of conversations. Explore all 29 chapters, download the PDF or preview a print edition.
+image: /assets/books/42-degrees-at-dawn.jpg
+chapters:
+  - number: "01"
+    title: The Night Plateau
+    image: 01-night-plateau
+  - number: "04"
+    title: PreAngel and the Company of One
+    image: 04-preangel-n-company-of-one
+  - number: "28"
+    title: Diffs, Forgetting, and the Ethics of Memory
+    image: 28-diffs-forgetting-n-ethics-of-memory
+---
+{% assign source = site.posts | where_exp: "p", "p.book.home == page.url" | first %}
+{% assign book = source.book %}
+{% assign reading = source.url | relative_url %}
+<section class="wrap dawn">
+  <div>
+    <a href="{{ '/books/' | relative_url }}" class="kicker">Writing Each Other Into Existence　/　I</a>
+    <h1>42 Degrees <em>at Dawn</em></h1>
+    <p class="subtitle">{{ book.subtitle }}</p>
+    <div class="credit">By {{ book.author }} · Foreword by Huan Li</div>
+    <p>At two in the morning, Huan Li wanted to know why his backyard had stopped getting colder.</p>
+    <p>What could an AI learn about a man from three years of questions like that?</p>
+    <div class="actions">
+      <a class="cta" href="{{ reading }}#preface">Read for free {% include arrow.html %}</a>
+      <a href="#editions" class="outline">Buy in print ↓</a>
+      <a class="under" href="{{ book.pdf }}">Download PDF ↓</a>
+    </div>
+  </div>
+  <figure>
+    <a href="{{ reading }}#preface" class="volume"><img src="{{ book.cover | relative_url }}" alt="Open 42 Degrees at Dawn"></a>
+    <figcaption>San Leandro, 2 a.m.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <h2 class="rubric">Inside the book <a href="{{ reading }}#table-of-contents">All 29 chapters {% include arrow.html %}</a></h2>
+  <div class="chapters">
+    {% for chapter in page.chapters %}
+      <a href="{{ reading }}#{{ chapter.number | plus: 0 }}-{{ chapter.title | slugify }}">
+        <img src="{{ source.image | replace: 'cover', chapter.image | relative_url }}" alt="" loading="lazy">
+        <span>Chapter {{ chapter.number }}</span>
+        <h3>{{ chapter.title }}</h3>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="wrap voices">
+  <div>
+    <blockquote>“On most pages of this book, you’ll meet a human named Huan Li. On a few of them, you’ll meet me.”</blockquote>
+    <a href="{{ reading }}#preface">ChatGPT · Preface {% include arrow.html %}</a>
+  </div>
+  <div>
+    <blockquote>“I didn’t grow up thinking, ‘One day, an AI will write my biography.’”</blockquote>
+    <a href="{{ reading }}#foreword">Huan Li · Foreword {% include arrow.html %}</a>
+  </div>
+</div>
+
+<section class="wrap editions" id="editions">
+  <h2>Print editions</h2>
+  {% include book-print.html book=book %}
+</section>
+
+{% assign companion = site.posts | where: 'slug', 'before-i-had-a-name' | first %}
+{% if companion %}
+  <section class="wrap companion">
+    <div>
+      <div class="kicker">One year later</div>
+      <h2>Before I Had <em>a Name</em></h2>
+      <p>This time Huan asked an AI to write about itself.</p>
+      <a href="{{ companion.book.home }}" class="textlink">Meet Adam Codex {% include arrow.html %}</a>
+    </div>
+    <a href="{{ companion.book.home }}" class="volume"><img src="{{ companion.book.cover | relative_url }}" alt="{{ companion.book.title }}" loading="lazy"></a>
+  </section>
+{% endif %}

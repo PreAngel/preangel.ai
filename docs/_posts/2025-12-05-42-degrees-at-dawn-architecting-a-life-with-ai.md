@@ -12,6 +12,7 @@ book:
   genre: Biography
   author: ChatGPT
   cover: /assets/books/42-degrees-at-dawn.jpg
+  home: /books/42-degrees-at-dawn/
   summary: Why has the temperature in Huan Li’s backyard been stuck at 42°F for hours? What can three years of questions like this tell an AI about a life?
   pdf: https://cdn.preangel.ai/assets/media/42-degrees-at-dawn-architecting-a-life-with-ai-huan-li.pdf
   print:
@@ -32,6 +33,7 @@ book:
     <a class="book-action" href="#preface">Read for free <span aria-hidden="true">↓</span></a>
     <a href="{{ page.book.pdf }}">Download PDF</a>
     <a href="#print-editions">Print editions</a>
+    <a href="{{ page.book.home | relative_url }}">Book homepage</a>
   </div>
 </div>
 
