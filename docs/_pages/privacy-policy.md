@@ -2,7 +2,7 @@
 title: Privacy
 description: What happens when you read, contact Huan, subscribe or open comments at PreAngel.AI.
 styles: [reading]
-permalink: /privacy-policy.html
+permalink: /privacy/
 ---
 
 You can read the journal and both books without creating a PreAngel account.
@@ -31,4 +31,4 @@ account. Some technical articles load diagrams from a third-party service.
 Book links can take you to Wechaty, GitHub, our download host or Blurb.
 Blurb handles print previews, orders and payment details under its own policies.
 
-For a question about your information, [contact Huan]({{ '/contact.html' | relative_url }}).
+For a question about your information, [contact Huan]({{ '/contact/' | relative_url }}).

@@ -9,8 +9,8 @@
          data-repo-id="R_kgDOQiFVnQ"
          data-category="General"
          data-category-id="DIC_kwDOQiFVnc4CzW_D"
-         data-mapping="{% if include.term %}specific{% else %}pathname{% endif %}"
-         {% if include.term %}data-term="{{ include.term | escape }}"{% endif %}
+         data-mapping="{% if page.discussion_number %}number{% else %}pathname{% endif %}"
+         {% if page.discussion_number %}data-term="{{ page.discussion_number }}"{% endif %}
          data-strict="0"
          data-reactions-enabled="1"
          data-emit-metadata="1"

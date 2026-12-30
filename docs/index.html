@@ -5,17 +5,6 @@ styles: [studio]
 description: Huan Li’s essays, books and experiments in building a company of one alongside artificial intelligence.
 image: /assets/journal/desk.webp
 ---
-<script>
-  // Bookmarks from the former single-page manifesto.
-  function openPlaybookSection() {
-    const sections = ['#manifesto', '#system', '#architecture', '#loops', '#faq', '#call']
-    if (sections.includes(location.hash)) {
-      location.replace({{ '/playbook/' | relative_url | jsonify }} + location.hash)
-    }
-  }
-  openPlaybookSection()
-  window.addEventListener('hashchange', openPlaybookSection)
-</script>
 {% assign latest = site.posts | first %}
 <section class="wrap journal-intro">
   <div>
@@ -78,7 +67,7 @@ image: /assets/journal/desk.webp
 </section>
 
 <section class="wrap studio">
-  <h2 class="rubric">Selected writing <a href="{{ '/blog/' | relative_url }}">All essays {% include arrow.html %}</a></h2>
+  <h2 class="rubric">Selected writing <a href="{{ '/essays/' | relative_url }}">All essays {% include arrow.html %}</a></h2>
   {% for slug in site.data.selections %}
     {% assign post = site.posts | where: 'slug', slug | first %}
     {% if post and post.url != latest.url %}{% include entry.html post=post %}{% endif %}

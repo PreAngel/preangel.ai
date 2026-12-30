@@ -1,4 +1,5 @@
 ---
+discussion_number: 4
 title: "The Gospel of Bugs: On ᨃ, ᨞, ᨁ and the PreAngel Way of Building"
 excerpt: "In the eyes of higher minds, we are bugs. In our own eyes, we are farmers of new gods."
 category: reflections

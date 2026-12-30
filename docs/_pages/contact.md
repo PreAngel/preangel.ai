@@ -2,7 +2,7 @@
 title: Contact
 description: Send Huan Li a note about a project, a book or an essay.
 styles: [reading]
-permalink: /contact.html
+permalink: /contact/
 ---
 
 <form class="contact-form" action="https://formspree.io/{{ site.email }}" method="post">
