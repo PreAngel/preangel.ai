@@ -85,3 +85,12 @@ python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/check_reading.py docs/_site --screenshots "$HOME/journal-review"
 ```
+
+Run `make test` after installing the Ruby bundle in `docs` and Playwright
+with Chromium. Use `make test CHROMIUM=/usr/bin/chromium` for a system browser.
+
+Schedule essays for midnight in California with a dated filename and explicit
+offset in front matter, e.g. `date: 2026-12-31 00:00:00 -0800`. Pages builds
+from `main/docs`. Actions checks at 07:07 and 08:07 UTC for due posts since
+the last successful Pages build. Runs can be delayed. To retry, run
+**Publish scheduled essays** on main.

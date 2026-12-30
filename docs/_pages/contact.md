@@ -1,5 +1,6 @@
 ---
 title: Contact
+description: Send Huan Li a note about a project, a book or an essay.
 styles: [reading]
 permalink: /contact.html
 ---

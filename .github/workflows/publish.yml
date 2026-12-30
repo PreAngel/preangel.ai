@@ -1,0 +1,37 @@
+name: Publish scheduled essays
+on:
+  schedule:
+    # Shortly after midnight in California, covering both UTC offsets.
+    - cron: '7 7,8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency: scheduled-essays
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild the main branch only for a due release or a manual request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            last=$(gh api "$endpoint" --jq '[.[] | select(.status == "built") | .created_at] | max')
+            due=$(ruby scripts/due.rb "$last")
+            if [ -z "$due" ]; then
+              echo "No scheduled posts due."
+              exit 0
+            fi
+            echo "$due"
+          fi
+          gh api --method POST "$endpoint"
