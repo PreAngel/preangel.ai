@@ -1,0 +1,6 @@
+<nav class="chapter-index" aria-labelledby="table-of-contents">
+  {% for chapter in site.data.dawn %}
+    {% if chapter.part %}<h3>{{ chapter.part | escape }}</h3>{% endif %}
+    <a href="#{{ chapter.id }}"><span>{{ forloop.index }}</span>{{ chapter.title | escape }} {% include arrow.html %}</a>
+  {% endfor %}
+</nav>

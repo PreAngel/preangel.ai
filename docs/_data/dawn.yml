@@ -1,0 +1,68 @@
+- title: "The Night Plateau"
+  id: 1-the-night-plateau
+  part: "Part I – Boot Sequence at 42 Degrees"
+- title: "First Contact"
+  id: 2-first-contact
+- title: "Backstory: The Maker of Bots"
+  id: 3-backstory-the-maker-of-bots
+- title: "PreAngel and the Company of One"
+  id: 4-preangel-and-the-company-of-one
+  part: "Part II – Naming the Life, Naming the Cloud"
+- title: "Vibe Coding the Cloud"
+  id: 5-vibe-coding-the-cloud
+- title: "Personal Finance as Infrastructure"
+  id: 6-personal-finance-as-infrastructure
+- title: "Ship.Fail: Branding Failure"
+  id: 7-shipfail-branding-failure
+  part: "Part III – Experiments in the Ship.Fail Lab"
+- title: "FireGen, FirePRD, and the Firebase Frontier"
+  id: 8-firegen-fireprd-and-the-firebase-frontier
+- title: "RemixIt.art, ScribeFleet, and the MultiVerse"
+  id: 9-remixitart-scribefleet-and-the-multiverse
+- title: "The House as Lab"
+  id: 10-the-house-as-lab
+  part: "Part IV – Home, Hardware, and the Physics of Comfort"
+- title: "Climate, Dew Point, and 42 Degrees (Again)"
+  id: 11-climate-dew-point-and-42-degrees-again
+- title: "Devices, Dev Boxes, and Data Disks"
+  id: 12-devices-dev-boxes-and-data-disks
+- title: "Family as a Shared System"
+  id: 13-family-as-a-shared-system
+  part: "Part V – Humans in the Loop"
+- title: "Polyamory and Designed Love"
+  id: 14-polyamory-and-designed-love
+- title: "Frontier Tower and Human Flourishing"
+  id: 15-frontier-tower-and-human-flourishing
+- title: "English as a Second Operating System"
+  id: 16-english-as-a-second-operating-system
+  part: "Part VI – English, Culture, and the OS of Words"
+- title: "Movies, Jokes, and American Culture"
+  id: 17-movies-jokes-and-american-culture
+- title: "Dictionaries, Websters, and Meaning"
+  id: 18-dictionaries-websters-and-meaning
+- title: "From MIT vs Apache to PromptWare"
+  id: 19-from-mit-vs-apache-to-promptware
+  part: "Part VII – Licenses, Laws, and the Theology of Software"
+- title: "The AI Clean Room and Prompt Public Licenses"
+  id: 20-the-ai-clean-room-and-prompt-public-licenses
+- title: "Agents, Determinism, and AGENTS.md"
+  id: 21-agents-determinism-and-agentsmd
+  part: "Part VIII – The AI Co‑Founder Pattern"
+- title: "FireGen and the Vertex AI Frontier"
+  id: 22-firegen-and-the-vertex-ai-frontier
+- title: "Toolchains, IDEs, and Developer Ergonomics"
+  id: 23-toolchains-ides-and-developer-ergonomics
+- title: "The Silicon Adventist Universe"
+  id: 24-the-silicon-adventist-universe
+  part: "Part IX – Fiction, Mythmaking, and Future Timelines"
+- title: "Essays from PreAngel.AI and Ship.Fail"
+  id: 25-essays-from-preangelai-and-shipfail
+- title: "Naming the Future"
+  id: 26-naming-the-future
+- title: "Schema: HUAN.v1, HUAN.v2, HUAN.v3"
+  id: 27-schema-huanv1-huanv2-huanv3
+  part: "Part X – The AI Writing a Human"
+- title: "Diffs, Forgetting, and the Ethics of Memory"
+  id: 28-diffs-forgetting-and-the-ethics-of-memory
+- title: "Query for 2035"
+  id: 29-query-for-2035

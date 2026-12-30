@@ -1,0 +1,11 @@
+{% assign prior = include.number | minus: 2 %}
+{% assign following = include.number %}
+<nav class="chapter-nav" aria-label="After chapter {{ include.number }}">
+  {% if prior >= 0 %}
+    <a href="#{{ site.data.dawn[prior].id }}" aria-label="Previous chapter, {{ site.data.dawn[prior].title | escape }}">← Previous</a>
+  {% endif %}
+  <a href="#table-of-contents">Contents</a>
+  {% if following < site.data.dawn.size %}
+    <a href="#{{ site.data.dawn[following].id }}" aria-label="Next chapter, {{ site.data.dawn[following].title | escape }}">Next →</a>
+  {% endif %}
+</nav>
