@@ -38,7 +38,7 @@ class Page(HTMLParser):
             name = values["id"]
             assert name not in self.ids, f"{self.path} repeats #{name}"
             self.ids.add(name)
-        for key in ("src", "href", "data-index"):
+        for key in ("src", "href", "data-index", "data-theme-light", "data-theme-dark"):
             if key in values:
                 self.links.append(values[key])
         for candidate in values.get("srcset", "").split(","):

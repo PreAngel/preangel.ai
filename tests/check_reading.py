@@ -59,6 +59,53 @@ def check_mobile_start(browser, origin):
     assert positions[0] == positions[1], positions
 
 
+def check_discussion_theme(page, local):
+    # Use an HTTPS origin for the built site without publishing it. A real
+    # cross-origin iframe cannot fetch styles from an HTTP loopback server.
+    origin = "https://journal.test"
+
+    def serve_journal(route):
+        response = route.fetch(url=local + route.request.url.removeprefix(origin))
+        route.fulfill(response=response, headers={**response.headers, "access-control-allow-origin": "*"})
+
+    page.route(origin + "/**", serve_journal)
+    page.goto(origin + "/about/#giscus_thread")
+    client = page.locator('script[src="https://giscus.app/client.js"]')
+    light = page.locator("#conversation").get_attribute("data-theme-light")
+    expect(client).to_have_attribute("data-theme", origin + light)
+
+    # Stand in for Giscus on its own origin. Load our real stylesheets, and
+    # preserve an editor value across the initial load and both theme changes.
+    page.route("https://giscus.app/fixture", lambda route: route.fulfill(
+        content_type="text/html", body="""<!doctype html>
+        <link rel="stylesheet">
+        <main><div class="markdown">A reply</div><textarea></textarea></main>
+        <script>
+          window.onmessage = event => {
+            if (event.origin !== 'https://journal.test') return
+            document.querySelector('link').href = event.data.giscus.setConfig.theme
+          }
+        </script>"""))
+    page.evaluate("""() => {
+      const frame = document.createElement('iframe')
+      frame.className = 'giscus-frame'
+      frame.src = 'https://giscus.app/fixture'
+      document.querySelector('.giscus').append(frame)
+    }""")
+    widget = page.frame_locator(".giscus-frame")
+    draft = widget.locator("textarea")
+    draft.fill("Still writing")
+    for step, mode in enumerate(("light", "dark", "light")):
+        if step:
+            page.locator("#theme").click()
+        expect(widget.locator("link")).to_have_attribute(
+            "href", re.compile(re.escape(origin) + rf"/assets/css/giscus-{mode}\.css\?v=.+"))
+        paper = page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor")
+        expect(widget.locator("html")).to_have_css("background-color", paper)
+        expect(widget.locator(".markdown")).to_have_css("font-family", re.compile("Newsreader"))
+        expect(draft).to_have_value("Still writing")
+
+
 def exercise(page, origin, screenshots):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -214,6 +261,7 @@ def exercise(page, origin, screenshots):
     expect(client).to_have_attribute("data-term", "3")
     expect(client).to_have_attribute("data-mapping", "number")
     expect(client).to_have_attribute("data-theme", "noborder_light")
+    check_discussion_theme(page, origin)
     assert not errors, errors
 
 

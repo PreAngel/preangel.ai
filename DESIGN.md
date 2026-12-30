@@ -1,6 +1,6 @@
 # The Founder’s Journal Design Philosophy
 
-Version 2.0 · How to make PreAngel.AI feel like a place worth returning to
+Version 2.1 · How to make PreAngel.AI feel like a place worth returning to
 
 Dear future contributor,
 
@@ -77,9 +77,10 @@ together. Use the [shared brand](docs/_includes/brand.html) in the header and
 footer. Keep the casing, proportions and breathing room that make the mark
 recognizable at a glance.
 
-The [shared stylesheet](docs/assets/css/journal.css) defines the palette,
-fonts, spacing and themes. The [reading stylesheet](docs/assets/css/reading.css)
-sets the measure of the prose. Use those definitions when implementing a page.
+The [shared theme](docs/_includes/journal-theme.css) defines the palette and
+typefaces. The [journal stylesheet](docs/assets/css/journal.css) sets spacing
+and the [reading stylesheet](docs/assets/css/reading.css) sets the measure
+of the prose. Use those definitions when implementing a page.
 
 | Choice | What it gives the reader |
 | --- | --- |
@@ -125,6 +126,32 @@ When the writing invites a conversation, put the invitation near the question.
 An essay has its own comments. A book may also have a separate readers’
 discussion. Say which conversation a link opens. Let readers choose when to
 load the GitHub widget, and offer a usable path to GitHub if the embed fails.
+
+## Let a conversation continue the essay
+
+A reader who opens the comments is still on the last page of the essay.
+Keep the same paper beneath the reply, the same Newsreader type for the
+words and DM Sans for the controls. Keep reactions close to the left margin.
+The first empty conversation should feel as welcoming as the tenth reply.
+
+Giscus draws the conversation in its own frame. The page styles the
+invitation and fallback link. The [conversation theme](docs/_includes/giscus-theme.css)
+styles the editor and replies. Jekyll builds the light and dark stylesheets
+from the same fonts and colors as the page. Keep both URLs versioned and
+serve the stylesheets and fonts with cross-origin access for Giscus.
+On a local HTTP server the widget uses its built-in borderless themes.
+Use an HTTPS preview to judge the journal colors and fonts.
+
+Follow the reader’s theme choice even when it differs from the device.
+[Switch the existing frame’s theme](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#isetconfigmessage)
+so that an unfinished reply stays put. Paint the frame background explicitly.
+A transparent frame can turn white or black when the two themes disagree.
+
+Open a real thread on a phone and a wide screen. Look at a posted comment,
+the reaction menu and the writing area. Change the theme in both directions,
+close the discussion and reopen it. Check that the text is still there.
+Prefer the widget’s color variables to structural selectors. Giscus can
+change its markup independently of a journal release.
 
 ## Lessons we paid for
 

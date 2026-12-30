@@ -1,0 +1,156 @@
+{% include journal-theme.css %}
+
+/* The iframe follows the reader's choice, including a manual override of the OS. */
+:root {
+  color-scheme: {{ page.scheme }};
+  background: var(--paper);
+}
+
+/* Giscus exposes the same color properties to comments, replies and the editor. */
+main {
+  --color-fg-default: var(--ink);
+  --color-fg-muted: var(--trim);
+  --color-fg-subtle: var(--trim);
+  --color-canvas-default: var(--paper);
+  --color-canvas-inset: var(--paper);
+  --color-canvas-overlay: var(--paper);
+  --color-canvas-subtle: var(--pale);
+  --color-border-default: var(--line);
+  --color-border-muted: var(--line);
+  --color-neutral-muted: var(--pale);
+  --color-accent-fg: var(--sea);
+  --color-accent-emphasis: var(--sea);
+  --color-accent-muted: var(--line);
+  --color-accent-subtle: var(--pale);
+  --color-social-reaction-bg-hover: var(--pale);
+  --color-social-reaction-bg-reacted-hover: var(--line);
+  --color-success-fg: var(--sea);
+  --color-attention-fg: var(--hot);
+  --color-attention-muted: var(--line);
+  --color-attention-subtle: var(--pale);
+  --color-danger-fg: var(--hot);
+  --color-danger-muted: var(--line);
+  --color-danger-subtle: var(--pale);
+
+  --color-btn-text: var(--sea);
+  --color-btn-bg: var(--paper);
+  --color-btn-border: var(--line);
+  --color-btn-hover-bg: var(--pale);
+  --color-btn-hover-border: var(--sea);
+  --color-btn-active-bg: var(--pale);
+  --color-btn-active-border: var(--sea);
+  --color-btn-primary-text: var(--paper);
+  --color-btn-primary-bg: var(--sea);
+  --color-btn-primary-border: var(--sea);
+  --color-btn-primary-hover-bg: var(--hot);
+  --color-btn-primary-hover-border: var(--hot);
+  --color-btn-primary-selected-bg: var(--sea);
+  --color-btn-primary-disabled-text: var(--trim);
+  --color-btn-primary-disabled-bg: var(--pale);
+  --color-btn-primary-disabled-border: var(--line);
+
+  /* Use the journal's syntax colors in GitHub Markdown. */
+  --color-prettylights-syntax-comment: var(--trim);
+  --color-prettylights-syntax-constant: var(--hot);
+  --color-prettylights-syntax-entity: var(--sea);
+  --color-prettylights-syntax-entity-tag: var(--sea);
+  --color-prettylights-syntax-keyword: var(--sea);
+  --color-prettylights-syntax-string: var(--sea);
+  --color-prettylights-syntax-variable: var(--hot);
+  --color-prettylights-syntax-markup-deleted-text: var(--hot);
+  --color-prettylights-syntax-markup-inserted-text: var(--sea);
+}
+
+main .gsc-main,
+main .gsc-comment-box,
+main button,
+main .btn {
+  font-family: var(--sans);
+}
+main .gsc-main {
+  gap: 12px;
+}
+main .gsc-comments {
+  gap: 14px;
+}
+main .gsc-comments-count {
+  font: 600 16px/1.5 var(--sans);
+}
+main .gsc-reactions {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+main .gsc-reactions-count {
+  font: 500 15px/1.4 var(--sans);
+  color: var(--trim);
+}
+main .gsc-reactions > div {
+  /* Override the widget's utility class for the stacked reaction menu. */
+  margin-top: 0 !important;
+  flex-wrap: wrap;
+}
+main .gsc-reactions-button {
+  color: var(--sea);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  width: 44px;
+  height: 44px;
+}
+main .gsc-reactions-button:hover {
+  background: var(--pale);
+}
+main .gsc-comment-box {
+  border-radius: 8px;
+}
+main .gsc-comment-box-tabs {
+  padding-inline: 4px;
+  border-radius: 7px 7px 0 0;
+}
+main .gsc-comment-box-tabs button {
+  font: 600 15px/1.4 var(--sans);
+  min-height: 44px;
+}
+main .gsc-comment-box-tabs .color-text-primary {
+  color: var(--sea);
+}
+main .gsc-comment-box-main {
+  margin: 10px 12px 0;
+}
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras {
+  border-color: transparent;
+  box-shadow: none;
+}
+main textarea.gsc-comment-box-textarea,
+main .markdown {
+  font: 400 19px/1.5 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+main textarea.gsc-comment-box-textarea::placeholder {
+  color: var(--trim);
+  opacity: 1;
+}
+main .markdown :is(pre, code) {
+  font-family: var(--mono);
+}
+main .gsc-comment-box-bottom {
+  margin: 0 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+main .gsc-comment-box-buttons .btn {
+  font: 600 15px/1.4 var(--sans);
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+main :is(button, a, summary, textarea):focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+}
