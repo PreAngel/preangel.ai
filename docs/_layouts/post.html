@@ -6,7 +6,14 @@ layout: journal
 <article class="wrap reading">
   <header class="article-head">
     <a class="kicker" href="{{ '/blog/' | relative_url }}">From the journal</a>
-    <h1>{% if page.emphasis %}{{ page.title | remove: page.emphasis | escape }}<em>{{ page.emphasis | escape }}</em>{% else %}{{ page.title | escape }}{% endif %}</h1>
+    {% if page.title_break and page.title contains page.title_break %}
+      {% assign parts = page.title | split: page.title_break %}
+      <h1 class="titled-letter">{{ parts.first | escape }} <em>{{ parts | shift | join: page.title_break | escape }}</em></h1>
+    {% elsif page.emphasis %}
+      <h1>{{ page.title | remove: page.emphasis | escape }}<em>{{ page.emphasis | escape }}</em></h1>
+    {% else %}
+      <h1>{{ page.title | escape }}</h1>
+    {% endif %}
     <div class="byline">
       {% if author %}
         <a href="{{ author.url | relative_url }}"><img src="{{ author.avatar | relative_url }}" alt="" width="38" height="38">{{ author.name }}</a>

@@ -395,6 +395,14 @@
   max-width: 28ch;
   margin-inline: auto;
 }
+.reading .article-head .titled-letter {
+  max-width: 100%;
+}
+.titled-letter em {
+  display: block;
+  font-size: .85em;
+  margin-top: .08em;
+}
 .article-post > p {
   margin-block: .78em;
 }
@@ -435,6 +443,24 @@
 }
 .article-post .postscript {
   font-size: .93em;
+}
+.article-post .closing {
+  margin-bottom: 0;
+  break-after: avoid;
+}
+.article-post .closing + .signature {
+  margin-top: .45em;
+  break-inside: avoid;
+}
+.article-post .skill-tree ~ p {
+  font-size: .92em;
+}
+.skill-tree ~ h3 {
+  font-size: 1.25em;
+  margin-block: 1.15em .3em;
+}
+.skill-tree ~ h3 + p {
+  margin-top: 0;
 }
 .book-note {
   display: flex;

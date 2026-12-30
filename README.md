@@ -43,6 +43,11 @@ The header and footer share the original inline logo and Major Mono Display.
 Self-hosted Latin fonts come from Fontsource. Their license files are in
 `docs/assets/fonts/`.
 
+Keep the social preview in `image`. For a title card that repeats the byline,
+set `show_banner: false` and let the essay open with its first paragraph.
+For a letter, `title_break: " — "` displays the subtitle on a second line while
+keeping the original title in the feed, search results and social metadata.
+
 Use `_includes/asset-url.html` for local CSS, JavaScript and the search index.
 GitHub Pages supplies the commit revision. Local builds fall back to the build
 time. Returning readers get a new URL when the site changes.
