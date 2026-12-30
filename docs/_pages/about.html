@@ -60,5 +60,6 @@ image: /assets/founders/huan/avatar.webp
       <a class="under" href="{{ '/founders/pandora/' | relative_url }}">Meet Pandora</a>
     </div>
   </aside>
-  {% include comments.html term="about.html" %}
+  {% comment %}Giscus used the extensionless pathname of the original /about.html page.{% endcomment %}
+  {% include comments.html term="about" %}
 </div>
