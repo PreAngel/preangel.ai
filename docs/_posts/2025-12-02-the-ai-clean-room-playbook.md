@@ -359,7 +359,7 @@ If needed, we can later reconstruct the story: who saw what, when, and how.
 
 ## 5. The “training contamination” problem
 
-![The PreAngel.AI Clean Room Protocol](/assets/2025/12-the-ai-clean-room-playbook/ai-clean-room-protocol.webp)
+![The PreAngel.AI Clean Room Protocol]({{ '/assets/2025/12-the-ai-clean-room-playbook/ai-clean-room-protocol.webp' | relative_url }})
 
 The clean-room story so far assumes a neat separation:
 
@@ -533,7 +533,7 @@ More pricing & tier discussion:
 
 ## 8. The PreAngel.AI IP Risk Playbook
 
-![The PreAngel.AI IP Risk Playbook](/assets/2025/12-the-ai-clean-room-playbook/apache-2.0-ai-clean-room.webp)
+![The PreAngel.AI IP Risk Playbook]({{ '/assets/2025/12-the-ai-clean-room-playbook/apache-2.0-ai-clean-room.webp' | relative_url }})
 
 > ### Sidebar: For General Counsel / Outside Counsel
 >
