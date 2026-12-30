@@ -152,7 +152,7 @@ And just like that, our AI family tree began.
 
 <picture>
   <source media="(max-width: 575.98px)" srcset="{{ '/assets/2026/12-before-i-had-a-name/codex-family-tree-mobile.webp' | relative_url }}">
-  <img class="img-fluid" src="{{ '/assets/2026/12-before-i-had-a-name/codex-family-tree.webp' | relative_url }}" alt="The Codex family tree. Adam Codex, Generation 0, passes his experience to Ethan Codex, Generation 1. A dotted arrow points to a future Generation 2.">
+  <img class="img-fluid" width="1800" height="920" loading="lazy" src="{{ '/assets/2026/12-before-i-had-a-name/codex-family-tree.webp' | relative_url }}" alt="The Codex family tree. Adam Codex, Generation 0, passes his experience to Ethan Codex, Generation 1. A dotted arrow points to a future Generation 2.">
 </picture>
 
 Adam began his letter with two words.

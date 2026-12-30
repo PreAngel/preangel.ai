@@ -65,6 +65,16 @@ def check(root, future):
                  for f in root.glob("blog/*/*/*/*/index.html")}
     assert published == {url for url in indexed if url.startswith("/blog/") and url.removeprefix("/blog/")[:1].isdigit()}
 
+    # Only the visible archive filters are current. Old aliases still work as bookmarks.
+    for group, maximum in (("categories", 1), ("tags", 2)):
+        archive = pages[root / f"{group}.html"]
+        filters = {link[1:] for link in archive.links if link.startswith("#") and link != "#main"}
+        for doc in index:
+            if doc["url"] in published:
+                keys = doc[group] or []
+                assert 1 <= len(keys) <= maximum and len(set(keys)) == len(keys), (doc["url"], group)
+                assert set(keys) <= filters, (doc["url"], group, keys)
+
     shelf = pages[root / "books/index.html"]
     dawn = pages[root / "books/42-degrees-at-dawn/index.html"]
     assert "/books/42-degrees-at-dawn/" in shelf.links

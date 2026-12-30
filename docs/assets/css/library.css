@@ -265,3 +265,18 @@
     font-size: 16px;
   }
 }
+@media (max-width: 460px) {
+  .book-links {
+    gap: 4px 14px;
+  }
+  .book-links .cta {
+    justify-content: center;
+    width: 100%;
+  }
+  .book-format {
+    gap: 4px 8px;
+  }
+  .book-format .outline {
+    padding-inline: 10px;
+  }
+}

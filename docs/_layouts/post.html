@@ -17,7 +17,8 @@ layout: journal
     {% if page.illustration %}
       <img class="paint" src="{{ page.illustration | relative_url }}" alt="">
     {% elsif page.image and page.show_banner != false %}
-      <img class="lead-art" src="{{ page.image | relative_url }}" alt="">
+      <img class="lead-art" src="{{ page.image | relative_url }}" alt=""
+        {% if page.image_width and page.image_height %}width="{{ page.image_width }}" height="{{ page.image_height }}"{% endif %}>
     {% endif %}
   </header>
   <div class="prose article-post">{{ content }}</div>

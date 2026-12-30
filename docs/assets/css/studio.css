@@ -282,3 +282,18 @@
     font-size: 19px;
   }
 }
+
+.table-hint {
+  display: none;
+}
+@media (max-width: 580px) {
+  .table-hint {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--sea);
+    font: 500 14px/1.5 var(--sans);
+  }
+  .table-scroll {
+    border-right: 2px solid var(--line);
+  }
+}
