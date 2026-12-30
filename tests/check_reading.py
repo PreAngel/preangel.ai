@@ -60,6 +60,14 @@ def exercise(page, origin, screenshots):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, width)
             if name == "essay":
                 assert page.locator(".opening-quote").bounding_box()["y"] < height
+                cover = page.locator("#meet-adam img")
+                credits = page.locator("#meet-adam > div").bounding_box()
+                assert cover.evaluate("img => img.offsetWidth") >= (140 if width < 768 else 200)
+                box = cover.bounding_box()
+                if width < 768:
+                    assert box["y"] + box["height"] < credits["y"]
+                else:
+                    assert box["x"] + box["width"] < credits["x"]
                 assert page.locator(".book-end .cta").count() == 1
                 for link in page.locator(".book-end a").all():
                     assert link.bounding_box()["height"] >= 44, (link.inner_text(), width)
