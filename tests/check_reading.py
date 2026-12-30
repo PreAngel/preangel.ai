@@ -1,6 +1,7 @@
 """Check a root Jekyll build in Chromium, with all external requests blocked."""
 
 import argparse
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,6 +17,22 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 ADAM = "/blog/2026/12/29/before-i-had-a-name/"
 DAWN = "/blog/2025/12/05/42-degrees-at-dawn-architecting-a-life-with-ai/"
+
+
+def check_button_contrast(button):
+    # WCAG relative luminance for the opaque sRGB colors of the book buttons.
+    def luminance(rgb):
+        channels = [float(n) / 255 for n in re.findall(r"\d+", rgb)]
+        assert len(channels) == 3, rgb
+        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return sum(weight * c for weight, c in zip((0.2126, 0.7152, 0.0722), linear))
+
+    colors = button.evaluate("""el => {
+        const style = getComputedStyle(el)
+        return [style.color, style.backgroundColor]
+    }""")
+    dark, light = sorted(map(luminance, colors))
+    assert (light + 0.05) / (dark + 0.05) >= 4.5, (button.inner_text(), colors)
 
 
 def exercise(page, origin, screenshots):
@@ -71,6 +88,17 @@ def exercise(page, origin, screenshots):
 
     visit(DAWN)
     expect(page.locator("main h1")).to_have_count(1)
+    read = page.locator(".book-intro .cta")
+    for scheme in ("dark", "light"):
+        page.emulate_media(color_scheme=scheme)
+        page.mouse.move(0, 0)
+        page.locator(".book-intro .book-label").press("Tab")
+        expect(read).to_be_focused()
+        expect(read).to_have_css("outline-style", "solid")
+        check_button_contrast(read)
+        for button in (read, page.locator(".book-intro .outline")):
+            button.hover()
+            check_button_contrast(button)
     # Reserve the space above deep links even when the artwork is still downloading.
     artwork = page.locator(".lead-art, .article-post img")
     assert artwork.count() > 29

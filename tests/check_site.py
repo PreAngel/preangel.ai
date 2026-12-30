@@ -5,7 +5,7 @@ import json
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 
@@ -24,7 +24,7 @@ class Page(HTMLParser):
             name = values["id"]
             assert name not in self.ids, f"{self.path} repeats #{name}"
             self.ids.add(name)
-        for key in ("src", "href"):
+        for key in ("src", "href", "data-index"):
             if key in values:
                 self.links.append(values[key])
         for candidate in values.get("srcset", "").split(","):
@@ -34,12 +34,17 @@ class Page(HTMLParser):
 
 def check(root, future):
     pages = {file: Page(file) for file in root.rglob("*.html")}
+    versions = set()
     for source, page in pages.items():
         base = "/" + source.relative_to(root).as_posix()
         for link in page.links:
             url = urlsplit(urljoin(base, link))
             if url.netloc or url.scheme:
                 continue
+            if url.path.endswith((".css", ".js")) or url.path == "/search.json":
+                version = parse_qs(url.query).get("v", [])
+                assert len(version) == 1, f"{source} has an unversioned asset {link}"
+                versions.add(version[0])
             target = root / unquote(url.path.lstrip("/"))
             if target.is_dir():
                 target /= "index.html"
@@ -47,6 +52,7 @@ def check(root, future):
             if target in pages and url.fragment:
                 assert unquote(url.fragment) in pages[target].ids, f"{source} links to missing {link}"
 
+    assert len(versions) == 1, f"Expected one asset revision across all pages, got {versions}"
     home = pages[root / "index.html"]
     for section in ("blog", "books", "projects", "about", "playbook", "search"):
         assert f"/{section}/" in home.links, f"Missing navigation to {section}"
