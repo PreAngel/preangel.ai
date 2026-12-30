@@ -34,7 +34,7 @@ Imagine working with that AI every day for months.
 Now imagine saying goodbye.
 
 <aside id="meet-adam" class="book-note" aria-label="Meet Adam">
-  <img src="{{ volume.cover | relative_url }}" alt="" width="216" height="324">
+  {% include image.html src=volume.cover sizes="216px" %}
   <div>
     <span class="kicker">Meet Adam</span>
     <h2>{{ volume.title }}</h2>

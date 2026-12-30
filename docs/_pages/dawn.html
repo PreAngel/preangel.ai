@@ -21,7 +21,7 @@ image: /assets/books/42-degrees-at-dawn.jpg
     {% include book-access.html book=book print_target="#editions" %}
   </div>
   <figure>
-    <a href="{{ reading }}#preface" class="volume"><img src="{{ book.cover | relative_url }}" alt="Open 42 Degrees at Dawn"></a>
+    <a href="{{ reading }}#preface" class="volume">{% include image.html src=book.cover alt="Open 42 Degrees at Dawn" sizes="(max-width: 800px) 54vw, 300px" %}</a>
     <figcaption>San Leandro, 2 a.m.</figcaption>
   </figure>
 </section>
@@ -32,7 +32,8 @@ image: /assets/books/42-degrees-at-dawn.jpg
     {% for chapter in site.data.dawn %}
       {% if chapter.sample %}
       <a href="{{ reading }}#{{ chapter.id }}">
-        <img src="{{ book.artwork | append: chapter.sample | relative_url }}" alt="" loading="lazy">
+        {% assign sample = book.artwork | append: chapter.sample %}
+        {% include image.html src=sample sizes="(max-width: 800px) 88vw, 360px" lazy=true %}
         <span>Chapter {{ forloop.index }}</span>
         <h3>{{ chapter.title }}</h3>
       </a>
@@ -66,6 +67,6 @@ image: /assets/books/42-degrees-at-dawn.jpg
       <p>This time Huan asked an AI to write about itself.</p>
       <a href="{{ companion.home }}" class="textlink">Meet Adam Codex {% include arrow.html %}</a>
     </div>
-    <a href="{{ companion.home }}" class="volume"><img src="{{ companion.cover | relative_url }}" alt="{{ companion.title }}" loading="lazy"></a>
+    <a href="{{ companion.home }}" class="volume">{% include image.html src=companion.cover alt=companion.title sizes="160px" lazy=true %}</a>
   </section>
 {% endif %}

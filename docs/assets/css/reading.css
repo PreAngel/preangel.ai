@@ -104,7 +104,7 @@
   border-top: 1px solid var(--line);
   margin: 2em 0;
 }
-.prose :is(table, pre, .mermaid) {
+.prose :is(table, pre) {
   display: block;
   max-width: 100%;
   overflow: auto;
@@ -597,4 +597,32 @@
 @media (max-width: 640px) {
   .filters select { margin-left: 0; }
   .filters a { padding-inline: 11px; }
+}
+
+.prose .flow {
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font: 17px/1.5 var(--sans);
+}
+.flow > li {
+  padding: 16px 20px;
+  background: var(--pale);
+  border-radius: 6px;
+}
+.flow > li + li {
+  position: relative;
+  margin-top: 34px;
+}
+.flow > li + li::before {
+  content: '↓';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  color: var(--sea);
+}
+.prose .flow ul {
+  text-align: left;
+  width: fit-content;
+  margin: 8px auto;
 }

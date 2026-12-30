@@ -1,0 +1,10 @@
+{%- assign image_path = include.src | relative_url -%}
+{%- assign dimensions = site.data.images[image_path] -%}
+{%- capture image_tag -%}
+<img src="{{ image_path }}" alt="{{ include.alt | escape }}"
+  {% if include.class %}class="{{ include.class }}"{% endif %}
+  {% if dimensions %}width="{{ dimensions.width }}" height="{{ dimensions.height }}"{% endif %}
+  {% if dimensions.srcset %}srcset="{{ dimensions.srcset }}" sizes="{{ include.sizes | default: '(max-width: 800px) 88vw, 690px' }}"{% endif %}
+  {% if include.lazy %}loading="lazy"{% elsif include.priority %}fetchpriority="high"{% endif %}>
+{%- endcapture -%}
+{{- image_tag | strip_newlines -}}

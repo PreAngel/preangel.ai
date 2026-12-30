@@ -8,30 +8,9 @@
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(../fonts/dm-sans-latin-400-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fonts/dm-sans-latin-500-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(../fonts/dm-sans-latin-600-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(../fonts/dm-sans-latin-700-normal.woff2) format('woff2');
+  src: url(../fonts/dm-sans-latin-wght-normal.woff2) format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono';
@@ -214,7 +193,7 @@ nav,
 .brand,
 .tools,
 .tools button,
-.tools a,
+.tools > a,
 .actions,
 .cta,
 .outline,
@@ -273,7 +252,7 @@ nav a {
   padding-left: 20px;
   gap: 6px;
 }
-.tools :is(button, a) {
+.tools > :is(button, a), .tools summary {
   height: 42px;
   width: 42px;
   justify-content: center;
@@ -285,7 +264,7 @@ nav a {
   stroke: currentColor;
   stroke-width: 1.6;
 }
-.extras,
+.mobile-nav,
 .sun,
 #theme[aria-pressed='true'] .moon {
   display: none;
@@ -447,9 +426,24 @@ nav a {
     gap: 0;
     justify-content: space-between;
   }
-  .masthead nav {
+  .wide-nav { display: none; }
+  .masthead { position: relative; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    list-style: none;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav nav {
+    position: absolute;
+    z-index: 5;
+    top: 100%;
+    left: 0;
     width: 100%;
-    order: 1;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
     padding: 12px 0 22px;
     gap: 18px 24px;
@@ -475,7 +469,7 @@ nav a {
     padding: 0;
     border: 0;
   }
-  .tools :is(button, a) {
+  .tools > :is(button, a), .tools summary {
     width: clamp(33px, 10.5vw, 44px);
   }
   .colophon {

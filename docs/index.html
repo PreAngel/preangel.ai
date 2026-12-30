@@ -17,7 +17,7 @@ image: /assets/journal/desk.webp
     </div>
   </div>
   <figure>
-    <img class="paint" src="{{ '/assets/journal/desk.webp' | relative_url }}" alt="A laptop, an open notebook and a sleeping cat under a lemon tree overlooking the bay." width="1536" height="1024" fetchpriority="high">
+    {% include image.html src="/assets/journal/desk.webp" class="paint" alt="A laptop, an open notebook and a sleeping cat under a lemon tree overlooking the bay." sizes="(max-width: 800px) 88vw, 45vw" priority=true %}
     <figcaption>San Leandro, California</figcaption>
   </figure>
 </section>
@@ -31,7 +31,7 @@ image: /assets/journal/desk.webp
       <p>{{ latest.excerpt | strip_html | truncate: 220 }}</p>
       <span class="textlink">Read the essay {% include arrow.html %}</span>
     </div>
-    <img class="paint" src="{{ '/assets/journal/pens.webp' | relative_url }}" alt="Human and mechanical hands writing together" width="2022" height="778">
+    {% include image.html src="/assets/journal/pens.webp" class="paint" alt="Human and mechanical hands writing together" sizes="(max-width: 800px) 88vw, 40vw" lazy=true %}
   </a>
 </section>
 {% endif %}
@@ -52,7 +52,7 @@ image: /assets/journal/desk.webp
       <span>Writing Each Other <em>Into Existence</em> {% include arrow.html %}</span>
       {% for pair in site.data.books limit:2 %}
         {% assign book = pair[1] %}
-        <img src="{{ book.cover | relative_url }}" alt="{{ book.title | escape }}" loading="lazy">
+        {% include image.html src=book.cover alt=book.title sizes="(max-width: 800px) 17vw, 110px" lazy=true %}
       {% endfor %}
     </a>
   </div>

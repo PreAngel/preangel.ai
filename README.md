@@ -98,3 +98,7 @@ offset in front matter, e.g. `date: 2026-12-31 00:00:00 -0800`. Pages builds
 from `main/docs`. Actions checks at 07:07 and 08:07 UTC for due posts since
 the last successful Pages build. Runs can be delayed. To retry, run
 **Publish scheduled essays** on main.
+
+After adding or replacing artwork, run `python3 scripts/images.py` with
+ImageMagick installed. Commit the generated dimensions and responsive WebP
+files. GitHub Pages serves those variants directly.

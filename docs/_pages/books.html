@@ -13,7 +13,7 @@ styles: [library]
     <p>{{ page.description }}</p>
     <a class="textlink" href="#books">Explore the books ↓</a>
   </div>
-  <img src="{{ '/assets/journal/shelf.webp' | relative_url }}" class="paint" alt="A ginger cat watches two paper birds take flight over an open book.">
+  {% include image.html src="/assets/journal/shelf.webp" class="paint" sizes="(max-width: 800px) 88vw, 42vw" alt="A ginger cat watches two paper birds take flight over an open book." %}
 </section>
 
 <div class="wrap" id="books">
@@ -22,7 +22,7 @@ styles: [library]
     {% assign home = book.home | relative_url %}
     <section class="listing" id="{{ book.id }}" aria-labelledby="{{ book.id }}-title">
       <div class="display">
-        <a class="volume" href="{{ home }}"><img src="{{ book.cover | relative_url }}" alt="{{ book.title }} cover"></a>
+        <a class="volume" href="{{ home }}">{% include image.html src=book.cover alt=book.title sizes="(max-width: 800px) 54vw, 300px" lazy=true %}</a>
         <span>Vol. {{ forloop.index }}</span>
       </div>
       <div class="blurb">

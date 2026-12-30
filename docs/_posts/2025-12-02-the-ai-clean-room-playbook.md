@@ -5,7 +5,6 @@ author: huan
 category: engineering
 tags: [open-source, ai-agents]
 image: assets/2025/12-the-ai-clean-room-playbook/ai-clean-room-simple-fork.webp
-mermaid: true
 ---
 
 > Google Gemini CLI is Apache 2.0. Can we just fork it, rename it, ship it as our own commercial product, and say we *own* it?
@@ -102,24 +101,13 @@ If you want something you can plausibly call **independent**, you need a differe
 
 ## 2. Classic clean-room engineering (the human version)
 
-```mermaid
-flowchart LR
-  A["Original implementation 
- (e.g., Apache project)"] --> B["Team A 
- Analysis"]
-  B --> C["Behavioral specification 
- (no code, no pseudocode)"]
-  C --> D["Team B 
- Implementation"]
-  D --> E["Independent codebase 
- implementing same behavior"]
-
-  classDef code fill:#f5f5f5,stroke:#999,stroke-width:1px;
-  classDef team fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;
-
-  class A,E code;
-  class B,D team;
-```
+<ol class="flow" aria-label="Classic clean-room process">
+  <li>Original implementation, such as an Apache project</li>
+  <li><strong>Team A</strong> analyzes behavior</li>
+  <li>Behavioral specification without code or pseudocode</li>
+  <li><strong>Team B</strong> implements from the specification</li>
+  <li>Independent codebase with the same behavior</li>
+</ol>
 
 Before AI, the standard way to get “independent but compatible” code was the **clean-room** pattern. Think of cases like BIOS clones and compatibility layers.
 
@@ -181,35 +169,11 @@ That leads to the **AI Clean Room Protocol**.
 
 ## 4. The PreAngel AI Clean Room Protocol (v0.1)
 
-```mermaid
-flowchart LR
-  subgraph Upstream["Upstream side"]
-    U["upstream-intake/ 
- (mirrored upstream repo)"]
-    Ateam["Team A 
- + Analyzer AI"]
-  end
-
-  subgraph Middle["Specification layer"]
-    S["specs/ 
- behavioral specs only"]
-  end
-
-  subgraph Clean["Clean-room side"]
-    Bteam["Team B 
- + Implementer AI"]
-    C["clean-impl/ 
- independent implementation"]
-  end
-
-  U --> Ateam --> S --> Bteam --> C
-
-  classDef repo fill:#f5f5f5,stroke:#999,stroke-width:1px;
-  classDef team fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px;
-
-  class U,S,C repo;
-  class Ateam,Bteam team;
-```
+<ol class="flow" aria-label="PreAngel clean-room process">
+  <li><strong>Upstream side</strong> · Team A and Analyzer AI study the mirror in <code>upstream-intake/</code></li>
+  <li><strong>Specification layer</strong> · Only behavioral specifications go into <code>specs/</code></li>
+  <li><strong>Clean-room side</strong> · Team B and Implementer AI build the independent implementation in <code>clean-impl/</code></li>
+</ol>
 
 This is a hypothetical, but concrete, protocol we can use when we genuinely want a component to be **independent of an upstream codebase**, not just a fork.
 
@@ -359,7 +323,7 @@ If needed, we can later reconstruct the story: who saw what, when, and how.
 
 ## 5. The “training contamination” problem
 
-![The PreAngel.AI Clean Room Protocol]({{ '/assets/2025/12-the-ai-clean-room-playbook/ai-clean-room-protocol.webp' | relative_url }})
+{% include image.html src="/assets/2025/12-the-ai-clean-room-playbook/ai-clean-room-protocol.webp" alt="The PreAngel.AI Clean Room Protocol" lazy=true %}
 
 The clean-room story so far assumes a neat separation:
 
@@ -533,7 +497,7 @@ More pricing & tier discussion:
 
 ## 8. The PreAngel.AI IP Risk Playbook
 
-![The PreAngel.AI IP Risk Playbook]({{ '/assets/2025/12-the-ai-clean-room-playbook/apache-2.0-ai-clean-room.webp' | relative_url }})
+{% include image.html src="/assets/2025/12-the-ai-clean-room-playbook/apache-2.0-ai-clean-room.webp" alt="The PreAngel.AI IP Risk Playbook" lazy=true %}
 
 > ### Sidebar: For General Counsel / Outside Counsel
 >
@@ -547,21 +511,17 @@ More pricing & tier discussion:
 >
 > This blog post should be read as an engineering- and product-facing articulation of that posture. Any binding implementation for PreAngel would be captured in internal policies and updated in consultation with counsel.
 
-```mermaid
-flowchart TB
-  L1["Layer 1: Law & doctrine"] --> L2["Layer 2: Vendor contracts & indemnity"]
-  L2 --> L3["Layer 3: PreAngel internal processes"]
-
-  L3 --> C1["License compliance & attribution"]
-  L3 --> C2["AI Clean Room Protocol"]
-  L3 --> C3["Documentation & audits"]
-
-  classDef layer fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;
-  classDef ctrl fill:#f5f5f5,stroke:#999,stroke-width:1px;
-
-  class L1,L2,L3 layer;
-  class C1,C2,C3 ctrl;
-```
+<ol class="flow" aria-label="Three layers of risk management">
+  <li>Law and doctrine</li>
+  <li>Vendor contracts and indemnity</li>
+  <li>PreAngel internal processes
+    <ul>
+      <li>License compliance and attribution</li>
+      <li>AI Clean Room Protocol</li>
+      <li>Documentation and audits</li>
+    </ul>
+  </li>
+</ol>
 
 So what does all this mean for a small but ambitious builder like PreAngel?
 

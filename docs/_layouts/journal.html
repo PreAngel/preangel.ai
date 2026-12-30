@@ -29,9 +29,8 @@
   <a href="#main" class="skip">Skip to content</a>
   <header class="wrap masthead">
     {% include brand.html %}
-    <nav aria-label="Main" id="navigation">
+    <nav aria-label="Main" class="wide-nav">
       {% include navigation.html links=site.data.navigation.primary %}
-      <span class="extras">{% include navigation.html links=site.data.navigation.more %}</span>
     </nav>
     <div class="tools">
       <button hidden id="theme" type="button" aria-label="Dark mode">
@@ -43,9 +42,15 @@
       <a href="{{ '/search/' | relative_url }}" aria-label="Search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6.2 6.2"/></svg>
       </a>
-      <button hidden id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg>
-      </button>
+      <details class="mobile-nav">
+        <summary id="menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg>
+        </summary>
+        <nav aria-label="Main" id="navigation">
+          {% include navigation.html links=site.data.navigation.primary %}
+          <span class="extras">{% include navigation.html links=site.data.navigation.more %}</span>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">{{ content }}</main>
@@ -57,6 +62,5 @@
     </nav>
     <small>© {{ site.time | date: '%Y' }} PreAngel LLC</small>
   </footer>
-  {% include mermaid-support.html %}
 </body>
 </html>
