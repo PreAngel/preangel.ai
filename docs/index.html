@@ -59,7 +59,7 @@ image: /assets/journal/desk.webp
     </a>
   </div>
   <div id="projects">
-    <h2 class="rubric">My projects</h2>
+    <h2 class="rubric">My projects <a href="{{ '/projects/' | relative_url }}">All projects {% include arrow.html %}</a></h2>
     {% for project in site.data.projects limit:3 %}
       <a class="project" href="{{ project.url }}">{{ project.name }} <span>{{ project.area }} {% include arrow.html %}</span></a>
     {% endfor %}
@@ -91,6 +91,6 @@ image: /assets/journal/desk.webp
   <div>
     <h2>Huan Li</h2>
     <p>I’m a software engineer and the founder of PreAngel. I live in San Leandro, California, where I’m experimenting with how much one person can build alongside a team of AI agents.</p>
-    <a class="textlink" href="{{ '/about.html' | relative_url }}">More about PreAngel {% include arrow.html %}</a>
+    <a class="textlink" href="{{ '/about/' | relative_url }}">More about PreAngel {% include arrow.html %}</a>
   </div>
 </section>

@@ -4,9 +4,9 @@ primary:
   - label: Books
     url: /books/
   - label: Projects
-    url: /#projects
+    url: /projects/
   - label: About
-    url: /about.html
+    url: /about/
 more:
   - label: Playbook
     url: /playbook/

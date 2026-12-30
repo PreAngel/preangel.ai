@@ -1,5 +1,6 @@
 ---
 title: Buy me a coffee
+styles: [reading]
 permalink: "/buy-me-a-coffee.html"
 ---
 
