@@ -6,9 +6,8 @@ const summary = document.querySelector('.filter-summary')
 
 function applyFilter() {
   const key = new URLSearchParams(location.search).get('topic') || ''
-  const category = [...categories].find(link => link.dataset.filter === key)
   topics.value = [...topics.options].some(option => option.value === key) ? key : ''
-  const active = category ? category.dataset.filter : topics.value
+  const active = topics.value
   for (const link of categories) {
     if (link.dataset.filter === active) link.setAttribute('aria-current', 'true')
     else link.removeAttribute('aria-current')

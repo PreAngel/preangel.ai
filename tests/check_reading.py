@@ -178,6 +178,8 @@ def exercise(page, origin, screenshots):
                         ("Pandora", "/about/pandora/"), ("Wechaty", "https://wechaty.js.org/")):
         page.get_by_role("searchbox").fill(query)
         expect(page.locator(".result").first).to_have_attribute("href", href)
+    page.get_by_role("searchbox").fill("spec review scrubbing")
+    expect(page.locator(".result").first).to_contain_text("Spec review & scrubbing")
     visit("/essays/?topic=ai-agents")
     expect(page.locator(".filters select")).to_have_value("ai-agents")
     assert page.locator("[data-topics]:visible").count() > 0
@@ -185,6 +187,10 @@ def exercise(page, origin, screenshots):
     page.locator('[data-filter="engineering"]').click()
     assert page.url.endswith("?topic=engineering")
     expect(page.locator('[data-topics]:not([data-topics~="engineering"]):visible')).to_have_count(0)
+    expect(page.locator(".filters select")).to_have_value("engineering")
+    page.locator(".filters select").select_option("")
+    expect(page.locator("[data-topics][hidden]")).to_have_count(0)
+    page.go_back()
     page.go_back()
     expect(page.locator(".filters select")).to_have_value("ai-agents")
     page.locator('[data-filter=""]').click()

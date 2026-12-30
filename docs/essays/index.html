@@ -13,10 +13,17 @@ description: Notes on building a company of one, working with AI teammates and t
       <a href="?topic={{ category[0] }}" data-filter="{{ category[0] }}">{{ category[1].label }}</a>
     {% endfor %}
     <select aria-label="Browse by topic">
-      <option value="">All topics</option>
+      <option value="">All essays</option>
+      <optgroup label="Categories">
+        {% for category in site.data.topics.categories %}
+          <option value="{{ category[0] }}">{{ category[1].label }}</option>
+        {% endfor %}
+      </optgroup>
+      <optgroup label="Topics">
       {% for topic in site.data.topics.tags %}
         <option value="{{ topic[0] }}">{{ topic[1].label }}</option>
       {% endfor %}
+      </optgroup>
     </select>
   </nav>
   <p class="filter-summary" role="status" hidden></p>
