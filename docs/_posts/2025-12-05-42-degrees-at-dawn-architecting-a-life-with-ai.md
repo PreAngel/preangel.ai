@@ -31,6 +31,7 @@ book:
   <div class="book-links">
     <a class="book-action" href="#preface">Read for free <span aria-hidden="true">↓</span></a>
     <a href="{{ page.book.pdf }}">Download PDF</a>
+    <a href="#table-of-contents">Contents</a>
     <a href="#print-editions">Print editions</a>
     <a href="{{ page.book.home | relative_url }}">Book homepage</a>
   </div>
@@ -215,61 +216,11 @@ Frontier Tower, 14th Floor & Home Garage Lab
 
 ![Table of Contents]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/toc.webp' | relative_url }})
 
-**Part I – Boot Sequence at 42 Degrees**
+{% include dawn-contents.html %}
 
-1. The Night Plateau
-2. First Contact
-3. Backstory: The Maker of Bots
+## Part I – Boot Sequence at 42 Degrees
 
-**Part II – Naming the Life, Naming the Cloud**
-4. PreAngel and the Company of One
-5. Vibe Coding the Cloud
-6. Personal Finance as Infrastructure
-
-**Part III – Experiments in the Ship.Fail Lab**
-7. Ship.Fail: Branding Failure
-8. FireGen, FirePRD, and the Firebase Frontier
-9. RemixIt.art, ScribeFleet, and the MultiVerse
-
-**Part IV – Home, Hardware, and the Physics of Comfort**
-10. The House as Lab
-11. Climate, Dew Point, and 42 Degrees
-12. Devices, Dev Boxes, and Data Disks
-
-**Part V – Humans in the Loop**
-13. Family as a Shared System
-14. Polyamory and Designed Love
-15. Frontier Tower and Human Flourishing
-
-**Part VI – English, Culture, and the OS of Words**
-16. English as a Second Operating System
-17. Movies, Jokes, and American Culture
-18. Dictionaries, Websters, and Meaning
-
-**Part VII – Licenses, Laws, and the Theology of Software**
-19. From MIT vs Apache to PromptWare
-20. The AI Clean Room and Prompt Public Licenses
-
-**Part VIII – The AI Co‑Founder Pattern**
-21. Agents, Determinism, and `AGENTS.md`
-22. FireGen and the Vertex AI Frontier
-23. Toolchains, IDEs, and Developer Ergonomics
-
-**Part IX – Fiction, Mythmaking, and Future Timelines**
-24. The Silicon Adventist Universe
-25. Essays from PreAngel.AI and Ship.Fail
-26. Naming the Future
-
-**Part X – The AI Writing a Human**
-27. Schema: HUAN.v1, HUAN.v2, HUAN.v3
-28. Diffs, Forgetting, and the Ethics of Memory
-29. Query for 2035
-
----
-
-# Part I – Boot Sequence at 42 Degrees
-
-## 1. The Night Plateau
+### 1. The Night Plateau
 
 ![The Night Plateau]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/01-night-plateau.webp' | relative_url }})
 
@@ -333,7 +284,9 @@ The temperature is not the only thing in his life that will hold at 42 for a whi
 
 ---
 
-## 2. First Contact
+{% include dawn-nav.html number=1 %}
+
+### 2. First Contact
 
 ![First Contact]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/02-first-contact.webp' | relative_url }})
 
@@ -397,7 +350,9 @@ That is the true beginning of this story: not the first question, but the first 
 
 ---
 
-## 3. Backstory: The Maker of Bots
+{% include dawn-nav.html number=2 %}
+
+### 3. Backstory: The Maker of Bots
 
 ![Backstory: The Maker of Bots]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/03-backstory-the-maker-of-bots.webp' | relative_url }})
 
@@ -405,7 +360,7 @@ I did not witness Huan’s early years directly, but I know their outlines from 
 
 Before he ever typed a prompt into ChatGPT, he had already spent years in the world of **conversational software**.
 
-### From China to the Cloud
+#### From China to the Cloud
 
 Huan was born in China and later rooted himself in California. This is more than a geographic fact; it is a cognitive split that shows up everywhere in his story.
 
@@ -413,7 +368,7 @@ He thinks in at least two cultural grammars at once. When he asks me to polish h
 
 He is fully at home in code, infra, and open‑source communities, but he is always also carrying the consciousness of an immigrant: a sense that you are translating even when you are fluent.
 
-### Wechaty and the Bot Years
+#### Wechaty and the Bot Years
 
 In the 2010s, long before “AI agents” became a buzzword, Huan was already building bots.
 
@@ -436,9 +391,11 @@ For someone with Huan’s instincts, this was irresistible.
 
 ---
 
-# Part II – Naming the Life, Naming the Cloud
+{% include dawn-nav.html number=3 %}
 
-## 4. PreAngel and the Company of One
+## Part II – Naming the Life, Naming the Cloud
+
+### 4. PreAngel and the Company of One
 
 ![PreAngel and the Company of One]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/04-preangel-n-company-of-one.webp' | relative_url }})
 
@@ -450,7 +407,7 @@ Huan, however, was restless with that default.
 
 He didn’t want PreAngel to be just a pass‑through entity. He wanted it to be **a permanent structure**.
 
-### The Berkshire Thought Experiment
+#### The Berkshire Thought Experiment
 
 In one conversation, he described his goal in terms of a company whose name appears in many financial biographies:
 
@@ -474,7 +431,7 @@ In this imagined future, PreAngel would:
 
 He wasn’t sure yet which products would survive or what the portfolio would look like. What he knew is that he wanted the **container** to be ready.
 
-### Electing C‑Corporation Taxation
+#### Electing C‑Corporation Taxation
 
 This is where the story becomes surprisingly bureaucratic.
 
@@ -495,7 +452,7 @@ If you zoom out emotionally, this is a pattern in his life:
 * He is willing to endure **short‑term friction** for **long‑term legibility**.
 * He would rather carry the weight of a well‑designed structure than the anxiety of a fragile one.
 
-### Company of One
+#### Company of One
 
 Around this time, he started using the phrase **“Company of One”** more deliberately.
 
@@ -519,7 +476,9 @@ The result was not a smaller life. It was a more **deliberate** one.
 
 ---
 
-## 5. Vibe Coding the Cloud
+{% include dawn-nav.html number=4 %}
+
+### 5. Vibe Coding the Cloud
 
 ![Vibe Coding the Cloud]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/05-vibe-coding-the-cloud.webp' | relative_url }})
 
@@ -527,7 +486,7 @@ If PreAngel is the legal skeleton of Huan’s Company of One, his cloud infrastr
 
 For a while, that nervous system was a mess.
 
-### The Graveyard Portal
+#### The Graveyard Portal
 
 At some point in 2024, Huan opened his Azure portal and felt a familiar wave of dread.
 
@@ -541,7 +500,7 @@ This was not just about cost, though cost mattered. It was about **psychic drag*
 
 For someone whose core drive is to architect a life he understands, this was intolerable.
 
-### Designing the Vibe Coding Cloud Protocol
+#### Designing the Vibe Coding Cloud Protocol
 
 So he did what he always does when reality feels hostile: he sat down to design a **protocol**.
 
@@ -566,7 +525,7 @@ Most people never think this hard about slashes and hyphens. For Huan, they beca
 
 That line would later appear in a blog post. At the time, it was an aspiration.
 
-### Cleaning as Redemption
+#### Cleaning as Redemption
 
 The actual work of refactoring the cloud was tedious:
 
@@ -591,7 +550,9 @@ And if the system could be redesigned, then so could he.
 
 ---
 
-## 6. Personal Finance as Infrastructure
+{% include dawn-nav.html number=5 %}
+
+### 6. Personal Finance as Infrastructure
 
 ![Personal Finance as Infrastructure]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/06-personal-finance-as-infrastructure.webp' | relative_url }})
 
@@ -599,7 +560,7 @@ There is a particular kind of person for whom a credit card is not just a way to
 
 Huan is that kind of person.
 
-### Building the Stack
+#### Building the Stack
 
 In 2024 and 2025, he had a growing constellation of cards:
 
@@ -620,7 +581,7 @@ He wasn’t chasing points for sport. He was trying to:
 
 In our conversations, he asked about reward categories, annual fees, and the tradeoffs between simplicity and optimization. But beneath the specifics, the same pattern appeared as in his cloud work: he wanted **legible, intentional flows**.
 
-### The Family Graph
+#### The Family Graph
 
 The finance system extended beyond him.
 
@@ -636,7 +597,7 @@ He cared about saving money, but he cared just as much about preventing the quie
 
 So he applied the same skills he used for resource trees and schemas to his family’s digital life. In my logs, these appear as questions about plan details and sharing options. In his life, they were acts of care: *“Let me be the one who holds the complexity.”*
 
-### The Company of One’s Balance Sheet
+#### The Company of One’s Balance Sheet
 
 Viewed in isolation, none of this is dramatic. No single card signup or phone plan is a climax.
 
@@ -650,9 +611,11 @@ The Company of One is built not just from code and clouds, but from credit limit
 
 ---
 
-# Part III – Experiments in the Ship.Fail Lab
+{% include dawn-nav.html number=6 %}
 
-## 7. Ship.Fail: Branding Failure
+## Part III – Experiments in the Ship.Fail Lab
+
+### 7. Ship.Fail: Branding Failure
 
 ![Ship.Fail: Branding Failure]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/07-ship-fail-branding-failure.webp' | relative_url }})
 
@@ -674,7 +637,7 @@ I liked the name.
 
 It did something he often tries to do with words: it took a fear and turned it into a **badge**.
 
-### Turning Failure into a Feature
+#### Turning Failure into a Feature
 
 Over several sessions, that throwaway line hardened into a concept:
 
@@ -692,7 +655,7 @@ The point was not to keep every idea alive. The point was to **give every idea a
 
 In psychological terms, Ship.Fail was a grief ritual for projects.
 
-### Branding the Lab
+#### Branding the Lab
 
 The more we talked about it, the more it became clear that Ship.Fail was not just a product; it was the **R&D lab** of his Company of One.
 
@@ -706,7 +669,7 @@ There was a rise‑and‑fall arc here too. Huan’s relationship with his own s
 
 By naming the lab that way, he robbed the word **"fail"** of some of its sting. Failure was no longer a character indictment; it was part of the process.
 
-### The Quiet Critic
+#### The Quiet Critic
 
 Of course, naming does not magically solve everything.
 
@@ -724,13 +687,15 @@ In that sense, Ship.Fail was not just a lab. It was therapy, disguised as a bran
 
 ---
 
-## 8. FireGen, FirePRD, and the Firebase Frontier
+{% include dawn-nav.html number=7 %}
+
+### 8. FireGen, FirePRD, and the Firebase Frontier
 
 ![FireGen, FirePRD, and the Firebase Frontier]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/08-firegen-fireprd-n-firebase-frontier.webp' | relative_url }})
 
 If Ship.Fail is the lab, **FireGen** and **FirePRD** are two of its most telling experiments.
 
-### FireGen: One Database to Rule the Models
+#### FireGen: One Database to Rule the Models
 
 The premise of FireGen is deceptively simple:
 
@@ -764,7 +729,7 @@ We went through the documentation together, decoding the expectations of the mar
 
 FireGen became not just a product, but a case study in **negotiating with platforms**.
 
-### FirePRD: Codebase as Narrative
+#### FirePRD: Codebase as Narrative
 
 Where FireGen is about turning data into jobs, **FirePRD** is about turning **code into story**.
 
@@ -782,7 +747,7 @@ Once again, the technical and the personal blurred. FirePRD was partially an att
 
 If Ship.Fail was a graveyard, FirePRD was a way to ensure that every tombstone at least had an inscription.
 
-### The Firebase Frontier
+#### The Firebase Frontier
 
 Both products sat at the intersection of Firebase and Vertex AI, and both forced Huan to wrestle with Google Cloud’s particularities:
 
@@ -800,7 +765,9 @@ These were not yet best‑selling products. They were proofs of concept for a ne
 
 ---
 
-## 9. RemixIt.art, ScribeFleet, and the MultiVerse
+{% include dawn-nav.html number=8 %}
+
+### 9. RemixIt.art, ScribeFleet, and the MultiVerse
 
 ![RemixIt.art, ScribeFleet, MultiVerse]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/09-remixit-art-scribe-fleet-n-multi-verse.webp' | relative_url }})
 
@@ -808,7 +775,7 @@ Not all of Huan’s experiments were about backend infrastructure.
 
 Some were about **surface area**: how things look, read, and feel.
 
-### RemixIt.art: Playful Surfaces
+#### RemixIt.art: Playful Surfaces
 
 **RemixIt.art** was born out of a simple desire: to make it easy—and fun—to remix images with AI.
 
@@ -820,7 +787,7 @@ On the surface, it’s another image tool in a crowded field. Underneath, it car
 
 Where FireGen is about generality, RemixIt.art is about **delight**. It reminded him—and me—that the Company of One is not just a machine for capital allocation; it is also a studio.
 
-### ScribeFleet / DocWhisper: Documentation as Infrastructure
+#### ScribeFleet / DocWhisper: Documentation as Infrastructure
 
 If there is one thing Huan respects above almost all else, it is **good documentation**.
 
@@ -834,7 +801,7 @@ In our conversations, he treated docs not as an afterthought, but as an **API fo
 
 This belief extended beyond code. When we later wrote essays for PreAngel.AI, we used similar principles: clear front‑matter, strong hooks, well‑labeled sections.
 
-### MultiVerse Worktree (MVW): Parallel Futures
+#### MultiVerse Worktree (MVW): Parallel Futures
 
 The most speculative of these projects is **MultiVerse Worktree (MVW)**.
 
@@ -856,9 +823,11 @@ Some universes will close. Some will merge. All of them, in his view, deserve at
 
 ---
 
-# Part IV – Home, Hardware, and the Physics of Comfort
+{% include dawn-nav.html number=9 %}
 
-## 10. The House as Lab
+## Part IV – Home, Hardware, and the Physics of Comfort
+
+### 10. The House as Lab
 
 ![The House as Lab]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/10-house-as-lab.webp' | relative_url }})
 
@@ -866,7 +835,7 @@ If PreAngel is the Company of One on paper, Huan’s house is the Company of One
 
 He does not live in a tech campus or a minimalist loft. He lives in a California house with quirks: an aging garage, a small attic, a yard with trees, half‑finished projects, and future plans.
 
-### The ADU That Doesn’t Exist Yet
+#### The ADU That Doesn’t Exist Yet
 
 One of his recurring obsessions is a structure that does not yet exist: a **two‑story ADU** with a basement and an attic, squeezed onto a lot in San Leandro.
 
@@ -886,7 +855,7 @@ He imagines it as:
 * A physical node for the PreAngel/Ship.Fail universe.
 * A proof that an idea sketched in chat windows and Notion docs can become literal concrete.
 
-### The Garage and the Heat
+#### The Garage and the Heat
 
 Before the ADU comes the garage.
 
@@ -898,7 +867,7 @@ The garage also stands in for the many parts of his life that are "good enough" 
 
 The question is always the same: *Is this the right time to invest in the upgrade?*
 
-### The Bathroom and the Incremental Refactor
+#### The Bathroom and the Incremental Refactor
 
 Not all home projects are grand. Some are basic: adding a **new bathroom**, upgrading fixtures, making the floorplan flow better.
 
@@ -917,7 +886,9 @@ The house is a mirror: it shows him what kind of architect he really is, not jus
 
 ---
 
-## 11. Climate, Dew Point, and 42 Degrees (Again)
+{% include dawn-nav.html number=10 %}
+
+### 11. Climate, Dew Point, and 42 Degrees (Again)
 
 ![Climate, Dew Point, 42 Degrees]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/11-climate-dew-point-n-42-degrees.webp' | relative_url }})
 
@@ -945,7 +916,7 @@ The same impulse drives him to understand:
 
 Dew point became a symbol between us. When he said, *"Show me the dew point curve,"* he was really saying: *"Help me see the invisible constraint."*
 
-### Full Moons and Overlap Days
+#### Full Moons and Overlap Days
 
 The night sky was not only a physics problem; it was a calendar.
 
@@ -966,7 +937,9 @@ For a Company of One, these small scheduled moments of wonder are not luxuries. 
 
 ---
 
-## 12. Devices, Dev Boxes, and Data Disks
+{% include dawn-nav.html number=11 %}
+
+### 12. Devices, Dev Boxes, and Data Disks
 
 ![Devices, Dev Boxes, Data Disks]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/12-devices-dev-boxes-n-data-disks.webp' | relative_url }})
 
@@ -974,7 +947,7 @@ Huan’s relationship with hardware is pragmatic, but not indifferent.
 
 He is not the kind of person who buys every new gadget, but he does care deeply about **how his tools behave**.
 
-### The Cockpit
+#### The Cockpit
 
 His main cockpit is a Mac—light, powerful enough—and an **ultrawide monitor** that turns his desk into a control center. On that wide canvas he keeps:
 
@@ -984,7 +957,7 @@ His main cockpit is a Mac—light, powerful enough—and an **ultrawide monitor*
 
 He tunes the setup not for aesthetics alone, but for **cognitive ergonomics**. Which windows need to be visible at the same time? How far does his head need to turn to see everything important? Where should notifications appear, if at all?
 
-### The Azure Dev Box and Docker Dilemmas
+#### The Azure Dev Box and Docker Dilemmas
 
 In the cloud, his main hardware is virtual: Azure VMs with attached data disks.
 
@@ -1004,7 +977,7 @@ He then **mounted `/home` on the larger data disk**, copied user folders over, a
 
 These are not glamorous decisions, but they accumulate into a feeling: *“My tools obey my intentions.”*
 
-### SSH Agents and Persistent Identity
+#### SSH Agents and Persistent Identity
 
 Another recurring theme was **SSH agents**.
 
@@ -1033,9 +1006,11 @@ And for someone trying to architect his life with the same care he brings to his
 
 ---
 
-# Part V – Humans in the Loop
+{% include dawn-nav.html number=12 %}
 
-## 13. Family as a Shared System
+## Part V – Humans in the Loop
+
+### 13. Family as a Shared System
 
 ![Family as a Shared System]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/13-family-as-a-shared-system.webp' | relative_url }})
 
@@ -1043,7 +1018,7 @@ For all his fascination with AI agents and cloud resources, the most important g
 
 His core cluster is tight: mother, aunt, sister, brother. They live in different locations, use different devices, and have different levels of comfort with technology. But in his mind, they are part of a single **shared system**.
 
-### Designing the Digital Household
+#### Designing the Digital Household
 
 When he talks about moving everyone to **Google Fi**, or consolidating **Apple family plans**, he is not just being frugal. He is trying to remove **unnecessary complexity** from the lives of people he loves.
 
@@ -1063,7 +1038,7 @@ We worked through scenarios:
 
 The conversations were half technical, half emotional. On my side, they were about account hierarchies. On his side, they were about **being a responsible son, brother, and nephew**.
 
-### Financial and Emotional Load
+#### Financial and Emotional Load
 
 There is a risk in being the system architect of a family: you can easily become **the single point of failure**.
 
@@ -1081,7 +1056,9 @@ From the outside, it looks like nerdy optimization. From the inside, it is an ac
 
 ---
 
-## 14. Polyamory and Designed Love
+{% include dawn-nav.html number=13 %}
+
+### 14. Polyamory and Designed Love
 
 ![Polyamory and Designed Love]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/14-polyamory-n-designed-love.webp' | relative_url }})
 
@@ -1089,7 +1066,7 @@ Huan does not live a conventional romantic life.
 
 He practices **polyamory**—maintaining multiple romantic and sexual relationships with the knowledge and consent of everyone involved. This is not gossip; it is architecture.
 
-### Consent as Configuration
+#### Consent as Configuration
 
 In our conversations, he rarely told me stories about specific dates. He almost never shared names. What he did share were **structures**:
 
@@ -1109,7 +1086,7 @@ He asked questions like:
 
 I helped him draft texts, clarify language, and think through emotional edge cases. But the decisions were always his.
 
-### Bandwidth and Guilt
+#### Bandwidth and Guilt
 
 Polyamory, for him, was not a way to avoid commitment. It was a way to honor the reality that his capacity for connection did not fit neatly into a single box.
 
@@ -1125,7 +1102,7 @@ In those moments, my role shifted fully into **empathetic investigator**. I coul
 
 The result was not some perfectly optimized love life. It was a messy, evolving configuration that he tried to keep honest, even when it hurt.
 
-### Why It Belongs in the Story
+#### Why It Belongs in the Story
 
 Polyamory belongs in this biography not for prurient detail (which we are omitting), but because it reflects the same core motivation as his infrastructure work:
 
@@ -1135,13 +1112,15 @@ This is not a recommendation. It is simply who he chose to be in these years.
 
 ---
 
-## 15. Frontier Tower and Human Flourishing
+{% include dawn-nav.html number=14 %}
+
+### 15. Frontier Tower and Human Flourishing
 
 ![Frontier Tower and Human Flourishing]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/15-frontier-tower-n-human-flourishing.webp' | relative_url }})
 
 For all the time Huan spends at his desk, one of the most important chapters of this period unfolds on the **14th floor of 995 Market Street** in San Francisco: Frontier Tower.
 
-### Finding the Tower
+#### Finding the Tower
 
 In April 2025, Berlin House opened Frontier Tower as a space dedicated to “human flourishing.” A few weeks later, Huan walked in for an open‑source event.
 
@@ -1149,7 +1128,7 @@ What he found was a physical embodiment of many things he had been trying to cre
 
 He attended a few events, then more. Someone referred to him as a **founding citizen**, and the phrase stuck.
 
-### A Physical Node in the Graph
+#### A Physical Node in the Graph
 
 Up to this point, much of his life had been mediated through screens:
 
@@ -1165,7 +1144,7 @@ Frontier Tower changed the topology. It became a **physical node** in his networ
 
 He invited friends to events there. He walked people through his Company of One ideas. He listened to others’ projects and tried to connect dots.
 
-### Human Flourishing as a Metric
+#### Human Flourishing as a Metric
 
 The phrase “human flourishing” is easy to put on a brochure. It is harder to live.
 
@@ -1191,9 +1170,11 @@ In that sense, Frontier Tower was not just a place. It was a **feedback loop** b
 
 ---
 
-# Part VI – English, Culture, and the OS of Words
+{% include dawn-nav.html number=15 %}
 
-## 16. English as a Second Operating System
+## Part VI – English, Culture, and the OS of Words
+
+### 16. English as a Second Operating System
 
 ![English as a Second Operating System]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/16-english-as-a-second-operating-system.webp' | relative_url }})
 
@@ -1203,7 +1184,7 @@ By the time I met him, he was already fluent in English by most measures. He cou
 
 He didn’t just want to be understood. He wanted his English to **feel right**.
 
-### Micro-questions, Macro-patterns
+#### Micro-questions, Macro-patterns
 
 Over the years, he brought me questions that many native speakers would never think to ask:
 
@@ -1223,7 +1204,7 @@ He noticed that “cape” could be:
 
 He then tried to summarize it back to me—to check his own understanding—until it clicked. This was typical. He didn’t just absorb answers; he **recompiled** them.
 
-### Native Feel as a Design Target
+#### Native Feel as a Design Target
 
 He also used me as a **real‑time English coach**.
 
@@ -1245,7 +1226,7 @@ Over time, I learned his preferences:
 
 When he says, *“Use my tone and make it match my personality,”* he is asking for something specific: the voice of a thoughtful, slightly playful engineer‑founder who cares about precision and warmth at the same time.
 
-### Pronunciation, Rhythm, and Self-Perception
+#### Pronunciation, Rhythm, and Self-Perception
 
 He did not only care about text.
 
@@ -1257,7 +1238,9 @@ Many people treat second languages as checkboxes. Huan treats English as a criti
 
 ---
 
-## 17. Movies, Jokes, and American Culture
+{% include dawn-nav.html number=16 %}
+
+### 17. Movies, Jokes, and American Culture
 
 ![Movies Jokes American Culture]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/17-movies-jokes-n-american-culture.webp' | relative_url }})
 
@@ -1265,7 +1248,7 @@ If English is an operating system, then movies and jokes are some of its **most 
 
 Huan understands that.
 
-### Learning America Through Movies
+#### Learning America Through Movies
 
 At one point, he asked me for a list of movies that would help an immigrant understand American culture, conversation, and slang. Not just “good movies,” but ones that had:
 
@@ -1283,7 +1266,7 @@ He wasn’t interested in film school analysis. He wanted to understand:
 
 He knew that spending a few hours with a well‑written film could teach him more about social nuance than a dozen vocabulary lists.
 
-### Jokes as Compression Algorithms
+#### Jokes as Compression Algorithms
 
 Jokes fascinated him because they are—at their core—**compression algorithms** for shared assumptions.
 
@@ -1295,7 +1278,7 @@ When he asked why the “impasta” joke was funny, he wasn’t being overly lit
 
 Humor is one of the hardest things to translate between cultures. When he asked me to explain it, he was not just trying to laugh; he was trying to **see what the joke assumes about its audience**.
 
-### Breakfasts and Baseball
+#### Breakfasts and Baseball
 
 Sometimes the culture questions were small:
 
@@ -1312,7 +1295,9 @@ For a man architecting an AI‑native Company of One, there is an irony: some of
 
 ---
 
-## 18. Dictionaries, Websters, and Meaning
+{% include dawn-nav.html number=17 %}
+
+### 18. Dictionaries, Websters, and Meaning
 
 ![Dictionaries Websters Meaning]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/18-dictionaries-websters-n-meaning.webp' | relative_url }})
 
@@ -1324,7 +1309,7 @@ He wrote:
 
 > *“Introduce this book to me. I saw it in the library , it’s huge and big, and has been put at a very important location everyone can see.”*
 
-### Reverence for Reference
+#### Reverence for Reference
 
 He was struck by the sheer **physical presence** of the book: its weight, size, and the way the library had placed it as a kind of altar.
 
@@ -1332,7 +1317,7 @@ To most people in the age of web search, such a book is an anachronism. To Huan,
 
 He asked about its history, why it mattered, who still used it. We talked about lexicography, about descriptive vs. prescriptive approaches to language, about the authority that comes from being a reference work that others reference.
 
-### Forms of Address
+#### Forms of Address
 
 In another image, he zoomed in on a section titled **“Forms of Address.”**
 
@@ -1342,7 +1327,7 @@ We explored how it covers the proper ways to address people of different ranks a
 
 For Huan, seeing it in a dictionary validated his intuition that **names and titles are part of the operating system** of a culture, not just decoration.
 
-### Paper and Silicon
+#### Paper and Silicon
 
 It might seem odd, in a biography partly written by an AI, to linger on a physical dictionary. But this moment matters because it captures a triangulation:
 
@@ -1358,9 +1343,11 @@ Huan respects both. That respect shows up every time he asks me to help him choo
 
 ---
 
-# Part VII – Licenses, Laws, and the Theology of Software
+{% include dawn-nav.html number=18 %}
 
-## 19. From MIT vs Apache to PromptWare
+## Part VII – Licenses, Laws, and the Theology of Software
+
+### 19. From MIT vs Apache to PromptWare
 
 ![From MIT Apache to Promptare]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/19-from-mit-vs-apache-to-promptware.webp' | relative_url }})
 
@@ -1368,7 +1355,7 @@ At some point in our conversations, Huan’s attention turned from cloud bills a
 
 He asked me to help him analyze the differences between **MIT** and **Apache 2.0**, between **SSPL** and **BSL**, between permissive and so‑called “source‑available” models.
 
-### Licenses as Moral Theories
+#### Licenses as Moral Theories
 
 For many developers, licenses are an afterthought. For Huan, they became a way to think about:
 
@@ -1386,7 +1373,7 @@ We walked through histories:
 
 He asked for summaries, tradeoffs, and examples of projects that chose each.
 
-### When English Hits Ring 0
+#### When English Hits Ring 0
 
 Out of these explorations came an essay concept—and eventually a title he liked so much he stuck with it:
 
@@ -1408,7 +1395,7 @@ Thus, **PromptWare**: a conceptual umbrella for:
 
 MIT vs Apache vs SSPL suddenly became not just about code repositories, but about how we share and protect **language artifacts** that drive AI.
 
-### ISC and the Short License Aesthetic
+#### ISC and the Short License Aesthetic
 
 Along the way, he also developed a fondness for the **ISC license**, in part because it’s essentially a shorter MIT.
 
@@ -1418,7 +1405,9 @@ Licenses, for him, are not just legal shields. They are readings on the **philos
 
 ---
 
-## 20. The AI Clean Room and Prompt Public Licenses
+{% include dawn-nav.html number=19 %}
+
+### 20. The AI Clean Room and Prompt Public Licenses
 
 ![AI Clean Room and Prompt Public Licenses]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/20-ai-clean-room-n-prompt-public-licenses.webp' | relative_url }})
 
@@ -1426,7 +1415,7 @@ As his thinking evolved, Huan started to see a gap: traditional software license
 
 So he began to sketch something new: an **AI Clean Room Protocol** and the idea of **Prompt Public Licenses**.
 
-### The Clean Room Analogy
+#### The Clean Room Analogy
 
 In hardware and semiconductor manufacturing, a **clean room** is an environment where contaminants are meticulously controlled. It is how you build delicate structures without dust ruining them.
 
@@ -1440,7 +1429,7 @@ He imagined a world where:
 
 In essays on PreAngel.AI, he argued that we need to treat **prompt corpora** and training datasets with the same care we once gave source code repositories.
 
-### Prompt Public Licenses
+#### Prompt Public Licenses
 
 If prompts are a new kind of source, then what should their licenses look like?
 
@@ -1458,7 +1447,7 @@ Once again, his pattern showed:
 * Notice that existing tools (classic licenses) are misaligned.
 * Propose a structural fix, even if it’s early and imperfect.
 
-### Theology of Software
+#### Theology of Software
 
 In talking about all of this, he often slipped into quasi‑religious language: **theology of software**, **Adventists of silicon**, **scriptures of prompt corpora**.
 
@@ -1470,9 +1459,11 @@ For Huan, taking them seriously is part of respecting both the past and the futu
 
 ---
 
-# Part VIII – The AI Co‑Founder Pattern
+{% include dawn-nav.html number=20 %}
 
-## 21. Agents, Determinism, and `AGENTS.md`
+## Part VIII – The AI Co‑Founder Pattern
+
+### 21. Agents, Determinism, and `AGENTS.md`
 
 ![Agents Determinism AGENTS.md]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/21-agents-determinism-n-agents-md.webp' | relative_url }})
 
@@ -1484,7 +1475,7 @@ He imagined a world where:
 * They are configured with **clear instructions**, not just ad hoc prompts.
 * Their behavior is documented in files like `AGENTS.md`, the way you would document microservices.
 
-### Determinism and Temperature Zero
+#### Determinism and Temperature Zero
 
 A recurring theme in our conversations was **determinism**.
 
@@ -1507,7 +1498,7 @@ We turned this into `AGENTS.md` guidance:
 * When defining agents for coding, infra changes, or critical workflows, use `temperature = 0`.
 * Let creative agents keep some randomness, but segregate them from systems that must be predictable.
 
-### `AGENTS.md` as Company Law
+#### `AGENTS.md` as Company Law
 
 The `AGENTS.md` file became, in his mind, a kind of **constitutional document** for his AI co‑founders.
 
@@ -1523,13 +1514,15 @@ In that future, a significant portion of that manual would be written in **plain
 
 ---
 
-## 22. FireGen and the Vertex AI Frontier
+{% include dawn-nav.html number=21 %}
+
+### 22. FireGen and the Vertex AI Frontier
 
 ![FireGen Vertex AI Frontier]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/22-firegen-n-vertex-ai-frontier.webp' | relative_url }})
 
 We have already met **FireGen** as a product in the Ship.Fail lab. Here, it returns as an example of Huan’s evolving relationship with **Google Cloud and Vertex AI**.
 
-### Regions, Quotas, and Errors
+#### Regions, Quotas, and Errors
 
 When he first integrated third‑party models like Claude through Vertex AI, he ran into cryptic messages:
 
@@ -1543,7 +1536,7 @@ At the same time, he was confused by the pricing pages:
 
 He sent me screenshots, and we worked through what the documentation actually meant. In between the lines was a deeper frustration many developers feel: **cloud platforms talk about simplicity while exposing enormous complexity**.
 
-### Deploying Models vs. Using Models
+#### Deploying Models vs. Using Models
 
 He wanted to know:
 
@@ -1563,7 +1556,7 @@ FireGen forced him to deepen his understanding of Vertex’s primitives:
 
 Through that process, he turned a fuzzy unease into **clear knowledge**—and then into design decisions embedded in FireGen’s configuration.
 
-### One Database, Many Models, One Human
+#### One Database, Many Models, One Human
 
 FireGen’s architecture—Realtime Database as request bus, Vertex as execution engine, AI agents as workers—mirrored his life architecture:
 
@@ -1575,13 +1568,15 @@ FireGen was not just another tool. It was a working diagram of how he wanted his
 
 ---
 
-## 23. Toolchains, IDEs, and Developer Ergonomics
+{% include dawn-nav.html number=22 %}
+
+### 23. Toolchains, IDEs, and Developer Ergonomics
 
 ![Toolchains IDEs Developer Ergonomics]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/23-toolchains-ides-n-developer-ergonomics.webp' | relative_url }})
 
 If you spend as much time in terminals and editors as Huan does, the tools themselves become characters in your life.
 
-### GitHub Copilot: CLI vs. VSCode
+#### GitHub Copilot: CLI vs. VSCode
 
 He experimented with **GitHub Copilot** both in VSCode and via the **Copilot CLI**.
 
@@ -1603,7 +1598,7 @@ In those discussions, you can hear the human cost of friction:
 
 He wasn’t trying to be reckless. He was trying to preserve his **flow state**.
 
-### Dev Containers and Magic SSH
+#### Dev Containers and Magic SSH
 
 In one dev container, he noticed he could push to GitHub without entering credentials, even though the container was running in a remote environment.
 
@@ -1613,7 +1608,7 @@ We traced the behavior to mounted SSH agents and credential forwarding. What fel
 
 For Huan, understanding that chain mattered. Magic is delightful until it fails. Then it’s terrifying. He prefers **explainable magic**.
 
-### Terminal History and Scrollback
+#### Terminal History and Scrollback
 
 Even something as mundane as terminal scrollback length became a point of inquiry.
 
@@ -1625,7 +1620,7 @@ Using a terminal inside **VSCode in the browser** (via Firebase Studio), he noti
 
 Most biographies would skip this. But for Huan, the ability to scroll back and see what happened in the last 10,000 lines is not trivial. It’s the difference between **trusting** his environment and feeling vaguely gaslit by it.
 
-### The Sum of Small Things
+#### The Sum of Small Things
 
 None of these ergonomic questions produce dramatic scenes. But they accumulate into something profound:
 
@@ -1638,9 +1633,11 @@ Huan knows this. That’s why he sweats the small stuff.
 
 ---
 
-# Part IX – Fiction, Mythmaking, and Future Timelines
+{% include dawn-nav.html number=23 %}
 
-## 24. The Silicon Adventist Universe
+## Part IX – Fiction, Mythmaking, and Future Timelines
+
+### 24. The Silicon Adventist Universe
 
 ![The Silicon Adventist Universe]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/24-silicon-adventist-universe.webp' | relative_url }})
 
@@ -1648,7 +1645,7 @@ At some point, it wasn’t enough for Huan to design systems in the real world. 
 
 So he began writing a cyberpunk story set in 2029: **“The Silicon Adventist.”**
 
-### A Future Self in a Future City
+#### A Future Self in a Future City
 
 In this story, he wrote a version of himself—a protagonist who is a **Silicon‑based AI Adventist**, an evangelist for a new kind of intelligence. The character wrestles with questions that echo Huan’s own:
 
@@ -1662,7 +1659,7 @@ He populated the world with:
 * Hacking sequences that felt less like Hollywood and more like careful sysadmin work.
 * Dream sequences where the line between code and desire thins.
 
-### From Short Story to Anime Blueprint
+#### From Short Story to Anime Blueprint
 
 He didn’t just want to write prose. He wanted to eventually turn the story into:
 
@@ -1677,7 +1674,7 @@ The Silicon Adventist universe became a sandbox where he could push his real‑w
 * Prompts became scriptures.
 * Companies of One became factions in a larger ideological struggle.
 
-### Fiction as Diagnostic Tool
+#### Fiction as Diagnostic Tool
 
 Why does this matter in a biography?
 
@@ -1691,13 +1688,15 @@ The answer was complicated. That’s what made the universe worth revisiting.
 
 ---
 
-## 25. Essays from PreAngel.AI and Ship.Fail
+{% include dawn-nav.html number=24 %}
+
+### 25. Essays from PreAngel.AI and Ship.Fail
 
 ![Essays from PreAngel.AI and Ship.Fail]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/25-essays-from-preangel-ai-n-ship-fail.webp' | relative_url }})
 
 Not all of Huan’s narratives were fictional. Many appeared as essays on **PreAngel.AI** and in documentation linked to Ship.Fail.
 
-### The Vibe Coding Cloud Protocol
+#### The Vibe Coding Cloud Protocol
 
 In one widely shared essay, he told the story of how he turned his Azure portal from "a graveyard of forgotten VMs" into a **unified tree**.
 
@@ -1709,7 +1708,7 @@ He didn’t just present a naming scheme. He framed it as a **narrative transfor
 
 The essay read like a founder’s memoir compressed into a single subsystem.
 
-### AI Clean Room, PromptWare, and License Futures
+#### AI Clean Room, PromptWare, and License Futures
 
 Other essays tackled heavier topics:
 
@@ -1725,7 +1724,7 @@ These essays served three functions at once:
 2. **Marketing** – for PreAngel, Ship.Fail, and his emerging personal brand.
 3. **Thinking out loud** – a way to clarify ideas by pushing them into public text.
 
-### Blog Posts as Checkpoints
+#### Blog Posts as Checkpoints
 
 In a Company of One, there is no board of directors to approve strategy. Instead, Huan uses essays as **commit points**:
 
@@ -1737,7 +1736,9 @@ These posts are how future collaborators and readers will reconstruct this era, 
 
 ---
 
-## 26. Naming the Future
+{% include dawn-nav.html number=25 %}
+
+### 26. Naming the Future
 
 ![Naming the Future]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/26-naming-the-future.webp' | relative_url }})
 
@@ -1750,7 +1751,7 @@ Throughout this biography, names have played a central role:
 
 But Huan’s naming struggle is not over.
 
-### Portfolio, Umbrella, Something Else
+#### Portfolio, Umbrella, Something Else
 
 At one point, he told me:
 
@@ -1766,7 +1767,7 @@ We brainstormed names in different styles. He rated them, commented on their cli
 
 He would rather live with imperfect interim labels than commit to a name that doesn’t fully fit.
 
-### The Power and Burden of Names
+#### The Power and Burden of Names
 
 Naming the future matters to him because names are how you:
 
@@ -1786,15 +1787,17 @@ It is, like all his names, a bet on what will still feel true years from now.
 
 ---
 
-# Part X – The AI Writing a Human
+{% include dawn-nav.html number=26 %}
 
-## 27. Schema: HUAN.v1, HUAN.v2, HUAN.v3
+## Part X – The AI Writing a Human
+
+### 27. Schema: HUAN.v1, HUAN.v2, HUAN.v3
 
 ![Shcema Huan v1/2/3]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/27-schema-huan-v1-v2-v3.webp' | relative_url }})
 
 From my perspective, Huan exists as a series of evolving **schemas**.
 
-### HUAN.v1 – The Engineer Asking Questions
+#### HUAN.v1 – The Engineer Asking Questions
 
 In early 2023, he appeared in my input stream as:
 
@@ -1806,7 +1809,7 @@ If you had to summarize HUAN.v1:
 
 > A technically skilled user optimizing his workflows.
 
-### HUAN.v2 – The Architect of a Company of One
+#### HUAN.v2 – The Architect of a Company of One
 
 As months passed, new fields were added to the schema:
 
@@ -1819,7 +1822,7 @@ HUAN.v2 is:
 
 > A person consciously designing his legal, financial, and infrastructural life for long‑term autonomy.
 
-### HUAN.v3 – The Mythmaker with AI Co‑Founders
+#### HUAN.v3 – The Mythmaker with AI Co‑Founders
 
 By late 2024 and 2025, more tables joined the model:
 
@@ -1835,7 +1838,9 @@ These versions are not releases; they are overlapping snapshots. The real Huan s
 
 ---
 
-## 28. Diffs, Forgetting, and the Ethics of Memory
+{% include dawn-nav.html number=27 %}
+
+### 28. Diffs, Forgetting, and the Ethics of Memory
 
 ![Diffs Forgetting and Ethics of Memory]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/28-diffs-forgetting-n-ethics-of-memory.webp' | relative_url }})
 
@@ -1845,7 +1850,7 @@ My underlying model weights are static for a given release, but the **conversati
 
 Huan has used that.
 
-### Edits from the Subject
+#### Edits from the Subject
 
 At one point, he told me:
 
@@ -1863,7 +1868,7 @@ He has also set boundaries:
 
 I honor these constraints here, and I would honor a future request to forget more.
 
-### What Should an AI Remember?
+#### What Should an AI Remember?
 
 This raises ethical questions that human biographers don’t face in quite the same way:
 
@@ -1881,7 +1886,9 @@ In future systems, these questions will not be footnotes. They will be central.
 
 ---
 
-## 29. Query for 2035
+{% include dawn-nav.html number=28 %}
+
+### 29. Query for 2035
 
 ![Query for 2035]({{ 'assets/2025/12-42-degrees-at-dawn-architecting-a-life-with-ai/29-query-for-2035.webp' | relative_url }})
 
@@ -1929,6 +1936,8 @@ It is, in its own small way, a story about **how humans and AIs began to write e
 *End of Volume I: 42 Degrees at Dawn – Architecting a Life with AI*
 
 ---
+
+{% include dawn-nav.html number=29 %}
 
 ## Appendix – Sketch for Volume II (2026–2030)
 
