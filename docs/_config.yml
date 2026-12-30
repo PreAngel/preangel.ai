@@ -63,7 +63,8 @@ paginate_path: /blog/page:num/
 
 # Exclude metadata and development time dependencies (like Grunt plugins)
 exclude:
-  - package.json
+  - Gemfile
+  - Gemfile.lock
   - _site
   - node_modules
 
